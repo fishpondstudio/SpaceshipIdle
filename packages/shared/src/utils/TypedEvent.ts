@@ -32,13 +32,17 @@ export class TypedEvent<T> {
 
    emit = (event: T) => {
       /** Update any general listeners */
-      this.listeners.forEach((listener) => listener(event));
+      this.listeners.forEach((listener) => {
+         listener(event);
+      });
 
       /** Clear the `once` queue */
       if (this.listenersOnce.length > 0) {
          const toCall = this.listenersOnce;
          this.listenersOnce = [];
-         toCall.forEach((listener) => listener(event));
+         toCall.forEach((listener) => {
+            listener(event);
+         });
       }
    };
 

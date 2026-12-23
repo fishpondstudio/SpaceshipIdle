@@ -14,6 +14,7 @@ export function prestige(save: SaveGame, blueprint: Blueprint): void {
    save.state = new GameState();
    // Carry over
    addResource("Warp", resourceOf("Warp", oldState.resources).current, save.state.resources);
+   save.state.offlineTime = oldState.offlineTime;
    save.state.permanentElements = oldState.permanentElements;
    save.data.permanentElementChoices = oldData.permanentElementChoices;
    save.state.blueprint = blueprint;

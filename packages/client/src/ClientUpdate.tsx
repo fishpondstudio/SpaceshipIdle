@@ -26,8 +26,11 @@ function update(): void {
    if (G.runtime.battleType !== BattleType.Peace) {
       return;
    }
+   if (hasModalOpen() || isLoading()) {
+      return;
+   }
    const choice = G.save.data.elementChoices[0];
-   if (!hasModalOpen() && !isLoading() && choice) {
+   if (choice) {
       showModal({
          children: <ChooseElementModal choice={choice} permanent={false} />,
          size: "xl",
@@ -35,11 +38,9 @@ function update(): void {
       return;
    }
    if (G.save.state.offlineTime > MINUTE) {
-      const offlineTime = G.save.state.offlineTime;
-      G.save.state.offlineTime = 0;
       showModal({
          title: t(L.OfflineTime),
-         children: <OfflineTimeModal offlineTime={offlineTime} />,
+         children: <OfflineTimeModal offlineTime={G.save.state.offlineTime} />,
          size: "sm",
       });
       return;

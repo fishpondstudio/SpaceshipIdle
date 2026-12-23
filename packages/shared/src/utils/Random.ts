@@ -19,12 +19,12 @@ export function xmur3(str: string) {
    let i: number;
    let h: number;
    for (i = 0, h = 1779033703 ^ str.length; i < str.length; i++)
-      // biome-ignore lint/style/noCommaOperator:
+      // biome-ignore lint/complexity/noCommaOperator: external code
       (h = Math.imul(h ^ str.charCodeAt(i), 3432918353)), (h = (h << 13) | (h >>> 19));
    return () => {
-      // biome-ignore lint/style/noCommaOperator:
+      // biome-ignore lint/complexity/noCommaOperator: external code
       (h = Math.imul(h ^ (h >>> 16), 2246822507)), (h = Math.imul(h ^ (h >>> 13), 3266489909));
-      // biome-ignore lint/suspicious/noAssignInExpressions:
+      // biome-ignore lint/suspicious/noAssignInExpressions: external code
       return (h ^= h >>> 16) >>> 0;
    };
 }

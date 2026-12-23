@@ -18,7 +18,6 @@
       "@pixi/graphics-smooth": "^1.1.1",
       "@pixi/sound": "^5.2.3",
       "@sentry/browser": "^9.27.0",
-      "@spaceship-idle/electron": "workspace:*",
       "@spaceship-idle/shared": "workspace:*",
       "@tanstack/react-virtual": "^3.13.10",
       "lz-string": "^1.5.0",

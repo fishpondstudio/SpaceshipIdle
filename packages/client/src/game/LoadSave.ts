@@ -5,7 +5,7 @@ import { compressToUint8Array, decompressFromUint8Array } from "lz-string";
 import { idbDel, idbGet, idbSet } from "../utils/BrowserStorage";
 import { isSteam, SteamClient } from "../utils/Steam";
 
-const SAVE_KEY = "SpaceshipIdle";
+const SAVE_KEY = "SpaceshipIdle2";
 
 export async function loadGame(): Promise<SaveGame> {
    const json = isSteam() ? await SteamClient.fileRead(SAVE_KEY) : await idbGet<string>(SAVE_KEY);

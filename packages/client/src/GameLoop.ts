@@ -2,7 +2,7 @@ import { GameOptionFlag } from "@spaceship-idle/shared/src/game/GameOption";
 import { GameState, GameStateFlags } from "@spaceship-idle/shared/src/game/GameState";
 import { Runtime } from "@spaceship-idle/shared/src/game/logic/Runtime";
 import { validateShip } from "@spaceship-idle/shared/src/game/logic/ValidateShip";
-import { hasFlag, setFlag } from "@spaceship-idle/shared/src/utils/Helper";
+import { hasFlag, MINUTE, setFlag } from "@spaceship-idle/shared/src/utils/Helper";
 import { CRTFilter } from "pixi-filters";
 import { clientUpdate } from "./ClientUpdate";
 import { GalaxyScene } from "./scenes/GalaxyScene";
@@ -39,13 +39,15 @@ export function startGameLoop(): void {
       G.scene.getCurrent(GalaxyScene)?.render(dt, unscaled);
       G.starfield.update();
 
+      const now = Date.now();
       if (G.save.state.lastOnlineAt) {
-         const offlineTime = Date.now() - G.save.state.lastOnlineAt;
-         if (offlineTime > 0) {
-            G.save.state.offlineTime += offlineTime;
+         // Every frame has a small gap - only a long one means the game was closed or suspended
+         const gap = now - G.save.state.lastOnlineAt;
+         if (gap > MINUTE) {
+            G.save.state.offlineTime += gap;
          }
       }
-      G.save.state.lastOnlineAt = Date.now();
+      G.save.state.lastOnlineAt = now;
 
       clientUpdate(unscaled);
       if (filter) {

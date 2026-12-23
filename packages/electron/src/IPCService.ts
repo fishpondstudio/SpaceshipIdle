@@ -1,7 +1,7 @@
+import path from "node:path";
 import { app, shell } from "electron";
 import { exists, outputFile, readFile, unlink } from "fs-extra";
 import { compressToUint8Array, decompressFromUint8Array } from "lz-string";
-import path from "node:path";
 import { getGameSavePath, getLocalGameSavePath, type SteamClient } from ".";
 
 export class IPCService {

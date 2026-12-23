@@ -14,17 +14,6 @@
       },
       {
          "type": "npm",
-         "script": "start",
-         "path": "packages/server",
-         "problemMatcher": [],
-         "label": "npm: start - packages/server",
-         "isBackground": true,
-         "runOptions": {
-            "runOn": "folderOpen"
-         }
-      },
-      {
-         "type": "npm",
          "script": "watch",
          "path": ".",
          "problemMatcher": ["$tsc-watch"],
@@ -33,22 +22,6 @@
          "runOptions": {
             "runOn": "folderOpen"
          }
-      },
-      {
-         "type": "npm",
-         "script": "watch",
-         "path": "packages/server",
-         "problemMatcher": [],
-         "label": "npm: watch - packages/server",
-         "isBackground": true
-      },
-      {
-         "type": "npm",
-         "script": "sync",
-         "path": "packages/server",
-         "problemMatcher": [],
-         "label": "npm: sync - packages/server",
-         "isBackground": true
       },
       {
          "type": "npm",

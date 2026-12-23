@@ -1,5 +1,5 @@
 import { Image, type ImageProps } from "@mantine/core";
-import { hashGameState, type GameState } from "@spaceship-idle/shared/src/game/GameState";
+import { type GameState, hashGameState } from "@spaceship-idle/shared/src/game/GameState";
 import { Side } from "@spaceship-idle/shared/src/game/logic/Side";
 import { LRUCache } from "@spaceship-idle/shared/src/utils/LRUCache";
 import { useEffect, useRef } from "react";

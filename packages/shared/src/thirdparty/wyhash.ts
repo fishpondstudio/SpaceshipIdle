@@ -78,10 +78,7 @@ function _wyhash(key: Uint8Array, seed: bigint, secret: [bigint, bigint, bigint,
    if (len <= 16) {
       if (len >= 4) {
          a = BigInt.asUintN(64, (_wyr4(key, p) << BigInt(32)) | _wyr4(key, p + ((len >>> 3) << 2)));
-         b = BigInt.asUintN(
-            64,
-            (_wyr4(key, p + len - 4) << BigInt(32)) | _wyr4(key, p + len - 4 - ((len >>> 3) << 2)),
-         );
+         b = BigInt.asUintN(64, (_wyr4(key, p + len - 4) << BigInt(32)) | _wyr4(key, p + len - 4 - ((len >>> 3) << 2)));
       } else if (len > 0) {
          a = _wyr3(key, p, len);
          b = BigInt(0);

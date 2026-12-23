@@ -48,8 +48,7 @@ export const Easing = {
    InOutSine: (x) => -(cos(PI * x) - 1) / 2,
    InExpo: (x) => (x === 0 ? 0 : pow(2, 10 * x - 10)),
    OutExpo: (x) => (x === 1 ? 1 : 1 - pow(2, -10 * x)),
-   InOutExpo: (x) =>
-      x === 0 ? 0 : x === 1 ? 1 : x < 0.5 ? pow(2, 20 * x - 10) / 2 : (2 - pow(2, -20 * x + 10)) / 2,
+   InOutExpo: (x) => (x === 0 ? 0 : x === 1 ? 1 : x < 0.5 ? pow(2, 20 * x - 10) / 2 : (2 - pow(2, -20 * x + 10)) / 2),
    InCirc: (x) => 1 - sqrt(1 - pow(x, 2)),
    OutCirc: (x) => sqrt(1 - pow(x - 1, 2)),
    InOutCirc: (x) => (x < 0.5 ? (1 - sqrt(1 - pow(2 * x, 2))) / 2 : (sqrt(1 - pow(-2 * x + 2, 2)) + 1) / 2),

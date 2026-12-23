@@ -18,6 +18,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { hideModal } from "../utils/ToggleModal";
+import { AddonComp } from "./components/AddonComp";
 import { DefeatedHeaderComp, VictoryHeaderComp } from "./components/BattleResultHeader";
 import { FloatingTip } from "./components/FloatingTip";
 import { hideLoading, showLoading } from "./components/LoadingComp";
@@ -25,7 +26,6 @@ import { NumberSelect } from "./components/NumberInput";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { playBling } from "./Sound";
-import { AddonComp } from "./components/AddonComp";
 
 export function PeaceTreatyModal({
    battleScore,

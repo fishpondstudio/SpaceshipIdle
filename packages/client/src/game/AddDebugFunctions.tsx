@@ -26,15 +26,13 @@ import { jsonEncode } from "@spaceship-idle/shared/src/utils/Serialization";
 import { ShipScene } from "../scenes/ShipScene";
 import { BalancingModal } from "../ui/BalancingModal";
 import { NewPlayerModal } from "../ui/NewPlayerModal";
-import { OfflineTimeModal } from "../ui/OfflineTimeModal";
 import { PeaceTreatyModal } from "../ui/PeaceTreatyModal";
 import { PreBattleModal } from "../ui/PreBattleModal";
 import { PrestigeModal } from "../ui/PrestigeModal";
 import { PrestigeReason } from "../ui/PrestigeReason";
-import { idbClear } from "../utils/BrowserStorage";
 import { G } from "../utils/Global";
 import { hideModal, showModal } from "../utils/ToggleModal";
-import { loadGameStateFromFile, loadSaveGameFromFile, saveGame } from "./LoadSave";
+import { loadGameStateFromFile, loadSaveGameFromFile, resetGame, saveGame } from "./LoadSave";
 
 export function addDebugFunctions(): void {
    if (!import.meta.env.DEV) return;
@@ -44,7 +42,7 @@ export function addDebugFunctions(): void {
    globalThis.Config = Config;
    // @ts-expect-error
    globalThis.reset = async () => {
-      await idbClear();
+      await resetGame();
       window.location.reload();
    };
    // @ts-expect-error
@@ -130,12 +128,8 @@ export function addDebugFunctions(): void {
       });
    };
    // @ts-expect-error
-   globalThis.offline = async (time?: number) => {
-      showModal({
-         title: t(L.OfflineTime),
-         children: <OfflineTimeModal offlineTime={time ?? G.save.state.offlineTime} />,
-         size: "sm",
-      });
+   globalThis.offline = (time: number) => {
+      G.save.state.offlineTime += time;
    };
    // @ts-expect-error
    globalThis.reroll = async () => {

@@ -2,8 +2,7 @@
    "cSpell.words": [
       "aabb",
       "Cooldown",
-      "Mothership",
-      "msgpack"
+      "Mothership"
    ],
    "typescript.tsdk": "node_modules\\typescript\\lib",
    "editor.codeActionsOnSave": {

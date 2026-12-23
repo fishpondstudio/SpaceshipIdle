@@ -1,5 +1,5 @@
-import type { IPCService } from "@spaceship-idle/electron/src/IPCService";
 import { rpcClient } from "@spaceship-idle/shared/src/thirdparty/TRPCClient";
+import type { IPCService } from "../../../electron/src/IPCService";
 
 export function isSteam(): boolean {
    return typeof IPCBridge !== "undefined";
