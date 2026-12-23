@@ -1,22 +1,22 @@
 .sf-frame {
-   border-image: url("../assets/images/Frame.svg") 10 10 10 10 fill / 10px 10px 10px 10px;
-   min-width: 10px;
-   min-height: 10px;
+   border-image: url("../assets/images/Frame.svg") 10 10 10 10 fill / 1rem 1rem 1rem 1rem;
+   min-width: 1rem;
+   min-height: 1rem;
    background-color: transparent;
 
    &.top {
-      border-image: url("../assets/images/FrameTop.svg") 10 10 10 10 fill / 10px 10px 10px 10px;
+      border-image: url("../assets/images/FrameTop.svg") 10 10 10 10 fill / 1rem 1rem 1rem 1rem;
       &.highlight {
-         border-image: url("../assets/images/FrameTopHighlight.svg") 10 10 10 10 fill / 10px 10px 10px 10px;
+         border-image: url("../assets/images/FrameTopHighlight.svg") 10 10 10 10 fill / 1rem 1rem 1rem 1rem;
       }
    }
 
    &.highlight {
-      border-image: url("../assets/images/FrameHighlight.svg") 10 10 10 10 fill / 10px 10px 10px 10px;
+      border-image: url("../assets/images/FrameHighlight.svg") 10 10 10 10 fill / 1rem 1rem 1rem 1rem;
    }
 
    .mantine-ScrollArea-scrollbar:where([data-orientation="vertical"]) {
-      padding-bottom: 12px;
+      padding-bottom: 1.2rem;
    }
 
    .mantine-ScrollArea-thumb {
@@ -29,7 +29,7 @@
    flex-direction: row;
    align-items: center;
    font-size: var(--mantine-font-size-sm);
-   margin: -5px 10px;
+   margin: -0.5rem 1rem;
    text-transform: uppercase;
    font-weight: bold;
    color: var(--mantine-color-dark-2);

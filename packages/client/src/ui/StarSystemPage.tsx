@@ -2,7 +2,7 @@ import { formatNumber, getElementCenter, hasFlag, setFlag, shuffle } from "@proj
 import { DefaultElementChoices, ExploreCostPerLightYear } from "../game/definitions/Constant";
 import { PlanetFlags, PlanetType, PlanetTypeLabel, type StarSystem, StarSystemFlags } from "../game/definitions/Galaxy";
 import { ShipClass } from "../game/definitions/ShipClass";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import {
    getConquestRewardBattleScore,
    getExploreCost,
@@ -16,14 +16,14 @@ import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
-import { showModal } from "../utils/ToggleModal";
 import { ChooseElementModal } from "./ChooseElementModal";
+import { showPanel } from "./common/ShowPanel";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { ResourceListComp } from "./components/ResourceListComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
-import { playClick, playError, playUpgrade } from "./Sound";
+import { playSound } from "./Sound";
 
 export function StarSystemPage({ starSystem }: { starSystem: StarSystem }): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
@@ -110,6 +110,7 @@ function ConquestRewardsComp({ starSystem }: { starSystem: StarSystem }): React.
             ) : (
                <button
                   className="btn w100 row g5 py5"
+                  data-skip-sound
                   disabled={
                      !allBattled ||
                      current < required ||
@@ -121,10 +122,10 @@ function ConquestRewardsComp({ starSystem }: { starSystem: StarSystem }): React.
                         current < required ||
                         hasFlag(starSystem.flags, StarSystemFlags.ConquestRewardClaimed)
                      ) {
-                        playError();
+                        playSound("error");
                         return;
                      }
-                     playUpgrade();
+                     playSound("upgrade");
                      const candidates = getElementsInShipClass(getShipClassByIndex(starSystem.distance));
                      const choices = shuffle(candidates.slice(0, DefaultElementChoices * 2)).slice(
                         0,
@@ -138,10 +139,7 @@ function ConquestRewardsComp({ starSystem }: { starSystem: StarSystem }): React.
                         G.save.data.elementChoices.push(elementChoice);
                         starSystem.flags = setFlag(starSystem.flags, StarSystemFlags.ConquestRewardClaimed);
                         GameStateUpdated.emit();
-                        showModal({
-                           children: <ChooseElementModal choice={elementChoice} permanent={false} />,
-                           size: "xl",
-                        });
+                        showPanel(ChooseElementModal, { choice: elementChoice, permanent: false });
                      }
                   }}
                >
@@ -166,7 +164,6 @@ function PlanetsComp({ starSystem }: { starSystem: StarSystem }): React.ReactNod
                   key={planet.id}
                   className="pointer"
                   onClick={() => {
-                     playClick();
                      G.scene.getCurrent(GalaxyScene)?.select(planet.id);
                   }}
                >
@@ -238,17 +235,18 @@ function ExplorationComp({ starSystem }: { starSystem: StarSystem }): React.Reac
          <div className="mx10">
             <button
                className="btn w100"
+               data-skip-sound
                disabled={!canExplore || !canSpendResource("VictoryPoint", exploreCost, G.save.state.resources)}
                onClick={(e) => {
                   if (!canExplore) {
-                     playError();
+                     playSound("error");
                      return;
                   }
                   if (!trySpendResource("VictoryPoint", exploreCost, G.save.state.resources)) {
-                     playError();
+                     playSound("error");
                      return;
                   }
-                  playUpgrade();
+                  playSound("upgrade");
                   starSystem.discovered = true;
                   addResource("XP", xp, G.save.state.resources, getElementCenter(e.target as HTMLElement));
                   GameStateUpdated.emit();
@@ -256,7 +254,7 @@ function ExplorationComp({ starSystem }: { starSystem: StarSystem }): React.Reac
             >
                <FloatingTip
                   w={300}
-                  label={
+                  label={() => (
                      <>
                         {html($t(L.ExplorationCostDesc$1, ExploreCostPerLightYear), { className: "render-html" })}
                         <div className="h5" />
@@ -264,7 +262,7 @@ function ExplorationComp({ starSystem }: { starSystem: StarSystem }): React.Reac
                            <ResourceListComp res={{ VictoryPoint: -exploreCost }} />
                         </div>
                      </>
-                  }
+                  )}
                >
                   <div className="row g5 py5">
                      <div className="mi">explore</div>

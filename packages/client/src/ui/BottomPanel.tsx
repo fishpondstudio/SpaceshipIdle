@@ -9,7 +9,8 @@ import {
    GalaxyTabElementId,
    ResearchTabElementId,
 } from "../game/definitions/Constant";
-import { GameState, GameStateFlags, GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated, OnSceneSwitched, RequestHighlighter } from "../game/Events";
+import { GameState, GameStateFlags } from "../game/GameState";
 import { hasUnequippedAddon } from "../game/logic/AddonLogic";
 import { BattleStatus } from "../game/logic/BattleStatus";
 import { BattleType } from "../game/logic/BattleType";
@@ -31,23 +32,20 @@ import { GalaxyScene } from "../scenes/GalaxyScene";
 import { ShipScene } from "../scenes/ShipScene";
 import { TechTreeScene } from "../scenes/TechTreeScene";
 import { G } from "../utils/Global";
-import { refreshOnTypedEvent } from "../utils/Hook";
+import { refreshOnTypedEvent, refreshOnTypedEventWhen } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
-import { OnSceneSwitched } from "../utils/SceneManager";
 import { Scenes } from "../utils/Scenes";
-import { showModal } from "../utils/ToggleModal";
 import { AddonPage } from "./AddonPage";
 import { AugmentPage } from "./AugmentPage";
 import { CatalystPage } from "./CatalystPage";
 import { ChooseElementModal } from "./ChooseElementModal";
+import { showPanel } from "./common/ShowPanel";
+import { hideSidebar } from "./common/SidebarManager";
 import { FloatingTip } from "./components/FloatingTip";
 import { hideLoading, showLoading } from "./components/LoadingComp";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { DirectivePage } from "./DirectivePage";
-import { RequestHighlighter } from "./Highlighter";
-import { hideSidebar, setSidebar } from "./Sidebar";
-import { playClick } from "./Sound";
 import { TutorialProgressModal } from "./TutorialProgressModal";
 
 function SpeedSwitcher({ speed }: { speed: number }): React.ReactNode {
@@ -56,9 +54,9 @@ function SpeedSwitcher({ speed }: { speed: number }): React.ReactNode {
          <button
             className="btn text-lg filled"
             style={{
-               padding: "5px 10px",
+               padding: "0.5rem 1rem",
                position: "absolute",
-               bottom: 10,
+               bottom: "1rem",
                left: "50%",
                transform: "translateX(-50%)",
                border: "1px solid var(--mantine-color-default-border)",
@@ -86,8 +84,8 @@ function SpeedSwitcher({ speed }: { speed: number }): React.ReactNode {
       <SegmentedControl
          style={{
             position: "absolute",
-            bottom: 10,
-            width: 300,
+            bottom: "1rem",
+            width: "30rem",
             left: "50%",
             transform: "translateX(-50%)",
             border: "1px solid var(--mantine-color-default-border)",
@@ -108,8 +106,6 @@ function SpeedSwitcher({ speed }: { speed: number }): React.ReactNode {
    );
 }
 
-const sceneWidth = 60 * 5;
-
 function Tutorial(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (!hasFlag(G.save.state.flags, GameStateFlags.ShowTutorial)) {
@@ -122,17 +118,14 @@ function Tutorial(): React.ReactNode {
    const [progress, total] = tutorial.progress(G.save.state, G.runtime);
    return (
       <div
-         className="row panel g5"
+         className="scene-switcher row panel g5"
          style={{
-            position: "absolute",
-            width: sceneWidth,
-            bottom: 67,
-            padding: "5px 6px",
-            left: `calc(50vw - ${sceneWidth / 2}px)`,
+            bottom: "6.7rem",
+            padding: "0.5rem 0.6rem",
             background: "var(--mantine-color-dark-8)",
          }}
          onMouseEnter={() => {
-            RequestHighlighter.emit(tutorial.elementId ?? null);
+            RequestHighlighter.emit(tutorial.elementId ? `#${tutorial.elementId}` : null);
          }}
          onMouseLeave={() => {
             RequestHighlighter.emit(null);
@@ -141,12 +134,12 @@ function Tutorial(): React.ReactNode {
          <div className="mi lg">flag</div>
          <FloatingTip
             position="top"
-            label={
+            label={() => (
                <>
                   <div>{tutorial.name()}</div>
                   {html(tutorial.desc())}
                </>
-            }
+            )}
          >
             <div className="f1 text-sm" style={{ overflow: "hidden" }}>
                <div className="row">
@@ -167,12 +160,7 @@ function Tutorial(): React.ReactNode {
          <div
             className="mi pointer"
             onClick={() => {
-               showModal({
-                  children: <TutorialProgressModal />,
-                  size: "lg",
-                  dismiss: true,
-                  title: $t(L.TutorialProgress),
-               });
+               showPanel(TutorialProgressModal, {}, { dismissible: true });
             }}
          >
             more_vert
@@ -189,19 +177,16 @@ function SceneSwitcher(): React.ReactNode {
       <>
          <Tutorial />
          <SegmentedControl
+            className="scene-switcher"
             style={{
-               position: "absolute",
-               width: sceneWidth,
-               bottom: 10,
-               left: `calc(50vw - ${sceneWidth / 2}px)`,
+               bottom: "1rem",
                border: "1px solid var(--mantine-color-default-border)",
             }}
             styles={{
-               label: { overflow: "visible", padding: "5px 0" },
+               label: { overflow: "visible", padding: "0.5rem 0" },
                innerLabel: { display: "flex", justifyContent: "center" },
             }}
             onChange={(value) => {
-               playClick();
                hideSidebar();
                switch (value) {
                   case Scenes.ShipScene:
@@ -211,28 +196,26 @@ function SceneSwitcher(): React.ReactNode {
                      G.scene.loadScene(TechTreeScene);
                      break;
                   case CatalystPage.name:
-                     setSidebar(<CatalystPage />);
+                     showPanel(CatalystPage, {});
                      break;
                   case Scenes.GalaxyScene:
                      G.scene.loadScene(GalaxyScene);
                      break;
                   case AddonPage.name:
-                     setSidebar(<AddonPage />);
+                     showPanel(AddonPage, {});
                      break;
                   case AugmentPage.name:
-                     setSidebar(<AugmentPage />);
+                     showPanel(AugmentPage, {});
                      break;
                   case DirectivePage.name:
-                     setSidebar(<DirectivePage />);
+                     showPanel(DirectivePage, {});
                      break;
                   case Scenes.ElementsScene:
                      G.scene.loadScene(ElementsScene);
                      if (G.save.data.permanentElementChoices.length > 0) {
-                        showModal({
-                           children: (
-                              <ChooseElementModal choice={G.save.data.permanentElementChoices[0]} permanent={true} />
-                           ),
-                           size: "xl",
+                        showPanel(ChooseElementModal, {
+                           choice: G.save.data.permanentElementChoices[0],
+                           permanent: true,
                         });
                      }
                      break;
@@ -242,7 +225,7 @@ function SceneSwitcher(): React.ReactNode {
             data={[
                {
                   label: (
-                     <FloatingTip position="top" label={$t(L.TabSpaceship)}>
+                     <FloatingTip position="top" label={() => $t(L.TabSpaceship)}>
                         <TextureComp name="Others/Spaceship24" />
                      </FloatingTip>
                   ),
@@ -254,7 +237,7 @@ function SceneSwitcher(): React.ReactNode {
                },
                {
                   label: (
-                     <FloatingTip position="top" label={$t(L.TabResearch)}>
+                     <FloatingTip position="top" label={() => $t(L.TabResearch)}>
                         <TextureComp id={ResearchTabElementId} name="Others/Research24" />
                      </FloatingTip>
                   ),
@@ -290,7 +273,7 @@ function DirectiveTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasSelectableDirectives(G.save.state)) {
       return (
-         <FloatingTip position="top" label={$t(L.YouCanIssueDirectivesTooltip)}>
+         <FloatingTip position="top" label={() => $t(L.YouCanIssueDirectivesTooltip)}>
             <Indicator color="red" processing>
                <TextureComp name="Others/Directive24" />
             </Indicator>
@@ -298,7 +281,7 @@ function DirectiveTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={$t(L.TabDirective)}>
+      <FloatingTip position="top" label={() => $t(L.TabDirective)}>
          <TextureComp name="Others/Directive24" />
       </FloatingTip>
    );
@@ -329,11 +312,13 @@ function GalaxyTabLabel(): React.ReactNode {
       return (
          <FloatingTip
             position="top"
-            label={tooltip.map((t, i) => (
-               <div key={i} className={cls(i === 0 ? null : "mt10")}>
-                  {t}
-               </div>
-            ))}
+            label={() =>
+               tooltip.map((t, i) => (
+                  <div key={i} className={cls(i === 0 ? null : "mt10")}>
+                     {t}
+                  </div>
+               ))
+            }
          >
             <Indicator color="red" processing>
                <TextureComp id={GalaxyTabElementId} name="Others/Galaxy24" />
@@ -342,7 +327,7 @@ function GalaxyTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={$t(L.TabGalaxy)}>
+      <FloatingTip position="top" label={() => $t(L.TabGalaxy)}>
          <TextureComp id={GalaxyTabElementId} name="Others/Galaxy24" />
       </FloatingTip>
    );
@@ -352,7 +337,7 @@ function CatalystTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasCatalystToChoose(G.save, G.runtime)) {
       return (
-         <FloatingTip position="top" label={$t(L.YouHaveCatalystToChooseTooltip)}>
+         <FloatingTip position="top" label={() => $t(L.YouHaveCatalystToChooseTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={CatalystTabElementId} name="Others/Catalyst24" />
             </Indicator>
@@ -360,7 +345,7 @@ function CatalystTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={$t(L.TabCatalyst)}>
+      <FloatingTip position="top" label={() => $t(L.TabCatalyst)}>
          <TextureComp id={CatalystTabElementId} name="Others/Catalyst24" />
       </FloatingTip>
    );
@@ -370,7 +355,7 @@ function ElementTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasUnassignedElements(G.save.state)) {
       return (
-         <FloatingTip position="top" label={$t(L.YouHaveUnassignedElementTooltip)}>
+         <FloatingTip position="top" label={() => $t(L.YouHaveUnassignedElementTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={ElementTabElementId} name="Others/Element24" />
             </Indicator>
@@ -379,7 +364,7 @@ function ElementTabLabel(): React.ReactNode {
    }
    if (hasUpgradeableElements(G.save.state)) {
       return (
-         <FloatingTip position="top" label={$t(L.YouHaveUpgradeableElementTooltip)}>
+         <FloatingTip position="top" label={() => $t(L.YouHaveUpgradeableElementTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={ElementTabElementId} name="Others/Element24" />
             </Indicator>
@@ -387,7 +372,7 @@ function ElementTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={$t(L.TabElement)}>
+      <FloatingTip position="top" label={() => $t(L.TabElement)}>
          <TextureComp name="Others/Element24" />
       </FloatingTip>
    );
@@ -397,7 +382,7 @@ function AddonTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasUnequippedAddon(G.save.state)) {
       return (
-         <FloatingTip position="top" label={$t(L.YouHaveUnequippedAddonTooltip)}>
+         <FloatingTip position="top" label={() => $t(L.YouHaveUnequippedAddonTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={AddonTabElementId} name="Others/Addon24" />
             </Indicator>
@@ -405,14 +390,19 @@ function AddonTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={$t(L.TabAddon)}>
+      <FloatingTip position="top" label={() => $t(L.TabAddon)}>
          <TextureComp id={AddonTabElementId} name="Others/Addon24" />
       </FloatingTip>
    );
 }
 
 export function BottomPanel(): React.ReactNode {
-   refreshOnTypedEvent(GameStateUpdated);
+   refreshOnTypedEventWhen(GameStateUpdated, () => [
+      G.runtime?.battleType,
+      G.runtime?.battleStatus,
+      G.speed,
+      G.save?.options.language,
+   ]);
    if (!G.runtime) {
       return null;
    }

@@ -16,14 +16,8 @@ import {
 import { ProjectileFlag } from "../definitions/ProjectileFlag";
 import { ShipClass } from "../definitions/ShipClass";
 import { buildingStatusEffectKey } from "../definitions/StatusEffect";
-import {
-   type GameState,
-   GameStateUpdated,
-   hashGameStatePair,
-   type SaveGame,
-   StopWarpCondition,
-   type Tiles,
-} from "../GameState";
+import { GameStateUpdated } from "../Events";
+import { type GameState, hashGameStatePair, type SaveGame, StopWarpCondition, type Tiles } from "../GameState";
 import { tickAddon } from "./AddonLogic";
 import { showInfo } from "./AlertLogic";
 import type { BattleInfo } from "./BattleInfo";

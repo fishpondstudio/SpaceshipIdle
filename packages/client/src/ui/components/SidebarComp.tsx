@@ -1,5 +1,5 @@
 import { CloseButton, ScrollArea } from "@mantine/core";
-import { hideSidebar } from "../Sidebar";
+import { hideSidebar } from "../common/SidebarManager";
 
 export function SidebarComp({
    title,
@@ -9,15 +9,15 @@ export function SidebarComp({
       <div
          className="sf-frame"
          style={{
-            margin: "42px 10px 10px 10px",
-            height: "calc(100vh - 60px - 10px)",
+            margin: "4.2rem 1rem 1rem 1rem",
+            height: "calc(100% - 7rem)",
             display: "flex",
             flexDirection: "column",
          }}
       >
          <div className="row m10">
             <div className="f1">{title}</div>
-            <CloseButton onClick={() => hideSidebar()} />
+            <CloseButton onClick={hideSidebar} />
          </div>
          <div className="divider" />
          <ScrollArea scrollbars="y" className="f1">

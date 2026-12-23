@@ -2,7 +2,8 @@ import { Menu } from "@mantine/core";
 import { cls, formatNumber, range, setFlag } from "@project/shared/src/utils/Helper";
 import { memo, useCallback } from "react";
 import { WarpElementId } from "../game/definitions/Constant";
-import { type GameState, GameStateFlags, GameStateUpdated, StopWarpCondition } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
+import { type GameState, GameStateFlags, StopWarpCondition } from "../game/GameState";
 import { getMaxTimeWarp, resourceOf } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
@@ -10,7 +11,6 @@ import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
-import { playClick } from "./Sound";
 
 export function WarpSpeedMenuComp({ gs }: { gs: GameState }): React.ReactNode {
    const onSpeedChange = useCallback(
@@ -27,16 +27,16 @@ export function WarpSpeedMenuComp({ gs }: { gs: GameState }): React.ReactNode {
    return (
       <Menu position="bottom-end">
          <FloatingTip
-            label={
+            label={() => (
                <>
                   {html($t(L.TimeWarpTooltipHTML$1$2, formatNumber(G.speed), formatNumber(warp)))}
                   <div className="divider mx-10 my5"></div>
                   <MaxTimeWarpComp gs={gs} />
                </>
-            }
+            )}
          >
             <Menu.Target>
-               <div className="block pointer" style={{ width: 85 }}>
+               <div className="block pointer" style={{ width: "8.5rem" }}>
                   <TextureComp
                      id={WarpElementId}
                      className={cls(G.speed > 1 ? "spin" : null)}
@@ -103,7 +103,6 @@ function _WarpMenu({
                      </div>
                   }
                   onClick={() => {
-                     playClick();
                      onSpeedChange(i);
                   }}
                >
@@ -124,7 +123,6 @@ function WarpStopConditionComp(): React.ReactNode {
          <Menu.Label>{$t(L.StopWhenWarmongerPenalty)}</Menu.Label>
          <Menu.Item
             onClick={() => {
-               playClick();
                G.save.data.stopWarpCondition = StopWarpCondition.Never;
             }}
             leftSection={
@@ -139,7 +137,6 @@ function WarpStopConditionComp(): React.ReactNode {
          </Menu.Item>
          <Menu.Item
             onClick={() => {
-               playClick();
                G.save.data.stopWarpCondition = StopWarpCondition.Zero;
             }}
             leftSection={
@@ -154,7 +151,6 @@ function WarpStopConditionComp(): React.ReactNode {
          </Menu.Item>
          <Menu.Item
             onClick={() => {
-               playClick();
                G.save.data.stopWarpCondition = StopWarpCondition.Minimum;
             }}
             leftSection={

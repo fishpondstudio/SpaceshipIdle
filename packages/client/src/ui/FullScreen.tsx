@@ -1,8 +1,6 @@
-import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import { useState } from "react";
+import { UpdateFullScreen } from "../game/Events";
 import { useTypedEvent } from "../utils/Hook";
-
-export const UpdateFullScreen = new TypedEvent<React.ReactNode>();
 
 export function setFullScreen(content: React.ReactNode) {
    UpdateFullScreen.emit(content);

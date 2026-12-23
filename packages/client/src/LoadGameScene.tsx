@@ -3,8 +3,8 @@ import { GalaxyScene } from "./scenes/GalaxyScene";
 import { ShipScene } from "./scenes/ShipScene";
 import { TechTreeScene } from "./scenes/TechTreeScene";
 import { AddonPage } from "./ui/AddonPage";
+import { showPanel } from "./ui/common/ShowPanel";
 import { DirectivePage } from "./ui/DirectivePage";
-import { setSidebar } from "./ui/Sidebar";
 import { G } from "./utils/Global";
 
 export function loadGameScene() {
@@ -20,11 +20,11 @@ export function loadGameScene() {
          break;
       }
       case "addon": {
-         setSidebar(<AddonPage />);
+         showPanel(AddonPage, {});
          break;
       }
       case "directive": {
-         setSidebar(<DirectivePage />);
+         showPanel(DirectivePage, {});
          break;
       }
       case "galaxy": {

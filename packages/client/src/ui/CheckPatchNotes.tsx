@@ -5,7 +5,6 @@ import { getBuildNumber, getVersion } from "../game/Version";
 import { openUrl } from "../rpc/SteamClient";
 import { $t, L } from "../utils/i18n";
 import { html } from "./components/RenderHTMLComp";
-import { playClick } from "./Sound";
 
 export function checkPatchNotes(options: GameOption): void {
    if (options.build === getBuildNumber()) {
@@ -17,7 +16,6 @@ export function checkPatchNotes(options: GameOption): void {
          <div
             className="pointer row"
             onClick={() => {
-               playClick();
                openUrl(PatchNotesUrl);
                notifications.hide(id);
             }}

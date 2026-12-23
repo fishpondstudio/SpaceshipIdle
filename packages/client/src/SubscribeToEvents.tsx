@@ -12,13 +12,13 @@ import { BattleType } from "./game/logic/BattleType";
 import { RequestParticle } from "./game/logic/RequestParticle";
 import { addStat } from "./game/logic/ResourceLogic";
 import { OnBattleStatusChanged } from "./game/logic/Runtime";
+import { showPanel } from "./ui/common/ShowPanel";
 import { getTextureSpriteStyle } from "./ui/components/TextureComp";
 import { PeaceTreatyModal } from "./ui/PeaceTreatyModal";
 import { runFunc, sequence } from "./utils/actions/Actions";
 import { CustomAction } from "./utils/actions/CustomAction";
 import { Easing } from "./utils/actions/Easing";
 import { G } from "./utils/Global";
-import { showModal } from "./utils/ToggleModal";
 
 export function subscribeToEvents(): void {
    OnBattleStatusChanged.on(({ status, prevStatus }) => {
@@ -33,16 +33,10 @@ export function subscribeToEvents(): void {
                   addStat("Victory", 1, G.save.state.stats);
                   addStat("WinningStreak", 1, G.save.state.stats);
                }
-               showModal({
-                  children: (
-                     <PeaceTreatyModal
-                        battleScore={Math.floor((100 * stat.currentHp) / stat.maxHp)}
-                        name={G.runtime.right.name}
-                        battleInfo={G.runtime.battleInfo}
-                     />
-                  ),
-                  size: "xl",
-                  dismiss: false,
+               showPanel(PeaceTreatyModal, {
+                  battleScore: Math.floor((100 * stat.currentHp) / stat.maxHp),
+                  name: G.runtime.right.name,
+                  battleInfo: G.runtime.battleInfo,
                });
                G.speed = 0;
                autoSave();
@@ -133,8 +127,8 @@ function playParticle(texture: string, from: IHaveXY, target: IHaveXY, count: nu
 
       if (style) {
          particle.style.backgroundImage = String(style.backgroundImage);
-         particle.style.width = `${style.width}px`;
-         particle.style.height = `${style.height}px`;
+         particle.style.width = String(style.width);
+         particle.style.height = String(style.height);
          particle.style.backgroundPosition = String(style.backgroundPosition);
          particle.style.backgroundSize = String(style.backgroundSize);
          particle.style.imageRendering = String(style.imageRendering);

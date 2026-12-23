@@ -7,6 +7,7 @@ import { getBuildingName } from "../game/logic/BuildingLogic";
 import { Side } from "../game/logic/Side";
 import { G } from "../utils/Global";
 import { $t, L } from "../utils/i18n";
+import { pxToRem } from "./common/UIScaling";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 
@@ -24,8 +25,8 @@ export function TimerPanel(): React.ReactNode {
                : null,
          )}
          style={{
-            width: timerPanelWidth,
-            left: `calc(50vw - ${timerPanelWidth / 2}px)`,
+            width: pxToRem(timerPanelWidth),
+            left: `calc(50% - ${pxToRem(timerPanelWidth / 2)})`,
          }}
       >
          <div className="timer">{formatHMS(G.runtime.battleSeconds * 1000)}</div>
@@ -65,16 +66,16 @@ function HPComponent({ side }: { side: Side }): React.ReactNode {
          className="sf-frame"
          style={{
             position: "absolute",
-            top: 10,
+            top: "1rem",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            width: 400,
-            height: 50,
-            padding: "0 10px",
+            width: "40rem",
+            height: "5rem",
+            padding: "0 1rem",
             maxWidth: "40vw",
             fontSize: "var(--mantine-font-size-sm)",
-            ...(side === Side.Left ? { left: 10 } : { right: 10 }),
+            ...(side === Side.Left ? { left: "1rem" } : { right: "1rem" }),
          }}
       >
          <div className="h5"></div>
@@ -96,17 +97,19 @@ function DamageComponent({ side }: { side: Side }): React.ReactNode {
    const damageStat = side === Side.Left ? G.runtime.rightStat : G.runtime.leftStat;
    const suddenDeathDamage = G.runtime.suddenDeathDamage(side);
    return (
-      <div className="battle-panel" style={side === Side.Left ? { left: 10 } : { right: 10 }}>
+      <div className="battle-panel" style={side === Side.Left ? { left: "1rem" } : { right: "1rem" }}>
          {suddenDeathDamage > 0 ? (
             <FloatingTip
-               label={html(
-                  $t(
-                     L.SuddenDeathTooltipV2$1$2$3,
-                     SuddenDeathUndamagedSec,
-                     SuddenDeathSeconds,
-                     formatNumber(suddenDeathDamage),
-                  ),
-               )}
+               label={() =>
+                  html(
+                     $t(
+                        L.SuddenDeathTooltipV2$1$2$3,
+                        SuddenDeathUndamagedSec,
+                        SuddenDeathSeconds,
+                        formatNumber(suddenDeathDamage),
+                     ),
+                  )
+               }
             >
                <div className="row text-red mb10">
                   <div>{$t(L.SuddenDeath)}</div>
@@ -119,19 +122,19 @@ function DamageComponent({ side }: { side: Side }): React.ReactNode {
          <table style={{ tableLayout: "fixed" }}>
             <thead>
                <tr className="text-xs text-space text-uppercase">
-                  <th style={{ width: 100 }} />
-                  <th className="text-right" style={{ width: 60 }}>
-                     <FloatingTip label={$t(L.ActualDamageTooltip)}>
+                  <th style={{ width: "10rem" }} />
+                  <th className="text-right" style={{ width: "6rem" }}>
+                     <FloatingTip label={() => $t(L.ActualDamageTooltip)}>
                         <div>{$t(L.Actual)}</div>
                      </FloatingTip>
                   </th>
-                  <th style={{ width: 50 }} />
-                  <th className="text-right" style={{ width: 60 }}>
+                  <th style={{ width: "5rem" }} />
+                  <th className="text-right" style={{ width: "6rem" }}>
                      {$t(L.Raw)}
                   </th>
-                  <th style={{ width: 50 }} />
-                  <th style={{ width: 50 }}>
-                     <FloatingTip label={$t(L.ReducedDamageTooltip)}>
+                  <th style={{ width: "5rem" }} />
+                  <th style={{ width: "5rem" }}>
+                     <FloatingTip label={() => $t(L.ReducedDamageTooltip)}>
                         <div>{$t(L.Reduced)}</div>
                      </FloatingTip>
                   </th>
@@ -143,20 +146,20 @@ function DamageComponent({ side }: { side: Side }): React.ReactNode {
                   const rawDamage = damageStat.rawDamage[value];
                   return (
                      <tr key={key}>
-                        <td style={{ width: 100 }}>{DamageTypeLabel[value]()}</td>
-                        <td className="text-right" style={{ width: 60 }}>
+                        <td style={{ width: "10rem" }}>{DamageTypeLabel[value]()}</td>
+                        <td className="text-right" style={{ width: "6rem" }}>
                            {formatNumber(actualDamage)}
                         </td>
-                        <td style={{ width: 60 }} className={cls(side === Side.Left ? "text-green" : "text-red")}>
+                        <td style={{ width: "6rem" }} className={cls(side === Side.Left ? "text-green" : "text-red")}>
                            +{formatNumber(damageStat.actualDamages.get(-1)?.[value] ?? 0)}
                         </td>
-                        <td className="text-right" style={{ width: 60 }}>
+                        <td className="text-right" style={{ width: "6rem" }}>
                            {formatNumber(rawDamage)}
                         </td>
-                        <td style={{ width: 60 }} className={cls(side === Side.Left ? "text-green" : "text-red")}>
+                        <td style={{ width: "6rem" }} className={cls(side === Side.Left ? "text-green" : "text-red")}>
                            +{formatNumber(damageStat.rawDamages.get(-1)?.[value] ?? 0)}
                         </td>
-                        <td className="text-right" style={{ width: 60 }}>
+                        <td className="text-right" style={{ width: "6rem" }}>
                            {formatPercent(divide(rawDamage - actualDamage, rawDamage))}
                         </td>
                      </tr>
@@ -170,9 +173,9 @@ function DamageComponent({ side }: { side: Side }): React.ReactNode {
             <table style={{ tableLayout: "fixed" }}>
                <thead>
                   <tr className="text-xs text-space text-uppercase">
-                     <th style={{ width: 100 }} />
-                     <th className="text-right" style={{ width: 60 }}>
-                        <FloatingTip label={$t(L.ActualDamageTooltip)}>
+                     <th style={{ width: "10rem" }} />
+                     <th className="text-right" style={{ width: "6rem" }}>
+                        <FloatingTip label={() => $t(L.ActualDamageTooltip)}>
                            <div>{$t(L.Actual)}</div>
                         </FloatingTip>
                      </th>

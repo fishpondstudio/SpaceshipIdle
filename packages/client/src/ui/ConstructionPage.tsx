@@ -13,8 +13,8 @@ import { memo, type ReactNode, useCallback, useMemo, useState } from "react";
 import { Config } from "../game/Config";
 import type { Building } from "../game/definitions/Buildings";
 import { type BuildingType, BuildingTypeLabel } from "../game/definitions/BuildingType";
-import { GameOptionFlag, GameOptionUpdated } from "../game/GameOption";
-import { GameStateUpdated } from "../game/GameState";
+import { GameOptionUpdated, GameStateUpdated } from "../game/Events";
+import { GameOptionFlag } from "../game/GameOption";
 import { makeTile } from "../game/ITileData";
 import { getBuildingCost, getBuildingName, getUnlockedBuildings } from "../game/logic/BuildingLogic";
 import { canSpendResources, trySpendResources } from "../game/logic/ResourceLogic";
@@ -31,7 +31,7 @@ import { VideoTutorialComp } from "./components/VideoTutorialComp";
 import type { ITileWithGameState } from "./ITileWithGameState";
 import { NotConnectedPage } from "./NotConnectedPage";
 import { NotWithinExtentPage } from "./NotWithinExtentPage";
-import { playError } from "./Sound";
+import { playSound } from "./Sound";
 
 export function ConstructionPage({ tile, gs }: ITileWithGameState): ReactNode {
    refreshOnTypedEvent(GameOptionUpdated);
@@ -43,7 +43,7 @@ export function ConstructionPage({ tile, gs }: ITileWithGameState): ReactNode {
             gs.tiles.set(tile, makeTile(building, 1));
             GameStateUpdated.emit();
          } else {
-            playError();
+            playSound("error");
          }
       },
       [gs, tile],
@@ -178,14 +178,14 @@ function _BuildingListComp({
    const def = Config.Buildings[building];
    const label = BuildingTypeLabel[def.type]();
    return (
-      <FloatingTip w={300} label={<BuildingTooltip building={building} />} key={building}>
+      <FloatingTip w={300} label={() => <BuildingTooltip building={building} />} key={building}>
          <div
             className="row p10 m10"
             onClick={onClick.bind(null, building)}
             style={{
                cursor: canBuild ? "pointer" : "not-allowed",
                border: "1px solid rgba(255,255,255,0.15)",
-               borderRadius: 5,
+               borderRadius: "0.5rem",
                opacity: canBuild ? 1 : 0.25,
             }}
          >
@@ -243,7 +243,7 @@ function _BuildingGridComp({
    onClick: (building: Building) => void;
 }): React.ReactNode {
    return (
-      <FloatingTip w={300} label={<BuildingTooltip building={building} />}>
+      <FloatingTip w={300} label={() => <BuildingTooltip building={building} />}>
          <div className={cls("item", canBuild ? null : "disabled")} onClick={onClick.bind(null, building)}>
             <TextureComp name={`Building/${building}`} width={32} />
          </div>

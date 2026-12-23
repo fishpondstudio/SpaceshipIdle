@@ -1,9 +1,8 @@
 import { LoadingOverlay } from "@mantine/core";
-import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import { useState } from "react";
+import { SetLoading } from "../../game/Events";
 import { useTypedEvent } from "../../utils/Hook";
 
-const SetLoading = new TypedEvent<boolean>();
 let _isLoading = true;
 
 export function isLoading(): boolean {

@@ -1,6 +1,6 @@
 import type React from "react";
 import { Augments, getAugments } from "../game/definitions/Augments";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { canSpendResource, refundResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
@@ -10,7 +10,7 @@ import { html } from "./components/RenderHTMLComp";
 import { ResourceListComp } from "./components/ResourceListComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
-import { playClick, playError } from "./Sound";
+import { playSound } from "./Sound";
 
 export function AugmentPage(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
@@ -50,7 +50,7 @@ export function AugmentPage(): React.ReactNode {
                         </div>
                         <div className="divider dashed mx-10 my10" />
                         <div className="row">
-                           <FloatingTip label={Augments[augment].desc(level, G.runtime)}>
+                           <FloatingTip label={() => Augments[augment].desc(level, G.runtime)}>
                               <div className="f1">{$t(L.Level$1, level)}</div>
                            </FloatingTip>
                            <button
@@ -58,17 +58,16 @@ export function AugmentPage(): React.ReactNode {
                               className="btn text-sm"
                               onClick={() => {
                                  if (!trySpendResource("Quantum", upgradeCost, G.save.state.resources)) {
-                                    playError();
+                                    playSound("error");
                                     return;
                                  }
-                                 playClick();
                                  G.save.state.augments.set(augment, level + 1);
                                  GameStateUpdated.emit();
                               }}
                            >
                               <FloatingTip
                                  w={300}
-                                 label={
+                                 label={() => (
                                     <>
                                        {$t(L.Level$1WillHaveTheFollowingEffect, level + 1)}
                                        <div className="text-space">{Augments[augment].desc(level + 1, G.runtime)}</div>
@@ -79,7 +78,7 @@ export function AugmentPage(): React.ReactNode {
                                           <ResourceListComp res={{ Quantum: -upgradeCost }} />
                                        </div>
                                     </>
-                                 }
+                                 )}
                               >
                                  <div>{$t(L.Upgrade)}</div>
                               </FloatingTip>
@@ -91,17 +90,16 @@ export function AugmentPage(): React.ReactNode {
                               className="btn text-sm red"
                               onClick={() => {
                                  if (!trySpendResource("VictoryPoint", level, G.save.state.resources)) {
-                                    playError();
+                                    playSound("error");
                                     return;
                                  }
-                                 playClick();
                                  refundResource("Quantum", totalCost, G.save.state.resources);
                                  G.save.state.augments.delete(augment);
                                  GameStateUpdated.emit();
                               }}
                            >
                               <FloatingTip
-                                 label={
+                                 label={() => (
                                     <>
                                        {html($t(L.ResettingToLevel0AndRefundAllTheQuantum$1, totalCost))}
                                        <div className="h10" />
@@ -111,7 +109,7 @@ export function AugmentPage(): React.ReactNode {
                                           <ResourceListComp res={{ VictoryPoint: -level }} />
                                        </div>
                                     </>
-                                 }
+                                 )}
                                  w={300}
                               >
                                  <div>{$t(L.Reset)}</div>
@@ -120,7 +118,7 @@ export function AugmentPage(): React.ReactNode {
                         </div>
                      </>
                   ) : (
-                     <FloatingTip label={html($t(L.UnlockAugmentTooltipHTML$1, starSystem.name))}>
+                     <FloatingTip label={() => html($t(L.UnlockAugmentTooltipHTML$1, starSystem.name))}>
                         <div className="row text-dimmed">
                            <div>{$t(L.UnlockWhenDiscover$1, starSystem.name)}</div>
                            <div className="f1" />

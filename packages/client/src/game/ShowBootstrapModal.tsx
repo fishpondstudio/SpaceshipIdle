@@ -1,25 +1,16 @@
 import { ChooseElementModal } from "../ui/ChooseElementModal";
+import { showPanel } from "../ui/common/ShowPanel";
 import { NewPlayerModal } from "../ui/NewPlayerModal";
-import { $t, L } from "../utils/i18n";
-import { showModal } from "../utils/ToggleModal";
 import type { SaveGame } from "./GameState";
 
 export function showBootstrapModal(save: SaveGame, isNewPlayer: boolean): void {
    if (isNewPlayer) {
-      showModal({
-         children: <NewPlayerModal />,
-         size: "lg",
-         title: $t(L.WelcomeToSpaceshipIdle),
-         dismiss: false,
-      });
+      showPanel(NewPlayerModal, {});
       return;
    }
 
    if (save.data.permanentElementChoices.length > 0) {
-      showModal({
-         children: <ChooseElementModal choice={save.data.permanentElementChoices[0]} permanent={true} />,
-         size: "xl",
-      });
+      showPanel(ChooseElementModal, { choice: save.data.permanentElementChoices[0], permanent: true });
       return;
    }
 }

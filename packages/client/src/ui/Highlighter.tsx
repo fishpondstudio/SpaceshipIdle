@@ -1,15 +1,13 @@
 import { getDefaultZIndex } from "@mantine/core";
-import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import { useState } from "react";
+import { RequestHighlighter } from "../game/Events";
 import { useTypedEvent } from "../utils/Hook";
-
-export const RequestHighlighter = new TypedEvent<string | null>();
 
 export function Highlighter(): React.ReactNode {
    const [style, setStyle] = useState<React.CSSProperties | undefined>();
    useTypedEvent(RequestHighlighter, (data) => {
       if (data) {
-         const element = document.getElementById(data);
+         const element = document.querySelector(data);
          if (element) {
             const rect = element.getBoundingClientRect();
             setStyle({

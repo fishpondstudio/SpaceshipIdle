@@ -2,7 +2,7 @@
    border: 1px solid var(--mantine-color-space-text);
    background: transparent;
    color: var(--mantine-color-space-text);
-   border-radius: 5px;
+   border-radius: 0.5rem;
    cursor: pointer;
    opacity: 0.8;
    transition: opacity 0.15s ease-in-out;

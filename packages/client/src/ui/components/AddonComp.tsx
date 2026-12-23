@@ -6,13 +6,13 @@ import { AbilityRangeLabel, AbilityRangeTexture } from "../../game/definitions/A
 import { AddonCraftInfo, AddonCraftRecipe } from "../../game/definitions/AddonCraftRecipe";
 import { type Addon, AddonRequirementLabel, Addons, getAddonEffect } from "../../game/definitions/Addons";
 import { ShipClass } from "../../game/definitions/ShipClass";
-import { GameStateUpdated } from "../../game/GameState";
+import { GameStateUpdated } from "../../game/Events";
 import { canCraftAddon, craftAddon } from "../../game/logic/AddonLogic";
 import { showSuccess } from "../../game/logic/AlertLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
 import { $t, L } from "../../utils/i18n";
-import { playError, playUpgrade } from "../Sound";
+import { playSound } from "../Sound";
 import { FloatingTip } from "./FloatingTip";
 import { html } from "./RenderHTMLComp";
 import { TextureComp } from "./TextureComp";
@@ -88,7 +88,7 @@ function _AddonComp({
                   <div className="f1" />
                   {texture && <TextureComp name={texture} />}
                   <div>{AbilityRangeLabel[def.range]()}</div>
-                  <FloatingTip label={$t(L.CurrentlyApplyingToConditionalTargets$1, count)}>
+                  <FloatingTip label={() => $t(L.CurrentlyApplyingToConditionalTargets$1, count)}>
                      <Badge variant="outline" color="green" circle>
                         {count}
                      </Badge>
@@ -105,7 +105,7 @@ function _AddonComp({
                {craftInfo && (
                   <FloatingTip
                      w={300}
-                     label={
+                     label={() => (
                         <>
                            <div>{html($t(L.ThisAddOnCanBeCraftedIntoTheFollowingAddOns))}</div>
                            <div className="h5" />
@@ -120,7 +120,7 @@ function _AddonComp({
                               })}
                            </div>
                         </>
-                     }
+                     )}
                   >
                      <div className="row">
                         <div className="text-dimmed">{$t(L.CraftInto)}</div>
@@ -138,7 +138,7 @@ function _AddonComp({
                {recipe && (
                   <FloatingTip
                      w={300}
-                     label={
+                     label={() => (
                         <>
                            <div>{html($t(L.ThisAddonCanBeOnlyBeCraftedFromTheFollowingRecipe))}</div>
                            <div className="h5" />
@@ -159,7 +159,7 @@ function _AddonComp({
                               })}
                            </div>
                         </>
-                     }
+                     )}
                   >
                      <div>
                         <div className="row">
@@ -191,13 +191,14 @@ function _AddonComp({
                               </div>
                               <button
                                  className="btn filled w100 mt10"
+                                 data-skip-sound
                                  disabled={!canCraftAddon(addon, G.save.state)}
                                  onClick={() => {
                                     if (!canCraftAddon(addon, G.save.state)) {
-                                       playError();
+                                       playSound("error");
                                        return;
                                     }
-                                    playUpgrade();
+                                    playSound("upgrade");
                                     craftAddon(addon, G.save.state);
                                     GameStateUpdated.emit();
                                     showSuccess($t(L.AddOnCraftedSuccessfully$1, Addons[addon].name()));

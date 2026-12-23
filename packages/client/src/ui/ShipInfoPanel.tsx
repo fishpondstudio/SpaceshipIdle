@@ -19,7 +19,7 @@ import {
    VictoryPointElementId,
    XPElementId,
 } from "../game/definitions/Constant";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { elementToQuantum, elementToXP, getElementDesc, quantumToXP } from "../game/logic/QuantumElementLogic";
 import { calcSpaceshipXP, getStat, resourceOf } from "../game/logic/ResourceLogic";
@@ -27,7 +27,7 @@ import { getShipBlueprint } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
-import { showModal } from "../utils/ToggleModal";
+import { showPanel } from "./common/ShowPanel";
 import { FloatingTip } from "./components/FloatingTip";
 import { HamburgerMenuComp } from "./components/HamburgerMenuComp";
 import { html } from "./components/RenderHTMLComp";
@@ -79,7 +79,7 @@ export function ShipInfoPanel(): React.ReactNode {
          <div className="divider vertical" />
          <FloatingTip
             w={300}
-            label={
+            label={() => (
                <div className="flex-table mx-10">
                   <div className="row">
                      <div className="f1">{$t(L.MatchmakingQualified)}</div>
@@ -122,7 +122,7 @@ export function ShipInfoPanel(): React.ReactNode {
                   </div>
                   <VictoryPointPerHourRowComp />
                </div>
-            }
+            )}
          >
             <div
                className="block pointer"
@@ -132,11 +132,7 @@ export function ShipInfoPanel(): React.ReactNode {
                      : "none",
                }}
                onClick={() => {
-                  showModal({
-                     children: <MatchmakingModal />,
-                     size: "sm",
-                     dismiss: true,
-                  });
+                  showPanel(MatchmakingModal, {}, { dismissible: true });
                }}
             >
                <TextureComp id={VictoryPointElementId} name="Others/Trophy" />
@@ -149,16 +145,18 @@ export function ShipInfoPanel(): React.ReactNode {
          </FloatingTip>
          <div className="divider vertical" />
          <FloatingTip
-            label={html(
-               $t(
-                  L.HPTooltipHTML$1$2$3,
-                  formatNumber(G.runtime.leftStat.maxHp),
-                  formatNumber(G.save.state.tiles.size),
-                  formatNumber(getShipBlueprint(G.save.state).length),
-               ),
-            )}
+            label={() =>
+               html(
+                  $t(
+                     L.HPTooltipHTML$1$2$3,
+                     formatNumber(G.runtime.leftStat.maxHp),
+                     formatNumber(G.save.state.tiles.size),
+                     formatNumber(getShipBlueprint(G.save.state).length),
+                  ),
+               )
+            }
          >
-            <div className="block" style={{ width: 90 }}>
+            <div className="block" style={{ width: "9rem" }}>
                <TextureComp name="Others/HP24" />
                <div className="f1 text-right">
                   <div>{formatNumber(G.runtime.leftStat.maxHp)}</div>
@@ -169,8 +167,8 @@ export function ShipInfoPanel(): React.ReactNode {
             </div>
          </FloatingTip>
          <div className="divider vertical" />
-         <FloatingTip label={html($t(L.RawActualDPSHTML$1$2, formatNumber(actualDPS), formatNumber(rawDPS)))}>
-            <div className="block" style={{ width: 90 }}>
+         <FloatingTip label={() => html($t(L.RawActualDPSHTML$1$2, formatNumber(actualDPS), formatNumber(rawDPS)))}>
+            <div className="block" style={{ width: "9rem" }}>
                <TextureComp name="Others/Damage24" />
                <div className="f1 text-right">
                   <div>{formatNumber(actualDPS)}</div>
@@ -181,7 +179,7 @@ export function ShipInfoPanel(): React.ReactNode {
          <div className="divider vertical" />
          <FloatingTip
             w={300}
-            label={
+            label={() => (
                <>
                   {html($t(L.XPTooltipHTMLV2$1, formatNumber(currentXP)))}
                   <div className="flex-table mx-10 mt5">
@@ -209,9 +207,9 @@ export function ShipInfoPanel(): React.ReactNode {
                      </div>
                   </div>
                </>
-            }
+            )}
          >
-            <div className="block" style={{ width: 90 }}>
+            <div className="block" style={{ width: "9rem" }}>
                <TextureComp id={XPElementId} name="Others/XP24" />
                <div className="f1 text-right">
                   <div>{formatNumber(currentXP)}</div>
@@ -227,8 +225,8 @@ export function ShipInfoPanel(): React.ReactNode {
             </div>
          </FloatingTip>
          <div className="divider vertical" />
-         <FloatingTip w={300} label={<QuantumTooltip />}>
-            <div className="block" style={{ width: 100, position: "relative" }}>
+         <FloatingTip w={300} label={() => <QuantumTooltip />}>
+            <div className="block" style={{ width: "10rem", position: "relative" }}>
                <TextureComp id={QuantumElementId} name="Others/Quantum24" />
                <div className="f1 text-right">
                   <div>
@@ -239,8 +237,8 @@ export function ShipInfoPanel(): React.ReactNode {
             </div>
          </FloatingTip>
          <div className="divider vertical" />
-         <FloatingTip w={300} label={<QuantumTooltip />}>
-            <div className="block" style={{ width: 60 }}>
+         <FloatingTip w={300} label={() => <QuantumTooltip />}>
+            <div className="block" style={{ width: "6rem" }}>
                <div className="f1 text-right">
                   <div>{formatPercent(progressTowardsNextQuantum)}</div>
                   <div className={cls("xs text-right", xpDelta > 0 ? "text-green" : "text-red")}>
@@ -251,8 +249,8 @@ export function ShipInfoPanel(): React.ReactNode {
             </div>
          </FloatingTip>
          <div className="divider vertical" />
-         <FloatingTip w={300} label={<ElementTooltip />}>
-            <div style={{ width: 100 }} className="block">
+         <FloatingTip w={300} label={() => <ElementTooltip />}>
+            <div style={{ width: "10rem" }} className="block">
                <TextureComp name="Others/Element24" />
                <div className="w5" />
                <div className="f1 text-right">
@@ -277,8 +275,8 @@ export function ShipInfoPanel(): React.ReactNode {
             </div>
          </FloatingTip>
          <div className="divider vertical" />
-         <FloatingTip w={300} label={<ElementTooltip />}>
-            <div style={{ width: 60 }} className="block">
+         <FloatingTip w={300} label={() => <ElementTooltip />}>
+            <div style={{ width: "6rem" }} className="block">
                <div className="f1 text-right">
                   <div>{formatPercent((totalXP - prevElementXP) / (nextElementXP - prevElementXP))}</div>
                   <div className={cls("xs text-right", xpDelta > 0 ? "text-green" : "text-red")}>

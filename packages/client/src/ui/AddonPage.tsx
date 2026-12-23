@@ -4,18 +4,17 @@ import React, { memo, useCallback, useState } from "react";
 import { AddonCraftRecipe } from "../game/definitions/AddonCraftRecipe";
 import { type Addon, Addons } from "../game/definitions/Addons";
 import { ShipClass } from "../game/definitions/ShipClass";
-import { GameOptionFlag, GameOptionUpdated } from "../game/GameOption";
-import { GameStateUpdated } from "../game/GameState";
+import { GameOptionUpdated, GameStateUpdated } from "../game/Events";
+import { GameOptionFlag } from "../game/GameOption";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
-import { showModal } from "../utils/ToggleModal";
 import { AddonModal } from "./AddonModal";
+import { showPanel } from "./common/ShowPanel";
 import { AddonComp } from "./components/AddonComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
-import { playClick } from "./Sound";
 
 export function AddonPage(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
@@ -23,17 +22,7 @@ export function AddonPage(): React.ReactNode {
    const [search, setSearch] = useState("");
    const isGridView = hasFlag(G.save.options.flag, GameOptionFlag.AddonGridView);
    const showAddonModal = useCallback((addon: Addon) => {
-      playClick();
-      showModal({
-         children: <AddonModal addon={addon} />,
-         size: "md",
-         title: (
-            <>
-               <TextureComp name={`Addon/${addon}`} width={16 * 2} className="inline-middle" /> {Addons[addon].name()}
-            </>
-         ),
-         dismiss: true,
-      });
+      showPanel(AddonModal, { addon }, { dismissible: true });
    }, []);
    return (
       <SidebarComp
@@ -138,7 +127,7 @@ const AddonGridComp = memo(
       onClick: (addon: Addon) => void;
    }): React.ReactNode {
       return (
-         <FloatingTip key={addon} w={350} label={<AddonComp addon={addon} showDetails showCraft={false} />}>
+         <FloatingTip key={addon} w={350} label={() => <AddonComp addon={addon} showDetails showCraft={false} />}>
             <Indicator
                label={amount}
                size={20}
@@ -177,19 +166,19 @@ const AddonListComp = memo(
    }): React.ReactNode {
       const def = Addons[addon];
       return (
-         <FloatingTip key={addon} w={350} label={<AddonComp addon={addon} showDetails showCraft={false} />}>
+         <FloatingTip key={addon} w={350} label={() => <AddonComp addon={addon} showDetails showCraft={false} />}>
             <div className="panel m10 pointer" onClick={onClick.bind(null, addon)}>
                <div className="row g5">
                   <TextureComp name={`Addon/${addon}`} width={16 * 2} />
                   <div>{def.name()}</div>
                   <div className="f1" />
                   {AddonCraftRecipe[addon] ? (
-                     <FloatingTip label={$t(L.ThisAddOnCanOnlyBeCrafted)}>
+                     <FloatingTip label={() => $t(L.ThisAddOnCanOnlyBeCrafted)}>
                         <div className="mi text-space">build</div>
                      </FloatingTip>
                   ) : null}
                   {notEquipped ? (
-                     <FloatingTip label={$t(L.ThisAddOnIsNotEquipped)}>
+                     <FloatingTip label={() => $t(L.ThisAddOnIsNotEquipped)}>
                         <div className="mi text-red">error</div>
                      </FloatingTip>
                   ) : null}

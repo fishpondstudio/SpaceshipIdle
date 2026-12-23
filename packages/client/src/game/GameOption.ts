@@ -1,6 +1,5 @@
 import type { CountryCode } from "@project/shared/src/utils/CountryCode";
 import { uuid4, type ValueOf } from "@project/shared/src/utils/Helper";
-import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import type { Languages } from "./Languages";
 import type { VideoTutorial } from "./logic/VideoTutorials";
 import type { IShortcutConfig, Shortcut } from "./Shortcut";
@@ -79,6 +78,13 @@ export const DefaultShortcuts: Record<Shortcut, IShortcutConfig> = {
       shift: false,
       meta: false,
    },
+   CloseOpenModal: {
+      key: "Escape",
+      ctrl: false,
+      alt: false,
+      shift: false,
+      meta: false,
+   },
 } as const;
 
 export class GameOption {
@@ -88,10 +94,9 @@ export class GameOption {
    flag: GameOptionFlag = GameOptionFlag.RetroFilter;
    nebulaStrength = 0.5;
    volume = 1;
+   uiScale = 1;
    shortcuts = { ...DefaultShortcuts };
    videoTutorials: Set<VideoTutorial> = new Set();
    build = 0;
    id = uuid4();
 }
-
-export const GameOptionUpdated = new TypedEvent<void>();

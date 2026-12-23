@@ -8,14 +8,14 @@ export function DefeatedHeaderComp(): React.ReactNode {
          className="p10 mb10 col cc"
          style={{
             color: "#fff",
-            borderRadius: "5px",
+            borderRadius: "0.5rem",
             background: getGradient({ deg: 180, from: "red.5", to: "red.9" }, theme),
          }}
       >
-         <div className="mi" style={{ fontSize: 128 }}>
+         <div className="mi" style={{ fontSize: "12.8rem" }}>
             swords
          </div>
-         <div style={{ fontSize: 24 }}>{$t(L.Defeated)}</div>
+         <div style={{ fontSize: "2.4rem" }}>{$t(L.Defeated)}</div>
       </div>
    );
 }
@@ -27,14 +27,14 @@ export function VictoryHeaderComp({ title }: { title: string }): React.ReactNode
          className="p10 mb10 col cc"
          style={{
             color: "#fff",
-            borderRadius: "5px",
+            borderRadius: "0.5rem",
             background: getGradient({ deg: 180, from: "green.5", to: "green.9" }, theme),
          }}
       >
-         <div className="mi" style={{ fontSize: 96 }}>
+         <div className="mi" style={{ fontSize: "9.6rem" }}>
             trophy
          </div>
-         <div style={{ fontSize: 24 }}>{title}</div>
+         <div style={{ fontSize: "2.4rem" }}>{title}</div>
       </div>
    );
 }
@@ -46,14 +46,14 @@ export function PrestigeHeaderComp(): React.ReactNode {
          className="p10 mb10 col cc"
          style={{
             color: "#fff",
-            borderRadius: "5px",
+            borderRadius: "0.5rem",
             background: getGradient({ deg: 180, from: "space.5", to: "space.9" }, theme),
          }}
       >
-         <div className="mi" style={{ fontSize: 128 }}>
+         <div className="mi" style={{ fontSize: "12.8rem" }}>
             model_training
          </div>
-         <div style={{ fontSize: 24 }}>{$t(L.Prestige)}</div>
+         <div style={{ fontSize: "2.4rem" }}>{$t(L.Prestige)}</div>
       </div>
    );
 }

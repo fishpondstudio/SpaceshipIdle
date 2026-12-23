@@ -22,8 +22,8 @@ export function TopRightPanel(): React.ReactNode {
 function _DiscordComp({ show }: { show: boolean }): React.ReactNode {
    if (!show) return null;
    return (
-      <FloatingTip label={$t(L.JoinDiscord)}>
-         <img src={Discord} style={{ display: "block", height: 20 }} onClick={() => openUrl(DiscordUrl)} />
+      <FloatingTip label={() => $t(L.JoinDiscord)}>
+         <img src={Discord} style={{ display: "block", height: "2rem" }} onClick={() => openUrl(DiscordUrl)} />
       </FloatingTip>
    );
 }
@@ -33,8 +33,8 @@ export const DiscordComp = memo(_DiscordComp, (prev, next) => prev.show === next
 function _SteamComp({ show }: { show: boolean }): React.ReactNode {
    if (!show) return null;
    return (
-      <FloatingTip label={$t(L.WishlistFullGame)}>
-         <img src={Steam} style={{ display: "block", height: 20 }} onClick={() => openUrl(SteamUrl)} />
+      <FloatingTip label={() => $t(L.WishlistFullGame)}>
+         <img src={Steam} style={{ display: "block", height: "2rem" }} onClick={() => openUrl(SteamUrl)} />
       </FloatingTip>
    );
 }

@@ -10,15 +10,15 @@
       background-color: rgba(255, 255, 255, 0.1);
    }
    > .row {
-      padding: 5px 10px;
+      padding: 0.5rem 1rem;
    }
    line-height: 1.25;
 
    &.g50 > .row {
-      gap: 50px;
+      gap: 5rem;
    }
    &.g100 > .row {
-      gap: 100px;
+      gap: 10rem;
    }
 }
 
@@ -31,7 +31,7 @@
    flex-direction: row;
    align-items: center;
    justify-content: center;
-   column-gap: 10px;
+   column-gap: 1rem;
    &.fstart {
       justify-content: flex-start;
    }
@@ -71,43 +71,43 @@
 }
 
 .g5 {
-   gap: 5px;
+   gap: 0.5rem;
 }
 
 .g10 {
-   gap: 10px;
+   gap: 1rem;
 }
 
 .g15 {
-   gap: 15px;
+   gap: 1.5rem;
 }
 
 .g20 {
-   gap: 20px;
+   gap: 2rem;
 }
 
 .m10 {
-   margin: 10px;
+   margin: 1rem;
 }
 
 .m15 {
-   margin: 15px;
+   margin: 1.5rem;
 }
 
 .m20 {
-   margin: 20px;
+   margin: 2rem;
 }
 
 .m-10 {
-   margin: -10px;
+   margin: -1rem;
 }
 
 .m-5 {
-   margin: -5px;
+   margin: -0.5rem;
 }
 
 .m5 {
-   margin: 5px;
+   margin: 0.5rem;
 }
 
 .mx0 {
@@ -116,126 +116,126 @@
 }
 
 .mx10 {
-   margin-left: 10px;
-   margin-right: 10px;
+   margin-left: 1rem;
+   margin-right: 1rem;
 }
 
 .mx15 {
-   margin-left: 15px;
-   margin-right: 15px;
+   margin-left: 1.5rem;
+   margin-right: 1.5rem;
 }
 
 .mx20 {
-   margin-left: 20px;
-   margin-right: 20px;
+   margin-left: 2rem;
+   margin-right: 2rem;
 }
 
 .mx-5 {
-   margin-left: -5px;
-   margin-right: -5px;
+   margin-left: -0.5rem;
+   margin-right: -0.5rem;
 }
 
 .mx-10 {
-   margin-left: -10px;
-   margin-right: -10px;
+   margin-left: -1rem;
+   margin-right: -1rem;
 }
 
 .mx-15 {
-   margin-left: -15px;
-   margin-right: -15px;
+   margin-left: -1.5rem;
+   margin-right: -1.5rem;
 }
 
 .my10 {
-   margin-top: 10px;
-   margin-bottom: 10px;
+   margin-top: 1rem;
+   margin-bottom: 1rem;
 }
 .my-10 {
-   margin-top: -10px;
-   margin-bottom: -10px;
+   margin-top: -1rem;
+   margin-bottom: -1rem;
 }
 .my-5 {
-   margin-top: -5px;
-   margin-bottom: -5px;
+   margin-top: -0.5rem;
+   margin-bottom: -0.5rem;
 }
 
 .my15 {
-   margin-top: 15px;
-   margin-bottom: 15px;
+   margin-top: 1.5rem;
+   margin-bottom: 1.5rem;
 }
 
 .my20 {
-   margin-top: 20px;
-   margin-bottom: 20px;
+   margin-top: 2rem;
+   margin-bottom: 2rem;
 }
 
 .mx5 {
-   margin-left: 5px;
-   margin-right: 5px;
+   margin-left: 0.5rem;
+   margin-right: 0.5rem;
 }
 
 .my5 {
-   margin-top: 5px;
-   margin-bottom: 5px;
+   margin-top: 0.5rem;
+   margin-bottom: 0.5rem;
 }
 
 .mt10 {
-   margin-top: 10px;
+   margin-top: 1rem;
 }
 
 .mt20 {
-   margin-top: 20px;
+   margin-top: 2rem;
 }
 
 .mt15 {
-   margin-top: 15px;
+   margin-top: 1.5rem;
 }
 
 .ml10 {
-   margin-left: 10px;
+   margin-left: 1rem;
 }
 
 .ml5 {
-   margin-left: 5px;
+   margin-left: 0.5rem;
 }
 
 .ml-5 {
-   margin-left: -5px;
+   margin-left: -0.5rem;
 }
 
 .mr5 {
-   margin-right: 5px;
+   margin-right: 0.5rem;
 }
 
 .mr10 {
-   margin-right: 10px;
+   margin-right: 1rem;
 }
 
 .mb10 {
-   margin-bottom: 10px;
+   margin-bottom: 1rem;
 }
 
 .mt5 {
-   margin-top: 5px;
+   margin-top: 0.5rem;
 }
 
 .mb5 {
-   margin-bottom: 5px;
+   margin-bottom: 0.5rem;
 }
 
 .mb-5 {
-   margin-bottom: -5px;
+   margin-bottom: -0.5rem;
 }
 
 .mt-5 {
-   margin-top: -5px;
+   margin-top: -0.5rem;
 }
 
 .p10 {
-   padding: 10px;
+   padding: 1rem;
 }
 
 .p5 {
-   padding: 5px;
+   padding: 0.5rem;
 }
 
 .p0 {
@@ -243,28 +243,28 @@
 }
 
 .px10 {
-   padding-left: 10px;
-   padding-right: 10px;
+   padding-left: 1rem;
+   padding-right: 1rem;
 }
 
 .px15 {
-   padding-left: 15px;
-   padding-right: 15px;
+   padding-left: 1.5rem;
+   padding-right: 1.5rem;
 }
 
 .px20 {
-   padding-left: 20px;
-   padding-right: 20px;
+   padding-left: 2rem;
+   padding-right: 2rem;
 }
 
 .py5 {
-   padding-top: 5px;
-   padding-bottom: 5px;
+   padding-top: 0.5rem;
+   padding-bottom: 0.5rem;
 }
 
 .px5 {
-   padding-left: 5px;
-   padding-right: 5px;
+   padding-left: 0.5rem;
+   padding-right: 0.5rem;
 }
 
 .f1 {
@@ -276,43 +276,43 @@
 }
 
 .h5 {
-   height: 5px;
+   height: 0.5rem;
 }
 
 .h10 {
-   height: 10px;
+   height: 1rem;
 }
 
 .h15 {
-   height: 15px;
+   height: 1.5rem;
 }
 
 .h20 {
-   height: 20px;
+   height: 2rem;
 }
 
 .h25 {
-   height: 25px;
+   height: 2.5rem;
 }
 
 .h30 {
-   height: 30px;
+   height: 3rem;
 }
 
 .w5 {
-   width: 5px;
+   width: 0.5rem;
 }
 
 .w10 {
-   width: 10px;
+   width: 1rem;
 }
 
 .w15 {
-   width: 15px;
+   width: 1.5rem;
 }
 
 .w20 {
-   width: 20px;
+   width: 2rem;
 }
 
 .w100 {
@@ -324,11 +324,11 @@
 }
 
 .br5 {
-   border-radius: 5px;
+   border-radius: 0.5rem;
 }
 
 .br10 {
-   border-radius: 10px;
+   border-radius: 1rem;
 }
 
 .text-mono {

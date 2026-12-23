@@ -5,7 +5,8 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Addons } from "../game/definitions/Addons";
 import { BaseWarmongerChangePerSec } from "../game/definitions/Constant";
 import type { BattleResult } from "../game/definitions/Galaxy";
-import { GameState, GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
+import { GameState } from "../game/GameState";
 import { saveAfter } from "../game/LoadSave";
 import { addAddon } from "../game/logic/AddonLogic";
 import type { BattleInfo } from "../game/logic/BattleInfo";
@@ -18,7 +19,7 @@ import { Runtime } from "../game/logic/Runtime";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { $t, L } from "../utils/i18n";
-import { hideModal } from "../utils/ToggleModal";
+import { ModalComp, useModal } from "../utils/ModalManager";
 import { AddonComp } from "./components/AddonComp";
 import { DefeatedHeaderComp, VictoryHeaderComp } from "./components/BattleResultHeader";
 import { FloatingTip } from "./components/FloatingTip";
@@ -27,7 +28,7 @@ import { NumberSelect } from "./components/NumberInput";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { showReloadModal } from "./ReloadModal";
-import { playBling } from "./Sound";
+import { playSound } from "./Sound";
 
 export function PeaceTreatyModal({
    battleScore,
@@ -39,6 +40,7 @@ export function PeaceTreatyModal({
    battleInfo: BattleInfo;
 }): React.ReactNode {
    const forceUpdate = useForceUpdate();
+   const modal = useModal();
    const victoryType = getVictoryType(battleScore);
    const battleResult = useRef<BattleResult>({
       battleScore: battleScore,
@@ -83,7 +85,7 @@ export function PeaceTreatyModal({
    // The result and its rewards belong together, so this has to run inside `saveAfter`
    const signPeaceTreaty = async (from: DOMRect) => {
       showLoading();
-      hideModal();
+      modal.close();
 
       G.speed = 1;
       G.runtime = new Runtime(G.save, new GameState());
@@ -107,7 +109,7 @@ export function PeaceTreatyModal({
       GameStateUpdated.emit();
 
       if (victoryType !== "Defeated") {
-         playBling();
+         playSound("bling");
       }
 
       battleResult.current.resources.forEach((value, resource) => {
@@ -124,131 +126,138 @@ export function PeaceTreatyModal({
    };
 
    return (
-      <div className="m10">
-         {victoryType === "Defeated" ? (
-            <DefeatedHeaderComp />
-         ) : (
-            <VictoryHeaderComp title={BattleVictoryTypeLabel[victoryType]()} />
-         )}
-         <div className="row text-lg">
-            <TextureComp name="Others/Spaceship24" width={48} />
-            <div>{$t(L.SpaceshipPrefix$1, G.save.state.name)}</div>
-            <div className="f1" />
-            <div>{$t(L.SpaceshipPrefix$1, name)}</div>
-            <TextureComp name={texture} width={48} />
-         </div>
-         <div className="h10" />
-         <div className="row">
-            <div className="f1 panel stretch">
-               {peaceTreatyBreakdown.map((b) => (
-                  <FloatingTip disabled={!b.tooltip} label={b.tooltip ? html(b.tooltip) : null} key={b.label}>
-                     <div className={cls("row g5", b.className)}>
-                        <div className="f1">{b.label}</div>
-                        {typeof b.value === "number" ? (
-                           <div>{b.value}</div>
-                        ) : (
-                           b.value.map((v, i) => <Dice key={i} value={v} />)
-                        )}
-                     </div>
-                  </FloatingTip>
-               ))}
-            </div>
-            <div className="f1 panel stretch">
-               <div className="row">
-                  <div className="f1">
-                     <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
-                  </div>
-                  <NumberSelect
-                     value={battleResult.current.resources.get("VictoryPoint") ?? 0}
-                     canIncrease={(value) => victoryType !== "Defeated" && value < 9}
-                     canDecrease={(value) => victoryType !== "Defeated" && value > 0}
-                     onChange={(value) => {
-                        battleResult.current.resources.set("VictoryPoint", value);
-                        forceUpdate();
-                     }}
-                  />
-               </div>
-               {mMapOf(battleResult.current.addons, (addon, count) => {
-                  return (
-                     <div key={addon} className="row">
-                        <FloatingTip label={<AddonComp addon={addon} showDetails showCraft={false} />}>
-                           <div className="f1">
-                              <TextureComp name={`Addon/${addon}`} className="inline-middle" /> {Addons[addon].name()}
-                           </div>
-                        </FloatingTip>
-                        <NumberSelect
-                           value={count}
-                           canIncrease={(value) => victoryType !== "Defeated" && value < 9}
-                           canDecrease={(value) => victoryType !== "Defeated" && value > 0}
-                           onChange={(value) => {
-                              battleResult.current.addons.set(addon, value);
-                              forceUpdate();
-                           }}
-                        />
-                     </div>
-                  );
-               })}
-               <div className="row">
-                  <div className="f1">
-                     <TextureComp name="Others/XP" className="inline-middle" /> {$t(L.XP)}
-                  </div>
-                  <div>{formatNumber(battleResult.current.resources.get("XP") ?? 0)}</div>
-               </div>
-            </div>
-         </div>
-         <div className="row my10" style={{ fontSize: 30 }}>
-            <div className="f1 text-center">{peaceTreatyScore}</div>
-            {peaceTreatyScore >= rewardValue ? (
-               <div className="mi text-green" style={{ fontSize: 30 }}>
-                  sentiment_satisfied
-               </div>
+      <ModalComp size="xl">
+         <div className="m10">
+            {victoryType === "Defeated" ? (
+               <DefeatedHeaderComp />
             ) : (
-               <div className="mi text-red" style={{ fontSize: 30 }}>
-                  sentiment_dissatisfied
-               </div>
+               <VictoryHeaderComp title={BattleVictoryTypeLabel[victoryType]()} />
             )}
-            <div className="f1 text-center">{rewardValue}</div>
-         </div>
-         <button
-            className="btn w100 filled p5"
-            disabled={peaceTreatyScore < rewardValue}
-            onClick={(e) => {
-               const from = (e.target as HTMLButtonElement).getBoundingClientRect();
-               saveAfter(() => signPeaceTreaty(from)).catch(showReloadModal);
-            }}
-         >
-            <FloatingTip
-               disabled={victoryType === "Defeated"}
-               w={350}
-               label={
-                  <>
-                     {html(
-                        $t(
-                           L.PeaceTreatyScoreDescHTML$1$2$3,
-                           peaceTreatyScore,
-                           leftOver,
-                           formatNumber(battleResult.current.resources.get("XP") ?? 0),
-                        ),
-                     )}
-                     <div className="h5" />
-                     <div className="flex-table mx-10">
-                        {rewardBreakdown.map((b) => (
-                           <div className="row" key={b.label}>
-                              <div className="f1">{b.label}</div>
+            <div className="row text-lg">
+               <TextureComp name="Others/Spaceship24" width={48} />
+               <div>{$t(L.SpaceshipPrefix$1, G.save.state.name)}</div>
+               <div className="f1" />
+               <div>{$t(L.SpaceshipPrefix$1, name)}</div>
+               <TextureComp name={texture} width={48} />
+            </div>
+            <div className="h10" />
+            <div className="row">
+               <div className="f1 panel stretch">
+                  {peaceTreatyBreakdown.map((b) => (
+                     <FloatingTip
+                        disabled={!b.tooltip}
+                        label={() => (b.tooltip ? html(b.tooltip) : null)}
+                        key={b.label}
+                     >
+                        <div className={cls("row g5", b.className)}>
+                           <div className="f1">{b.label}</div>
+                           {typeof b.value === "number" ? (
                               <div>{b.value}</div>
-                           </div>
-                        ))}
-                     </div>
-                  </>
-               }
-            >
-               <div className="row g5">
-                  <div className="mi">signature</div>
-                  <div>{$t(L.SignPeaceTreaty)}</div>
+                           ) : (
+                              b.value.map((v, i) => <Dice key={i} value={v} />)
+                           )}
+                        </div>
+                     </FloatingTip>
+                  ))}
                </div>
-            </FloatingTip>
-         </button>
-      </div>
+               <div className="f1 panel stretch">
+                  <div className="row">
+                     <div className="f1">
+                        <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
+                     </div>
+                     <NumberSelect
+                        value={battleResult.current.resources.get("VictoryPoint") ?? 0}
+                        canIncrease={(value) => victoryType !== "Defeated" && value < 9}
+                        canDecrease={(value) => victoryType !== "Defeated" && value > 0}
+                        onChange={(value) => {
+                           battleResult.current.resources.set("VictoryPoint", value);
+                           forceUpdate();
+                        }}
+                     />
+                  </div>
+                  {mMapOf(battleResult.current.addons, (addon, count) => {
+                     return (
+                        <div key={addon} className="row">
+                           <FloatingTip label={() => <AddonComp addon={addon} showDetails showCraft={false} />}>
+                              <div className="f1">
+                                 <TextureComp name={`Addon/${addon}`} className="inline-middle" />{" "}
+                                 {Addons[addon].name()}
+                              </div>
+                           </FloatingTip>
+                           <NumberSelect
+                              value={count}
+                              canIncrease={(value) => victoryType !== "Defeated" && value < 9}
+                              canDecrease={(value) => victoryType !== "Defeated" && value > 0}
+                              onChange={(value) => {
+                                 battleResult.current.addons.set(addon, value);
+                                 forceUpdate();
+                              }}
+                           />
+                        </div>
+                     );
+                  })}
+                  <div className="row">
+                     <div className="f1">
+                        <TextureComp name="Others/XP" className="inline-middle" /> {$t(L.XP)}
+                     </div>
+                     <div>{formatNumber(battleResult.current.resources.get("XP") ?? 0)}</div>
+                  </div>
+               </div>
+            </div>
+            <div className="row my10" style={{ fontSize: "3rem" }}>
+               <div className="f1 text-center">{peaceTreatyScore}</div>
+               {peaceTreatyScore >= rewardValue ? (
+                  <div className="mi text-green" style={{ fontSize: "3rem" }}>
+                     sentiment_satisfied
+                  </div>
+               ) : (
+                  <div className="mi text-red" style={{ fontSize: "3rem" }}>
+                     sentiment_dissatisfied
+                  </div>
+               )}
+               <div className="f1 text-center">{rewardValue}</div>
+            </div>
+            <button
+               className="btn w100 filled p5"
+               disabled={peaceTreatyScore < rewardValue}
+               onClick={(e) => {
+                  const from = (e.target as HTMLButtonElement).getBoundingClientRect();
+                  saveAfter(() => signPeaceTreaty(from)).catch(showReloadModal);
+               }}
+            >
+               <FloatingTip
+                  disabled={victoryType === "Defeated"}
+                  w={350}
+                  label={() => (
+                     <>
+                        {html(
+                           $t(
+                              L.PeaceTreatyScoreDescHTML$1$2$3,
+                              peaceTreatyScore,
+                              leftOver,
+                              formatNumber(battleResult.current.resources.get("XP") ?? 0),
+                           ),
+                        )}
+                        <div className="h5" />
+                        <div className="flex-table mx-10">
+                           {rewardBreakdown.map((b) => (
+                              <div className="row" key={b.label}>
+                                 <div className="f1">{b.label}</div>
+                                 <div>{b.value}</div>
+                              </div>
+                           ))}
+                        </div>
+                     </>
+                  )}
+               >
+                  <div className="row g5">
+                     <div className="mi">signature</div>
+                     <div>{$t(L.SignPeaceTreaty)}</div>
+                  </div>
+               </FloatingTip>
+            </button>
+         </div>
+      </ModalComp>
    );
 }
 

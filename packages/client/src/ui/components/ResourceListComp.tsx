@@ -47,11 +47,11 @@ export function ResourceRequirementComp({
          <div className={cls(hasEnough ? "text-green" : "text-red")}>{formatDelta(required, "-")}</div>
          {texture ? <TextureComp name={texture} /> : null}
          {hasEnough ? (
-            <div className="mi xs text-green" style={{ fontSize: 16 }}>
+            <div className="mi xs text-green" style={{ fontSize: "1.6rem" }}>
                check_circle
             </div>
          ) : (
-            <div className="mi xs text-red" style={{ fontSize: 16 }}>
+            <div className="mi xs text-red" style={{ fontSize: "1.6rem" }}>
                cancel
             </div>
          )}

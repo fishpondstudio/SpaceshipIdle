@@ -1,7 +1,6 @@
 import { wyhash_str } from "@project/shared/src/thirdparty/wyhash";
 import { createTile, randomAlphaNumeric, type Tile, uuid4 } from "@project/shared/src/utils/Helper";
 import { jsonEncode } from "@project/shared/src/utils/Serialization";
-import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import type { Addon } from "./definitions/Addons";
 import type { Augment } from "./definitions/Augments";
 import type { Blueprint } from "./definitions/Blueprints";
@@ -143,5 +142,3 @@ export class SaveGame {
    data: GameData = new GameData();
    options: GameOption = new GameOption();
 }
-
-export const GameStateUpdated = new TypedEvent<void>();

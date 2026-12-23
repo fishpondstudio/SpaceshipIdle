@@ -1,17 +1,16 @@
 import { Menu } from "@mantine/core";
 import { memo } from "react";
 import { PatchNotesUrl } from "../../game/definitions/Constant";
+import { OnLanguageChanged } from "../../game/Events";
 import { openUrl } from "../../rpc/SteamClient";
-import { OnLanguageChanged } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
 import { $t, L } from "../../utils/i18n";
-import { showModal } from "../../utils/ToggleModal";
 import { AlertPage } from "../AlertPage";
+import { showPanel } from "../common/ShowPanel";
 import { GameSettingsModal } from "../GameSettingsModal";
 import { PrestigeModal } from "../PrestigeModal";
 import { PrestigeReason } from "../PrestigeReason";
 import { ShipBlueprintModal } from "../ShipBlueprintModal";
-import { setSidebar } from "../Sidebar";
 import { WeaponListModal } from "../WeaponListModal";
 import { TextureComp } from "./TextureComp";
 
@@ -20,7 +19,7 @@ export function _HamburgerMenuComp(): React.ReactNode {
    return (
       <Menu position="bottom-start">
          <Menu.Target>
-            <div className="cc pointer" style={{ width: 44 }}>
+            <div className="cc pointer" style={{ width: "4.4rem" }}>
                <TextureComp name="Others/Menu24" />
             </div>
          </Menu.Target>
@@ -28,12 +27,7 @@ export function _HamburgerMenuComp(): React.ReactNode {
             <Menu.Item
                leftSection={<div className="mi">published_with_changes</div>}
                onClick={() => {
-                  showModal({
-                     title: $t(L.Prestige),
-                     children: <PrestigeModal reason={PrestigeReason.None} />,
-                     size: "sm",
-                     dismiss: true,
-                  });
+                  showPanel(PrestigeModal, { reason: PrestigeReason.None }, { dismissible: true });
                }}
             >
                {$t(L.Prestige)}
@@ -41,12 +35,7 @@ export function _HamburgerMenuComp(): React.ReactNode {
             <Menu.Item
                leftSection={<div className="mi">grid_view</div>}
                onClick={() => {
-                  showModal({
-                     children: <ShipBlueprintModal />,
-                     title: $t(L.ShipBlueprint),
-                     size: "lg",
-                     dismiss: true,
-                  });
+                  showPanel(ShipBlueprintModal, {}, { dismissible: true });
                }}
             >
                {$t(L.ShipBlueprint)}
@@ -54,7 +43,7 @@ export function _HamburgerMenuComp(): React.ReactNode {
             <Menu.Item
                leftSection={<div className="mi">event_note</div>}
                onClick={() => {
-                  setSidebar(<AlertPage />);
+                  showPanel(AlertPage, {});
                }}
             >
                {$t(L.EventLog)}
@@ -62,12 +51,7 @@ export function _HamburgerMenuComp(): React.ReactNode {
             <Menu.Item
                leftSection={<div className="mi">menu_book</div>}
                onClick={() => {
-                  showModal({
-                     children: <WeaponListModal />,
-                     title: $t(L.WeaponList),
-                     size: "xl",
-                     dismiss: true,
-                  });
+                  showPanel(WeaponListModal, {}, { dismissible: true });
                }}
             >
                {$t(L.WeaponList)}
@@ -75,12 +59,7 @@ export function _HamburgerMenuComp(): React.ReactNode {
             <Menu.Item
                leftSection={<div className="mi">settings</div>}
                onClick={() => {
-                  showModal({
-                     children: <GameSettingsModal />,
-                     title: $t(L.GameSettings),
-                     size: "md",
-                     dismiss: true,
-                  });
+                  showPanel(GameSettingsModal, {}, { dismissible: true });
                }}
             >
                {$t(L.GameSettings)}

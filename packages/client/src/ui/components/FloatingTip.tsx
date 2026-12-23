@@ -1,85 +1,142 @@
 import { autoPlacement, getOverflowAncestors, offset, type Placement, shift, useFloating } from "@floating-ui/react";
 import { type Factory, factory, getRefProp, isElement, Portal } from "@mantine/core";
 import { useMergedRef } from "@mantine/hooks";
-import { cloneElement, useCallback, useEffect, useRef, useState } from "react";
+import { cloneElement, memo, useCallback, useEffect, useRef, useState } from "react";
+import { pxToRem } from "../common/UIScaling";
 
-export function useFloatingTooltip<T extends HTMLElement = any>({ position }: { position: Placement }) {
-   const [opened, setOpened] = useState(false);
-   const boundaryRef = useRef<T>(null);
+function FloatingTipOverlay({
+   position,
+   boundaryRef,
+   cursorRef,
+   label,
+   w,
+   style,
+}: {
+   position: Placement;
+   boundaryRef: React.RefObject<HTMLElement | null>;
+   cursorRef: React.RefObject<{ x: number; y: number }>;
+   label: () => React.ReactNode;
+   w?: string | number;
+   style?: React.CSSProperties;
+}): React.ReactNode {
+   const placementRef = useRef(position);
+   const animationFrameRef = useRef<number | null>(null);
+   const [positionReference] = useState(() => ({
+      getBoundingClientRect() {
+         const { x, y } = cursorRef.current;
+         return {
+            width: 0,
+            height: 0,
+            x,
+            y,
+            left: x,
+            // if placement is bottom, add 20px to offset cursor size!
+            top: y + (placementRef.current.includes("bottom") ? 20 : 0),
+            right: x,
+            bottom: y,
+         };
+      },
+   }));
 
-   const { x, y, elements, refs, update, placement } = useFloating({
+   const { x, y, elements, refs, update, placement, isPositioned } = useFloating({
+      open: true,
       placement: position,
-      middleware: [
-         offset(20),
-         autoPlacement(),
-         shift(),
-         // flip({
-         //    crossAxis: "alignment",
-         //    fallbackAxisSideDirection: "end",
-         // }),
-      ],
+      middleware: [offset(20), autoPlacement(), shift()],
    });
 
-   // biome-ignore lint/correctness/useExhaustiveDependencies: not my code
+   const { setPositionReference } = refs;
+
+   useEffect(() => {
+      setPositionReference(positionReference);
+   }, [setPositionReference, positionReference]);
+
+   useEffect(() => {
+      placementRef.current = placement;
+   }, [placement]);
+
+   const scheduleUpdate = useCallback(() => {
+      if (!refs.floating.current || animationFrameRef.current !== null) {
+         return;
+      }
+      animationFrameRef.current = requestAnimationFrame(() => {
+         animationFrameRef.current = null;
+         update();
+      });
+   }, [refs.floating, update]);
+
    const handleMouseMove = useCallback(
-      ({ clientX, clientY }: MouseEvent | React.MouseEvent<T, MouseEvent>) => {
-         refs.setPositionReference({
-            getBoundingClientRect() {
-               return {
-                  width: 0,
-                  height: 0,
-                  x: clientX,
-                  y: clientY,
-                  left: clientX,
-                  // if placement is bottom, add 20px to offset cursor size!
-                  top: clientY + (placement.includes("bottom") ? 20 : 0),
-                  right: clientX,
-                  bottom: clientY,
-               };
-            },
-         });
+      ({ clientX, clientY }: MouseEvent) => {
+         cursorRef.current.x = clientX;
+         cursorRef.current.y = clientY;
+         scheduleUpdate();
       },
-      [elements.reference],
+      [cursorRef, scheduleUpdate],
    );
 
-   // biome-ignore lint/correctness/useExhaustiveDependencies: not my code
    useEffect(() => {
-      if (refs.floating.current) {
-         const boundary = boundaryRef.current!;
-         boundary.addEventListener("mousemove", handleMouseMove);
-
-         const parents = getOverflowAncestors(refs.floating.current);
-         parents.forEach((parent) => {
-            parent.addEventListener("scroll", update);
-         });
-
-         return () => {
-            boundary.removeEventListener("mousemove", handleMouseMove);
-            parents.forEach((parent) => {
-               parent.removeEventListener("scroll", update);
-            });
-         };
+      const boundary = boundaryRef.current;
+      if (!elements.floating || !boundary) {
+         return;
       }
 
-      return undefined;
-   }, [elements.reference, refs.floating.current, update, handleMouseMove, opened]);
+      boundary.addEventListener("mousemove", handleMouseMove);
+      const parents = getOverflowAncestors(elements.floating);
+      parents.forEach((parent) => {
+         parent.addEventListener("scroll", scheduleUpdate);
+      });
 
-   return { handleMouseMove, x, y, opened, setOpened, boundaryRef, floating: refs.setFloating };
+      return () => {
+         boundary.removeEventListener("mousemove", handleMouseMove);
+         parents.forEach((parent) => {
+            parent.removeEventListener("scroll", scheduleUpdate);
+         });
+         if (animationFrameRef.current !== null) {
+            cancelAnimationFrame(animationFrameRef.current);
+            animationFrameRef.current = null;
+         }
+      };
+   }, [boundaryRef, elements.floating, handleMouseMove, scheduleUpdate]);
+
+   const width = typeof w === "number" ? pxToRem(w) : w;
+
+   return (
+      <Portal reuseTargetNode>
+         <div
+            className="floating-tip"
+            style={{
+               ...style,
+               top: Math.round(y),
+               left: Math.round(x),
+               visibility: isPositioned ? style?.visibility : "hidden",
+               width,
+               maxWidth: width,
+            }}
+            ref={refs.setFloating}
+         >
+            <FloatingTipContent label={label} />
+         </div>
+      </Portal>
+   );
 }
+
+const FloatingTipContent = memo(({ label }: { label: () => React.ReactNode }) => <>{label()}</>);
 
 export const FloatingTip = factory<
    Factory<{
       props: {
-         label: React.ReactNode;
+         label: () => React.ReactNode;
          children: React.ReactNode;
          position?: Placement;
          disabled?: boolean;
+         /** A number is in pixels at 100% UI scale */
          w?: string | number;
          style?: React.CSSProperties;
       };
    }>
 >(({ label, children, disabled, w, style, position = "bottom", ref }) => {
-   const { handleMouseMove, x, y, opened, boundaryRef, floating, setOpened } = useFloatingTooltip({ position });
+   const [opened, setOpened] = useState(false);
+   const boundaryRef = useRef<HTMLElement>(null);
+   const cursorRef = useRef({ x: 0, y: 0 });
 
    if (!isElement(children)) {
       throw new Error(
@@ -92,7 +149,8 @@ export const FloatingTip = factory<
 
    const onMouseEnter = (event: React.MouseEvent<unknown, MouseEvent>) => {
       _childrenProps.onMouseEnter?.(event);
-      handleMouseMove(event);
+      cursorRef.current.x = event.clientX;
+      cursorRef.current.y = event.clientY;
       setOpened(true);
    };
 
@@ -101,33 +159,18 @@ export const FloatingTip = factory<
       setOpened(false);
    };
 
-   useEffect(() => {
-      return () => {
-         setOpened(false);
-      };
-   }, [setOpened]);
-
-   const shouldShow = !disabled && opened;
-
    return (
       <>
-         <Portal reuseTargetNode>
-            {shouldShow && (
-               <div
-                  className="floating-tip"
-                  style={{
-                     ...style,
-                     top: (y && Math.round(y)) ?? "",
-                     left: (x && Math.round(x)) ?? "",
-                     width: w,
-                     maxWidth: w,
-                  }}
-                  ref={floating}
-               >
-                  {label}
-               </div>
-            )}
-         </Portal>
+         {!disabled && opened && (
+            <FloatingTipOverlay
+               position={position}
+               boundaryRef={boundaryRef}
+               cursorRef={cursorRef}
+               label={label}
+               w={w}
+               style={style}
+            />
+         )}
 
          {cloneElement(children, {
             ..._childrenProps,

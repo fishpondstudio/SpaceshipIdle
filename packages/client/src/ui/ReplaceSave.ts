@@ -1,6 +1,6 @@
 import { showError } from "../game/logic/AlertLogic";
 import { hideLoading, showLoading } from "./components/LoadingComp";
-import { playError } from "./Sound";
+import { playSound } from "./Sound";
 
 export async function replaceSaveAndReload(replace: () => Promise<void>): Promise<void> {
    showLoading();
@@ -8,7 +8,7 @@ export async function replaceSaveAndReload(replace: () => Promise<void>): Promis
       await replace();
    } catch (error) {
       hideLoading();
-      playError();
+      playSound("error");
       showError(String(error));
       return;
    }

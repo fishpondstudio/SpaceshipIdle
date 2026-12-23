@@ -2,14 +2,14 @@ import { forEach, randOne } from "@project/shared/src/utils/Helper";
 import { jsonEncode } from "@project/shared/src/utils/Serialization";
 import { ShipScene } from "../scenes/ShipScene";
 import { BalancingModal } from "../ui/BalancingModal";
+import { showPanel } from "../ui/common/ShowPanel";
 import { NewPlayerModal } from "../ui/NewPlayerModal";
 import { PeaceTreatyModal } from "../ui/PeaceTreatyModal";
 import { PreBattleModal } from "../ui/PreBattleModal";
 import { PrestigeModal } from "../ui/PrestigeModal";
 import { PrestigeReason } from "../ui/PrestigeReason";
 import { G } from "../utils/Global";
-import { $t, L } from "../utils/i18n";
-import { hideModal, showModal } from "../utils/ToggleModal";
+import { hideModal } from "../utils/ModalManager";
 import { Config } from "./Config";
 import { Addons } from "./definitions/Addons";
 import { type Blueprint, Blueprints } from "./definitions/Blueprints";
@@ -77,20 +77,11 @@ export function addDebugFunctions(): void {
    };
    // @ts-expect-error
    globalThis.balancing = async () => {
-      showModal({
-         children: <BalancingModal />,
-         size: "xl",
-         title: "Balancing",
-         dismiss: true,
-      });
+      showPanel(BalancingModal, {}, { dismissible: true });
    };
    // @ts-expect-error
    globalThis.peaceTreaty = (score: number) => {
-      showModal({
-         children: <PeaceTreatyModal battleScore={score} name="Enemy" battleInfo={{}} />,
-         size: "xl",
-         dismiss: false,
-      });
+      showPanel(PeaceTreatyModal, { battleScore: score, name: "Enemy", battleInfo: {} });
    };
    // @ts-expect-error
    globalThis.loadGameState = async () => {
@@ -117,10 +108,7 @@ export function addDebugFunctions(): void {
    // @ts-expect-error
    globalThis.prestige = async () => {
       G.runtime.battleStatus = BattleStatus.RightWin;
-      showModal({
-         children: <PrestigeModal reason={PrestigeReason.Incompatible} />,
-         size: "sm",
-      });
+      showPanel(PrestigeModal, { reason: PrestigeReason.Incompatible });
    };
    // @ts-expect-error
    globalThis.offline = (time: number) => {
@@ -194,12 +182,7 @@ export function addDebugFunctions(): void {
    };
    // @ts-expect-error
    globalThis.newPlayer = async () => {
-      showModal({
-         children: <NewPlayerModal />,
-         size: "lg",
-         title: $t(L.WelcomeToSpaceshipIdle),
-         dismiss: false,
-      });
+      showPanel(NewPlayerModal, {});
    };
    // @ts-expect-error
    globalThis.hideModal = hideModal;
@@ -207,10 +190,6 @@ export function addDebugFunctions(): void {
    globalThis.battle = async () => {
       const gs = await loadGameStateFromFile();
       if (!gs) return;
-      showModal({
-         children: <PreBattleModal enemy={gs} info={{}} />,
-         size: "lg",
-         dismiss: true,
-      });
+      showPanel(PreBattleModal, { enemy: gs, info: {} }, { dismissible: true });
    };
 }

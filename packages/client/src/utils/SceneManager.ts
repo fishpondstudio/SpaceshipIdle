@@ -1,6 +1,6 @@
-import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import { type Application, type ColorSource, Container, type FederatedPointerEvent, type Texture } from "pixi.js";
+import { OnSceneSwitched } from "../game/Events";
 import { Camera } from "./Camera";
 import type { SceneLifecycle } from "./SceneLifecycle";
 
@@ -51,7 +51,6 @@ export interface ISceneContext {
 }
 
 export type SceneAction = (s: Scene) => void;
-export const OnSceneSwitched = new TypedEvent<void>();
 
 export class SceneManager {
    private currentScene: Scene | undefined;

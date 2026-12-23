@@ -1,6 +1,6 @@
 import type { Tile } from "@project/shared/src/utils/Helper";
 import { useEffect } from "react";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { BattleType } from "../game/logic/BattleType";
 import { getShipBlueprint } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
@@ -8,8 +8,8 @@ import { refreshOnTypedEvent } from "../utils/Hook";
 import { BatchOperationPage } from "./BatchOperationPage";
 import { BuildingPage } from "./BuildingPage";
 import { ConstructionPage } from "./ConstructionPage";
+import { hideSidebar } from "./common/SidebarManager";
 import { SidebarComp } from "./components/SidebarComp";
-import { hideSidebar } from "./Sidebar";
 
 export function TilePage({ selectedTiles }: { selectedTiles: Set<Tile> }): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);

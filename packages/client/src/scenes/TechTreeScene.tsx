@@ -16,8 +16,9 @@ import { Config } from "../game/Config";
 import { ShipClass } from "../game/definitions/ShipClass";
 import type { Tech } from "../game/definitions/TechDefinitions";
 import { getTechDesc, getTechName, isTechUnderDevelopment } from "../game/logic/TechLogic";
-import { hideSidebar, setSidebar } from "../ui/Sidebar";
-import { playClick } from "../ui/Sound";
+import { showPanel } from "../ui/common/ShowPanel";
+import { hideSidebar } from "../ui/common/SidebarManager";
+import { playSound } from "../ui/Sound";
 import { TechPage } from "../ui/TechPage";
 import { WheelMode } from "../utils/Camera";
 import { G } from "../utils/Global";
@@ -231,7 +232,7 @@ export class TechTreeScene extends Scene {
          if (isTechUnderDevelopment(tech)) {
             hideSidebar();
          } else {
-            setSidebar(<TechPage tech={tech} />);
+            showPanel(TechPage, { tech });
          }
       }
    }
@@ -268,7 +269,7 @@ export class TechTreeScene extends Scene {
       const pos = this.viewport.screenToWorld(e.screen);
       const tech = this.getTechByPosition(pos);
       if (tech) {
-         playClick();
+         playSound("click");
          this.drawSelected(tech);
       }
    }

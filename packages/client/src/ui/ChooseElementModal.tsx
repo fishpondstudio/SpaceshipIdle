@@ -4,8 +4,8 @@ import { removeFrom } from "@project/shared/src/utils/Helper";
 import { useEffect } from "react";
 import { ElementPermanentColor, ElementThisRunColor } from "../game/definitions/Constant";
 import { ElementImageComp } from "../game/ElementImage";
-import { GameOptionUpdated } from "../game/GameOption";
-import { type ElementChoice, GameStateUpdated } from "../game/GameState";
+import { GameOptionUpdated, GameStateUpdated } from "../game/Events";
+import type { ElementChoice } from "../game/GameState";
 import { addElementShard, addElementThisRun } from "../game/logic/PrestigeLogic";
 import { getElementDesc, getElementUpgradeCost } from "../game/logic/QuantumElementLogic";
 import { type ElementSymbol, PeriodicTable } from "../game/PeriodicTable";
@@ -14,14 +14,15 @@ import { CustomAction } from "../utils/actions/CustomAction";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";
 import { $t, L } from "../utils/i18n";
-import { hideModal, showModal } from "../utils/ToggleModal";
+import { ModalComp, useModal } from "../utils/ModalManager";
+import { showPanel } from "./common/ShowPanel";
 import "./ChooseElementModal.css";
 import { Config } from "../game/Config";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { TextureComp } from "./components/TextureComp";
-import { playUpgrade } from "./Sound";
+import { playSound } from "./Sound";
 
 export function ChooseElementModal({
    choice,
@@ -32,48 +33,52 @@ export function ChooseElementModal({
    sound?: boolean;
    permanent: boolean;
 }): React.ReactNode {
+   const modal = useModal();
    useEffect(() => {
       if (sound) {
-         playUpgrade();
+         playSound("upgrade");
       }
    }, [sound]);
    return (
-      <div className="m10">
-         <div className="text-center text-xl">
-            {permanent ? $t(L.ChoosePermanentElementShards) : $t(L.AnElementHasBeenDiscovered)}
-         </div>
-         <div className="h10" />
-         <div className="row">
-            {choice.choices.map((symbol, idx) => (
-               <ElementOption
-                  key={idx}
-                  symbol={symbol}
-                  permanent={permanent}
-                  onClick={() => {
-                     const choices = permanent ? G.save.data.permanentElementChoices : G.save.data.elementChoices;
-                     const success = removeFrom(choices, choice);
-                     if (success) {
-                        if (permanent) {
-                           addElementShard(G.save.state, symbol, 1);
-                           GameOptionUpdated.emit();
-                        } else {
-                           addElementThisRun(G.save.state, symbol, 1);
-                           GameStateUpdated.emit();
+      <ModalComp size="xl">
+         <div className="m10">
+            <div className="text-center text-xl">
+               {permanent ? $t(L.ChoosePermanentElementShards) : $t(L.AnElementHasBeenDiscovered)}
+            </div>
+            <div className="h10" />
+            <div className="row">
+               {choice.choices.map((symbol, idx) => (
+                  <ElementOption
+                     key={idx}
+                     symbol={symbol}
+                     permanent={permanent}
+                     onClick={() => {
+                        const choices = permanent ? G.save.data.permanentElementChoices : G.save.data.elementChoices;
+                        const success = removeFrom(choices, choice);
+                        if (success) {
+                           if (permanent) {
+                              addElementShard(G.save.state, symbol, 1);
+                              GameOptionUpdated.emit();
+                           } else {
+                              addElementThisRun(G.save.state, symbol, 1);
+                              GameStateUpdated.emit();
+                           }
                         }
-                     }
-                     if (choices.length > 0) {
-                        showModal({
-                           children: <ChooseElementModal sound={false} choice={choices[0]} permanent={permanent} />,
-                           size: "xl",
-                        });
-                     } else {
-                        hideModal();
-                     }
-                  }}
-               />
-            ))}
+                        if (choices.length > 0) {
+                           showPanel(
+                              ChooseElementModal,
+                              { sound: false, choice: choices[0], permanent },
+                              { replace: modal.id },
+                           );
+                        } else {
+                           modal.close();
+                        }
+                     }}
+                  />
+               ))}
+            </div>
          </div>
-      </div>
+      </ModalComp>
    );
 }
 
@@ -151,7 +156,7 @@ function ElementOption({
                {typeof effect === "string" ? (
                   <FloatingTip
                      w={350}
-                     label={
+                     label={() => (
                         <>
                            <div className="row g5">
                               <TextureComp name={`Building/${effect}`} />
@@ -159,7 +164,7 @@ function ElementOption({
                            </div>
                            <BuildingInfoComp building={effect} />
                         </>
-                     }
+                     )}
                   >
                      <div className="f1 text-center">{getElementDesc(symbol, 1)}</div>
                   </FloatingTip>
@@ -173,7 +178,7 @@ function ElementOption({
                      {typeof effect === "string" ? (
                         <FloatingTip
                            w={300}
-                           label={
+                           label={() => (
                               <>
                                  <div className="text-space">{$t(L.ElementThisRun)}</div>
                                  <div className="row">
@@ -189,7 +194,7 @@ function ElementOption({
                                     <div>{thisRun?.amount ?? 0}</div>
                                  </div>
                               </>
-                           }
+                           )}
                         >
                            <div className="row">
                               <div className="f1">{$t(L.ThisRun)}</div>
@@ -210,7 +215,7 @@ function ElementOption({
                {typeof effect === "string" ? (
                   <FloatingTip
                      w={300}
-                     label={
+                     label={() => (
                         <>
                            <div className="text-space">{$t(L.PermanentElement)}</div>
                            <div className="row">
@@ -222,7 +227,7 @@ function ElementOption({
                               <div>{currentHPMultiplier}</div>
                            </div>
                         </>
-                     }
+                     )}
                   >
                      <div className="row">
                         <div className="f1">{$t(L.Permanent)}</div>

@@ -1,6 +1,6 @@
 import { Select } from "@mantine/core";
 import { mapOf } from "@project/shared/src/utils/Helper";
-import { GameOptionUpdated } from "../game/GameOption";
+import { GameOptionUpdated } from "../game/Events";
 import { type Language, Languages } from "../game/Languages";
 import { showWarning } from "../game/logic/AlertLogic";
 import { G, setLanguage } from "../utils/Global";

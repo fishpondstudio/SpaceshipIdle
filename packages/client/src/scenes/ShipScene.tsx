@@ -25,8 +25,9 @@ import { Config } from "../game/Config";
 import { AbilityTiming, abilityTarget } from "../game/definitions/Ability";
 import { Addons } from "../game/definitions/Addons";
 import { ProjectileFlag } from "../game/definitions/ProjectileFlag";
+import { GameStateUpdated, SetPopover } from "../game/Events";
 import { GameOptionFlag } from "../game/GameOption";
-import { GameStateUpdated, type Tiles } from "../game/GameState";
+import type { Tiles } from "../game/GameState";
 import { GridSize, getSize, MaxX, MaxY, posToTile, tileToPos, tileToPosCenter } from "../game/Grid";
 import { makeTile } from "../game/ITileData";
 import { showError } from "../game/logic/AlertLogic";
@@ -46,9 +47,9 @@ import { OnStatusEffectsChanged } from "../game/logic/RuntimeTile";
 import { getShipBlueprint, isEnemy, isShipConnected, isWithinShipExtent, shipAABB } from "../game/logic/ShipLogic";
 import { Side } from "../game/logic/Side";
 import { BuildingPopover } from "../ui/BuildingPopover";
-import { SetPopover } from "../ui/PopoverHelper";
-import { setSidebar } from "../ui/Sidebar";
-import { playClick, playError } from "../ui/Sound";
+import { showPanel } from "../ui/common/ShowPanel";
+import { scalePx } from "../ui/common/UIScaling";
+import { playSound } from "../ui/Sound";
 import { TilePage } from "../ui/TilePage";
 import { delay, runFunc, sequence, to } from "../utils/actions/Actions";
 import { Easing } from "../utils/actions/Easing";
@@ -411,7 +412,7 @@ export class ShipScene extends Scene {
    }
 
    override onClicked(e: FederatedPointerEvent): void {
-      playClick();
+      playSound("click");
       const pos = this.viewport.screenToWorld(e.screen);
       const clickedTile = posToTile(pos);
 
@@ -445,7 +446,7 @@ export class ShipScene extends Scene {
             this._selectedTiles.size === 1
          ) {
             if (!isWithinShipExtent(clickedTile, G.save.state)) {
-               playError();
+               playSound("error");
                showError($t(L.NotWithinExtent));
                return;
             }
@@ -453,7 +454,7 @@ export class ShipScene extends Scene {
                const tiles = new Set(G.save.state.tiles.keys());
                tiles.add(clickedTile);
                if (!isShipConnected(tiles)) {
-                  playError();
+                  playSound("error");
                   showError($t(L.NotConnected));
                   return;
                }
@@ -465,7 +466,7 @@ export class ShipScene extends Scene {
                      G.save.state.tiles.set(clickedTile, makeTile(oldTileData.type, 1));
                      GameStateUpdated.emit();
                   } else {
-                     playError();
+                     playSound("error");
                      showError($t(L.NotEnoughResources));
                      return;
                   }
@@ -480,7 +481,7 @@ export class ShipScene extends Scene {
          // Right click swap
          if (!this._selectedTiles.has(clickedTile) && this._selectedTiles.size === 1) {
             if (!isWithinShipExtent(clickedTile, G.save.state)) {
-               playError();
+               playSound("error");
                showError($t(L.NotWithinExtent));
                return;
             }
@@ -491,7 +492,7 @@ export class ShipScene extends Scene {
                   tiles.add(clickedTile);
                   tiles.delete(oldTile);
                   if (!isShipConnected(tiles)) {
-                     playError();
+                     playSound("error");
                      showError($t(L.NotConnected));
                      return;
                   }
@@ -521,7 +522,7 @@ export class ShipScene extends Scene {
             const tiles = new Set(G.save.state.tiles.keys());
             tiles.delete(clickedTile);
             if (!isShipConnected(tiles)) {
-               playError();
+               playSound("error");
                showError($t(L.NotConnected));
                return;
             }
@@ -641,7 +642,7 @@ export class ShipScene extends Scene {
       });
 
       if (G.runtime.battleType === BattleType.Peace) {
-         setSidebar(<TilePage selectedTiles={this._selectedTiles} />);
+         showPanel(TilePage, { selectedTiles: this._selectedTiles });
       } else {
          if (
             clickedTile &&
@@ -659,7 +660,7 @@ export class ShipScene extends Scene {
                width: posBottomRightScreen.x - posTopLeftScreen.x,
                height: posBottomRightScreen.y - posTopLeftScreen.y,
             };
-            const floatingEl = { x: 0, y: 0, width: 300, height: 400 };
+            const floatingEl = { x: 0, y: 0, width: scalePx(300), height: scalePx(400) };
             computePosition(referenceEl, floatingEl, {
                platform: {
                   getElementRects: (data) => data,

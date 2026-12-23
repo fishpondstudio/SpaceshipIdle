@@ -2,13 +2,12 @@ import { MINUTE } from "@project/shared/src/utils/Helper";
 import { ClientTickInterval } from "./game/definitions/Constant";
 import { BattleType } from "./game/logic/BattleType";
 import { ChooseElementModal } from "./ui/ChooseElementModal";
+import { showPanel } from "./ui/common/ShowPanel";
 import { isLoading } from "./ui/components/LoadingComp";
 import { OfflineTimeModal } from "./ui/OfflineTimeModal";
 import { tickActions } from "./utils/actions/Actions";
 import { G } from "./utils/Global";
-import { $t, L } from "./utils/i18n";
-import { hasModalOpen } from "./utils/ModalManager";
-import { showModal } from "./utils/ToggleModal";
+import { hasOpenModal } from "./utils/ModalManager";
 
 let clientTimer = ClientTickInterval;
 
@@ -26,23 +25,16 @@ function update(): void {
    if (G.runtime.battleType !== BattleType.Peace) {
       return;
    }
-   if (hasModalOpen() || isLoading()) {
+   if (hasOpenModal() || isLoading()) {
       return;
    }
    const choice = G.save.data.elementChoices[0];
    if (choice) {
-      showModal({
-         children: <ChooseElementModal choice={choice} permanent={false} />,
-         size: "xl",
-      });
+      showPanel(ChooseElementModal, { choice, permanent: false });
       return;
    }
    if (G.save.state.offlineTime > MINUTE) {
-      showModal({
-         title: $t(L.OfflineTime),
-         children: <OfflineTimeModal offlineTime={G.save.state.offlineTime} />,
-         size: "sm",
-      });
+      showPanel(OfflineTimeModal, { offlineTime: G.save.state.offlineTime });
       return;
    }
 }

@@ -2,7 +2,7 @@ import { formatNumber, mapOf } from "@project/shared/src/utils/Helper";
 import { Config } from "../game/Config";
 import { ShipClass } from "../game/definitions/ShipClass";
 import type { Tech } from "../game/definitions/TechDefinitions";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { showInfo } from "../game/logic/AlertLogic";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { getTotalElementLevels } from "../game/logic/QuantumElementLogic";
@@ -20,7 +20,7 @@ import { ResourceListComp } from "./components/ResourceListComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
 import { TitleComp } from "./components/TitleComp";
-import { playUpgrade } from "./Sound";
+import { playSound } from "./Sound";
 
 export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
@@ -44,7 +44,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                <div className="divider my10" />
                {elementLevel > 0 ? (
                   <FloatingTip
-                     label={
+                     label={() => (
                         <>
                            {html(
                               $t(L.RequirePermanentElementLevelsAndYouCurrentlyHave$1$2, elementLevel, currentLevel),
@@ -52,7 +52,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                            <div className="h5" />
                            {html($t(L.HowToGetMorePermanentElementLevelsHTML))}
                         </>
-                     }
+                     )}
                   >
                      <div className="row mx10 my5">
                         <div className="f1">
@@ -84,6 +84,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                <div className="mx10">
                   <button
                      className="btn filled w100 px10 py5"
+                     data-skip-sound
                      onClick={() => {
                         if (
                            !checkTechPrerequisites(tech, G.save.state) ||
@@ -93,7 +94,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                            return;
                         }
                         trySpendResource("Quantum", 1, G.save.state.resources);
-                        playUpgrade();
+                        playSound("upgrade");
                         const oldShipClass = getShipClass(G.save.state);
                         G.save.state.unlockedTech.add(tech);
                         const newShipClass = getShipClass(G.save.state);
@@ -116,7 +117,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                   >
                      <FloatingTip
                         w={300}
-                        label={
+                        label={() => (
                            <div className="flex-table mx-10">
                               <div className="row">
                                  <div className="f1">{$t(L.Prerequisites)}</div>
@@ -128,7 +129,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                               </div>
                               <ResourceListComp res={{ Quantum: -1 }} />
                            </div>
-                        }
+                        )}
                      >
                         <div className="row">
                            <div>{$t(L.Research)}</div>
@@ -149,7 +150,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                {def.unlockBuildings?.map((b) => {
                   return (
                      <div key={b}>
-                        <FloatingTip w={350} label={<BuildingInfoComp building={b} />}>
+                        <FloatingTip w={350} label={() => <BuildingInfoComp building={b} />}>
                            <div className="row m10">
                               <TextureComp name={`Building/${b}`} width={64} />
                               <div className="f1">

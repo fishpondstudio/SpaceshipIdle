@@ -1,7 +1,7 @@
 import type React from "react";
 import { Config } from "../game/Config";
 import { BuildingTypeLabel } from "../game/definitions/BuildingType";
-import { GameOptionUpdated } from "../game/GameOption";
+import { GameOptionUpdated } from "../game/Events";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
@@ -30,12 +30,12 @@ export function BuildingPage({ tile, gs, readonly }: ITileWithGameState & { read
          title={
             <FloatingTip
                w={300}
-               label={<WeaponTypeSeriesVariantComp building={data.type} />}
+               label={() => <WeaponTypeSeriesVariantComp building={data.type} />}
                disabled={codeLabel.length <= 0}
                position="left"
             >
                <div className="row g5">
-                  <TextureComp name={`Building/${data.type}`} style={{ margin: "-10px -5px" }} />
+                  <TextureComp name={`Building/${data.type}`} style={{ margin: "-1rem -0.5rem" }} />
                   <div className="f1">{getBuildingName(data.type)}</div>
                </div>
             </FloatingTip>

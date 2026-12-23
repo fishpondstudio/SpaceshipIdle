@@ -1,6 +1,6 @@
 import { formatHMS, range, SECOND } from "@project/shared/src/utils/Helper";
 import type { Planet } from "../game/definitions/Galaxy";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { getVictoryType } from "../game/logic/BattleLogic";
 import { BattleVictoryTypeLabel } from "../game/logic/BattleType";
 import { getCurrentFriendship, getMaxFriendship } from "../game/logic/GalaxyLogic";
@@ -13,7 +13,6 @@ import { FloatingTip } from "./components/FloatingTip";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
 import { FriendshipSlotTooltip } from "./FriendshipSlotTooltip";
-import { playClick } from "./Sound";
 import { WarmongerPenaltyTooltip } from "./WarmongerPenaltyTooltip";
 
 export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
@@ -33,7 +32,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
          }
       >
          <div className="h10" />
-         <FloatingTip w={350} label={<FriendshipSlotTooltip />}>
+         <FloatingTip w={350} label={() => <FriendshipSlotTooltip />}>
             <div className="title">
                <div className="f1">{$t(L.FriendshipSlot)}</div>
                <div>
@@ -42,14 +41,14 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
             </div>
          </FloatingTip>
          <div className="divider my10" />
-         <div className="mx10" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "10px" }}>
+         <div className="mx10" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "1rem" }}>
             {range(0, maxFriendship).map((i) => {
                if (i < friendCount) {
                   return (
                      <FloatingTip
                         key={i}
                         w={300}
-                        label={
+                        label={() => (
                            <>
                               <div className="row g5">
                                  <TextureComp name={`Galaxy/${planet.texture}`} />
@@ -61,7 +60,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                                  <div>{formatHMS(planet.friendshipTimeLeft * SECOND)}</div>
                               </div>
                            </>
-                        }
+                        )}
                      >
                         <div
                            className="cc pointer"
@@ -71,7 +70,6 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                               aspectRatio: "1/1",
                            }}
                            onClick={() => {
-                              playClick();
                               G.scene.getCurrent(GalaxyScene)?.select(friends[i].id);
                            }}
                         >
@@ -81,7 +79,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                   );
                }
                return (
-                  <FloatingTip key={i} label={$t(L.YouHaveAvailableFriendshipTooltip)}>
+                  <FloatingTip key={i} label={() => $t(L.YouHaveAvailableFriendshipTooltip)}>
                      <div
                         className="cc"
                         style={{
@@ -99,10 +97,11 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
          <div className="divider my10" />
          <div className="title">{$t(L.PastWars)}</div>
          <div className="divider my10" />
-         <div className="mx10" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "10px" }}>
+         <div className="mx10" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "1rem" }}>
             {G.save.data.galaxy.starSystems.map((starSystem) => {
                return starSystem.planets.map((planet) => {
-                  if (!planet.battleResult) {
+                  const battleResult = planet.battleResult;
+                  if (!battleResult) {
                      return null;
                   }
                   ++warCount;
@@ -110,7 +109,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                      <FloatingTip
                         key={planet.id}
                         w={300}
-                        label={
+                        label={() => (
                            <>
                               <div className="row g5">
                                  <TextureComp name={`Galaxy/${planet.texture}`} />
@@ -119,12 +118,12 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                               <div className="h5" />
                               <div className="row">
                                  <div className="f1">
-                                    {BattleVictoryTypeLabel[getVictoryType(planet.battleResult.battleScore)]()}
+                                    {BattleVictoryTypeLabel[getVictoryType(battleResult.battleScore)]()}
                                  </div>
-                                 <div>{planet.battleResult.battleScore}%</div>
+                                 <div>{battleResult.battleScore}%</div>
                               </div>
                            </>
-                        }
+                        )}
                      >
                         <div
                            className="cc pointer"
@@ -134,7 +133,6 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                               aspectRatio: "1/1",
                            }}
                            onClick={() => {
-                              playClick();
                               G.scene.getCurrent(GalaxyScene)?.select(planet.id);
                            }}
                         >
@@ -152,7 +150,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
             </div>
          ) : null}
          <div className="divider my10" />
-         <FloatingTip label={<WarmongerPenaltyTooltip />}>
+         <FloatingTip label={() => <WarmongerPenaltyTooltip />}>
             <div className="row mx10">
                <div className="f1">{$t(L.WarmongerPenalty)}</div>
                <div>

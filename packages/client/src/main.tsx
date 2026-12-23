@@ -8,11 +8,11 @@ import { createRoot } from "react-dom/client";
 import { bootstrap } from "./Bootstrap";
 import "./css/main.css";
 import { BottomPanel } from "./ui/BottomPanel";
+import { Sidebar } from "./ui/common/SidebarManager";
 import { LoadingComp } from "./ui/components/LoadingComp";
 import { FullScreen } from "./ui/FullScreen";
 import { Highlighter } from "./ui/Highlighter";
 import { Popover } from "./ui/Popover";
-import { Sidebar } from "./ui/Sidebar";
 import { TopPanel } from "./ui/TopPanel";
 import { G } from "./utils/Global";
 import { ModalManager } from "./utils/ModalManager";
@@ -31,6 +31,8 @@ const spaceColors = [
 ] as const;
 
 const theme = createTheme({
+   // Mantine expects 1rem to be 16px, but it is 10px here
+   scale: 1.6,
    fontFamily: "SpaceshipIdle, sans-serif",
    fontFamilyMonospace: "SpaceshipIdleMono, monospace",
    // The game font only has normal and bold: Mantine's default medium (600) would be rendered as bold
@@ -76,7 +78,7 @@ const theme = createTheme({
       Tooltip: Tooltip.extend({
          defaultProps: {
             color: "gray",
-            maw: "350px",
+            maw: "35rem",
             multiline: true,
          },
       }),
@@ -92,9 +94,11 @@ createRoot(root).render(
    <MantineProvider defaultColorScheme="dark" theme={theme}>
       <FullScreen />
       <Notifications />
-      <Sidebar />
-      <TopPanel />
-      <BottomPanel />
+      <div className="safe-area">
+         <Sidebar />
+         <TopPanel />
+         <BottomPanel />
+      </div>
       <Popover />
       <ModalManager />
       <LoadingComp />

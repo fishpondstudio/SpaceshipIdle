@@ -15,7 +15,7 @@
    font-family: "IconFont";
    font-weight: normal;
    font-style: normal;
-   font-size: 24px;
+   font-size: 2.4rem;
    line-height: 1;
    text-transform: none;
    letter-spacing: normal;
@@ -30,22 +30,23 @@
 }
 
 .mi.xs {
-   font-size: 16px;
+   font-size: 1.6rem;
 }
 
 .mi.sm {
-   font-size: 20px;
+   font-size: 2rem;
 }
 
 .mi.lg {
-   font-size: 32px;
+   font-size: 3.2rem;
 }
 
 .mi.xl {
-   font-size: 48px;
+   font-size: 4.8rem;
 }
 
 html {
+   font-size: 62.5%;
    font-variant-numeric: tabular-nums;
 }
 
@@ -64,6 +65,20 @@ body {
    &.dev {
       user-select: text;
       -webkit-user-select: text;
+   }
+}
+
+.safe-area {
+   position: absolute;
+   top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+   right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+   bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+   left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+   pointer-events: none;
+   /* Media queries do not follow the UI scale, container queries do */
+   container-type: inline-size;
+   > * {
+      pointer-events: auto;
    }
 }
 
@@ -125,8 +140,8 @@ em {
    color: var(--mantine-color-dark-text);
    background: var(--mantine-color-space-2);
    border: 1px solid var(--mantine-color-light-7);
-   border-radius: 5px;
-   padding: 5px 10px;
+   border-radius: 0.5rem;
+   padding: 0.5rem 1rem;
    font-size: var(--mantine-font-size-sm);
    max-width: 30vw;
    z-index: calc(var(--mantine-z-index-popover) + 1);
@@ -162,26 +177,26 @@ em {
    content: "";
    flex: 1;
    border-top: 1px dashed var(--mantine-color-dark-4);
-   margin-right: 10px;
+   margin-right: 1rem;
 }
 
 .subtitle:after {
    content: "";
    flex: 1;
    border-top: 1px dashed var(--mantine-color-dark-4);
-   margin-left: 10px;
+   margin-left: 1rem;
 }
 
 .subtitle.dotted::before,
 .subtitle.dotted::after {
-   border-top: 3px dotted var(--mantine-color-dark-4);
+   border-top: 0.3rem dotted var(--mantine-color-dark-4);
 }
 
 .floating-tip {
    position: absolute;
-   max-width: 350px;
-   border-image: url("../assets/images/Frame.svg") 10 10 10 10 fill / 10px 10px 10px 10px;
-   padding: 10px;
+   max-width: 35rem;
+   border-image: url("../assets/images/Frame.svg") 10 10 10 10 fill / 1rem 1rem 1rem 1rem;
+   padding: 1rem;
    font-size: var(--mantine-font-size-sm);
    z-index: calc(var(--mantine-z-index-popover) + 1);
 }
@@ -246,7 +261,7 @@ table {
 
    td,
    th {
-      padding: 2px 5px;
+      padding: 0.2rem 0.5rem;
 
       &.condensed {
          padding: 0;
@@ -256,7 +271,7 @@ table {
 }
 
 .mantine-ScrollArea-scrollbar {
-   --scrollarea-scrollbar-size: 8px;
+   --scrollarea-scrollbar-size: 0.8rem;
    background-color: transparent;
 
    &:hover {
@@ -269,17 +284,17 @@ table {
    flex-direction: row;
    align-items: center;
    justify-content: center;
-   gap: 10px;
+   gap: 1rem;
    font-size: var(--mantine-font-size-sm);
-   padding: 5px;
-   border-radius: 5px;
+   padding: 0.5rem;
+   border-radius: 0.5rem;
    border: 1px solid var(--mantine-color-space-4);
 
    video {
-      max-height: 57px;
-      width: 100px;
+      max-height: 5.7rem;
+      width: 10rem;
       display: block;
-      border-radius: 5px;
+      border-radius: 0.5rem;
    }
 
    .mantine-CloseButton-root {
@@ -301,19 +316,19 @@ table {
    & > div {
       position: absolute;
       border-radius: 25%;
-      border: 2px solid var(--mantine-color-space-3);
+      border: 0.2rem solid var(--mantine-color-space-3);
    }
 }
 
 .ship-blueprint-tabs {
    margin: 0 0 0 1px;
    > div {
-      padding: 5px 10px;
+      padding: 0.5rem 1rem;
       cursor: pointer;
       color: var(--mantine-color-dark-2);
       &.active {
          color: var(--mantine-color-space-5);
-         border-right: 3px solid var(--mantine-color-space-5);
+         border-right: 0.3rem solid var(--mantine-color-space-5);
       }
       &:hover {
          background-color: var(--mantine-color-dark-6);
@@ -324,15 +339,15 @@ table {
       margin: 0;
       > div {
          font-size: var(--mantine-font-size-sm);
-         padding: 3px 6px;
+         padding: 0.3rem 0.6rem;
       }
    }
 }
 
 .health-bar {
    background-color: var(--mantine-color-dark-4);
-   height: 10px;
-   border-radius: 5px;
+   height: 1rem;
+   border-radius: 0.5rem;
    overflow: hidden;
    position: relative;
    .fill,
@@ -340,7 +355,7 @@ table {
       position: absolute;
       left: 0;
       top: 0;
-      height: 10px;
+      height: 1rem;
    }
    .damage {
       background: var(--mantine-color-yellow-filled);
@@ -349,19 +364,19 @@ table {
 }
 
 .addon-craft-item {
-   font-size: 24px;
+   font-size: 2.4rem;
    .texture {
-      border: 2px dashed var(--mantine-color-default-border);
-      padding: 5px;
-      border-radius: 5px;
+      border: 0.2rem dashed var(--mantine-color-default-border);
+      padding: 0.5rem;
+      border-radius: 0.5rem;
    }
 }
 
 .addon-grid-view {
    display: grid;
    grid-template-columns: repeat(6, 1fr);
-   gap: 10px;
-   margin: 0 10px;
+   gap: 1rem;
+   margin: 0 1rem;
    .item {
       aspect-ratio: 1 / 1;
       display: flex;
@@ -369,7 +384,7 @@ table {
       justify-content: center;
       cursor: pointer;
       border: 1px solid var(--mantine-color-default-border);
-      border-radius: 5px;
+      border-radius: 0.5rem;
       &:hover {
          border-color: var(--mantine-color-space-5);
       }
@@ -382,8 +397,8 @@ table {
 .building-grid-view {
    display: grid;
    grid-template-columns: repeat(6, 1fr);
-   gap: 10px;
-   margin: 10px;
+   gap: 1rem;
+   margin: 1rem;
    & .item {
       aspect-ratio: 1 / 1;
       display: flex;
@@ -391,7 +406,7 @@ table {
       justify-content: center;
       cursor: pointer;
       border: 1px solid var(--mantine-color-default-border);
-      border-radius: 5px;
+      border-radius: 0.5rem;
       &.disabled {
          cursor: not-allowed;
       }
@@ -405,7 +420,7 @@ table {
    position: absolute;
    background-color: var(--mantine-color-yellow-3);
    opacity: 0.5;
-   border-radius: 5px;
+   border-radius: 0.5rem;
    animation: 0.5s ease infinite alternate highlighter;
 }
 

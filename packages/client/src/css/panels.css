@@ -1,7 +1,7 @@
 .panel {
    border: 1px solid var(--mantine-color-dark-4);
    border-radius: var(--mantine-radius-default);
-   padding: 10px;
+   padding: 1rem;
 
    &.bg-dark {
       background-color: var(--mantine-color-dark-7);
@@ -28,7 +28,7 @@
    }
 
    .title {
-      margin: -5px 0;
+      margin: -0.5rem 0;
    }
 }
 
@@ -45,7 +45,7 @@
    flex-direction: row;
    align-items: center;
    line-height: 1;
-   height: 32px;
+   height: 3.2rem;
    .xs {
       font-size: var(--mantine-font-size-xs);
    }
@@ -54,7 +54,7 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      padding: 0 5px;
+      padding: 0 0.5rem;
    }
    .progress {
       position: absolute;
@@ -62,18 +62,18 @@
       bottom: -1px;
       transition: width 0.2s ease-in-out;
       background-color: var(--mantine-color-blue-filled);
-      height: 3px;
+      height: 0.3rem;
    }
 }
 
 .top-right-panel {
    position: absolute;
-   top: 10px;
-   right: 10px;
+   top: 1rem;
+   right: 1rem;
    display: flex;
    flex-direction: row;
    align-items: center;
-   gap: 10px;
+   gap: 1rem;
 
    img {
       opacity: 0.75;
@@ -89,8 +89,8 @@
    max-height: 30vh;
    text-shadow: 1px 1px 0 #000;
    position: absolute;
-   top: 42px;
-   left: 10px;
+   top: 4.2rem;
+   left: 1rem;
    font-size: var(--mantine-font-size-sm);
    line-height: 1;
 }
@@ -99,43 +99,64 @@
    max-height: 30vh;
    text-shadow: 1px 1px 0 #000;
    position: absolute;
-   top: 50px;
-   left: 10px;
+   top: 5rem;
+   left: 1rem;
    font-size: var(--mantine-font-size-sm);
    line-height: 1.25;
    mask-image: linear-gradient(rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0.75) 100%);
    mask-mode: alpha;
    .row > div:nth-child(1) {
-      width: 100px;
+      width: 10rem;
    }
    .row > div:nth-child(2) {
-      width: 60px;
+      width: 6rem;
    }
    .row > div:nth-child(3) {
       text-align: right;
-      width: 50px;
+      width: 5rem;
    }
 }
 
 .battle-panel {
    text-shadow: 1px 1px 0 #000;
    position: absolute;
-   top: 70px;
+   top: 7rem;
    font-size: var(--mantine-font-size-sm);
    line-height: 1.25;
    .row {
-      gap: 5px;
+      gap: 0.5rem;
    }
 }
 
 .timer-panel {
    position: absolute;
-   top: 10px;
+   top: 1rem;
    text-align: center;
    text-shadow: 1px 1px 0 #000;
    line-height: 1.2;
    .timer {
       font-family: "SpaceshipIdleMono", monospace;
-      font-size: 36px;
+      font-size: 3.6rem;
+   }
+}
+
+.scene-switcher {
+   position: absolute;
+   width: 30rem;
+   left: calc(50% - 15rem);
+}
+
+/* Next to the sidebar, if there is not enough space to be in the middle */
+@container (max-width: 110rem) {
+   .scene-switcher {
+      left: auto;
+      right: 40rem;
+   }
+}
+
+/* The icons would cover the ship info. Their links are also in the settings */
+@container (max-width: 95rem) {
+   .top-right-panel {
+      display: none;
    }
 }

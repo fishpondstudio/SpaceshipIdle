@@ -1,11 +1,12 @@
-import { Input, SegmentedControl, Slider, Switch, TextInput } from "@mantine/core";
+import { Input, SegmentedControl, Select, Slider, Switch, TextInput } from "@mantine/core";
 import { useForceUpdate } from "@mantine/hooks";
-import { clearFlag, forEach, hasFlag, mapOf, noop, setFlag } from "@project/shared/src/utils/Helper";
+import { clearFlag, forEach, hasFlag, mapOf, noop, range, setFlag } from "@project/shared/src/utils/Helper";
 import { useState } from "react";
 import MouseControl from "../assets/images/MouseControl.png";
 import { DiscordUrl, SteamUrl, TranslationUrl } from "../game/definitions/Constant";
-import { GameOptionFlag, GameOptionUpdated } from "../game/GameOption";
-import { GameStateFlags, GameStateUpdated } from "../game/GameState";
+import { GameOptionUpdated, GameStateUpdated } from "../game/Events";
+import { GameOptionFlag } from "../game/GameOption";
+import { GameStateFlags } from "../game/GameState";
 import { exportSave, importSave, pickSave, resetGame, saveGameStateToFile } from "../game/LoadSave";
 import { showError } from "../game/logic/AlertLogic";
 import { getShortcutKey, isShortcutEqual, makeShortcut, Shortcut } from "../game/Shortcut";
@@ -14,11 +15,13 @@ import { isSteam, openUrl, SteamClient } from "../rpc/SteamClient";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
+import { ModalComp } from "../utils/ModalManager";
 import { ChangeLanguageComp } from "./ChangeLanguageComp";
+import { applyUiScale } from "./common/UIScaling";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { replaceSaveAndReload } from "./ReplaceSave";
-import { playError } from "./Sound";
+import { playSound } from "./Sound";
 
 interface TabContent {
    content: () => React.ReactNode;
@@ -37,17 +40,19 @@ export function GameSettingsModal(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    const [tab, setTab] = useState<Tab>("General");
    return (
-      <>
-         <SegmentedControl
-            className="p5 w100"
-            style={{ background: "transparent" }}
-            data={mapOf(Tabs as Record<string, TabContent>, (k, v) => ({ label: v.name(), value: k }))}
-            onChange={(value) => setTab(value as Tab)}
-            value={tab}
-         />
-         <div className="divider" />
-         <div className="m10">{Tabs[tab].content()}</div>
-      </>
+      <ModalComp title={$t(L.GameSettings)}>
+         <>
+            <SegmentedControl
+               className="p5 w100"
+               style={{ background: "transparent" }}
+               data={mapOf(Tabs as Record<string, TabContent>, (k, v) => ({ label: v.name(), value: k }))}
+               onChange={(value) => setTab(value as Tab)}
+               value={tab}
+            />
+            <div className="divider" />
+            <div className="m10">{Tabs[tab].content()}</div>
+         </>
+      </ModalComp>
    );
 }
 
@@ -72,7 +77,7 @@ function GeneralTab(): React.ReactNode {
          <div className="divider my10 mx-10" />
          <div className="row">
             <div>{$t(L.HideXpProductionPerCycle)}</div>
-            <FloatingTip label={$t(L.HideXpProductionPerCycleDesc)}>
+            <FloatingTip label={() => $t(L.HideXpProductionPerCycleDesc)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -89,7 +94,7 @@ function GeneralTab(): React.ReactNode {
          <div className="h10" />
          <div className="row">
             <div>{$t(L.CooldownIndicatorOutsideBattle)}</div>
-            <FloatingTip label={$t(L.CooldownIndicatorOutsideBattleTooltip)}>
+            <FloatingTip label={() => $t(L.CooldownIndicatorOutsideBattleTooltip)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -120,7 +125,7 @@ function GeneralTab(): React.ReactNode {
          <div className="divider my10 mx-10" />
          <div className="row">
             <div>{$t(L.RetroFilter)}</div>
-            <FloatingTip label={$t(L.RequireGameRestart)}>
+            <FloatingTip label={() => $t(L.RequireGameRestart)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -137,7 +142,7 @@ function GeneralTab(): React.ReactNode {
          <div className="h10"></div>
          <div className="row">
             <div>{$t(L.NebulaStrength)}</div>
-            <FloatingTip label={$t(L.NebulaStrengthTooltip)}>
+            <FloatingTip label={() => $t(L.NebulaStrengthTooltip)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -171,8 +176,24 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10"></div>
          <div className="row">
+            <div className="f1">{$t(L.UiScale)}</div>
+            <Select
+               w={100}
+               checkIconPosition="right"
+               allowDeselect={false}
+               data={range(7, 14).map((v) => ({ label: `${v * 10}%`, value: String(v / 10) }))}
+               value={String(G.save.options.uiScale)}
+               onChange={(value) => {
+                  G.save.options.uiScale = Number(value);
+                  applyUiScale(G.save.options.uiScale);
+                  GameOptionUpdated.emit();
+               }}
+            />
+         </div>
+         <div className="h10"></div>
+         <div className="row">
             <div>{$t(L.AlwaysShowChat)}</div>
-            <FloatingTip label={$t(L.AlwaysShowChatDesc)}>
+            <FloatingTip label={() => $t(L.AlwaysShowChatDesc)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -285,7 +306,7 @@ async function importSaveFile(): Promise<void> {
          await replaceSaveAndReload(() => importSave(data));
       }
    } catch (error) {
-      playError();
+      playSound("error");
       showError(error instanceof Error ? error.message : String(error));
    }
 }
@@ -295,7 +316,7 @@ function ShortcutTab(): React.ReactNode {
    return (
       <>
          <div className="text-dimmed panel p5 text-sm row">
-            <img className="br5" src={MouseControl} style={{ width: 180 }} />
+            <img className="br5" src={MouseControl} style={{ width: "18rem" }} />
             <div>
                {html($t(L.TutorialAdvancedGameControlContent), { className: "render-html" })}
                <div className="h10" />

@@ -3,42 +3,45 @@ import { getElementCenter } from "@project/shared/src/utils/Helper";
 import type React from "react";
 import { useState } from "react";
 import { type Addon, Addons } from "../game/definitions/Addons";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { addAddon, deductAddon, getReforgeCost, getReforgeVictoryPoint } from "../game/logic/AddonLogic";
 import { showSuccess } from "../game/logic/AlertLogic";
 import { addResource, canSpendResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
+import { ModalComp } from "../utils/ModalManager";
 import { FloatingTip } from "./components/FloatingTip";
 import { ResourceListComp, ResourceRequirementComp } from "./components/ResourceListComp";
 import { TextureComp } from "./components/TextureComp";
 import { SelectAddonComp } from "./SelectAddonComp";
-import { playBling, playError } from "./Sound";
+import { playSound } from "./Sound";
 
 export function ReforgeAddonModal(): React.ReactNode {
    const [tab, setTab] = useState<"addon" | "victorypoint">("addon");
    return (
-      <>
-         <SegmentedControl
-            style={{ background: "transparent" }}
-            data={[
-               {
-                  value: "addon",
-                  label: $t(L.Addon),
-               },
-               {
-                  value: "victorypoint",
-                  label: $t(L.VictoryPoint),
-               },
-            ]}
-            className="p5 w100"
-            onChange={(value) => setTab(value as "addon" | "victorypoint")}
-            value={tab}
-         />
-         <div className="divider" />
-         {tab === "addon" ? <AddonToAddonTab /> : <AddonToVictoryPointTab />}
-      </>
+      <ModalComp>
+         <>
+            <SegmentedControl
+               style={{ background: "transparent" }}
+               data={[
+                  {
+                     value: "addon",
+                     label: $t(L.Addon),
+                  },
+                  {
+                     value: "victorypoint",
+                     label: $t(L.VictoryPoint),
+                  },
+               ]}
+               className="p5 w100"
+               onChange={(value) => setTab(value as "addon" | "victorypoint")}
+               value={tab}
+            />
+            <div className="divider" />
+            {tab === "addon" ? <AddonToAddonTab /> : <AddonToVictoryPointTab />}
+         </>
+      </ModalComp>
    );
 }
 
@@ -82,7 +85,7 @@ function AddonToVictoryPointTab(): React.ReactNode {
          <div className="h10" />
          <FloatingTip
             w={300}
-            label={
+            label={() => (
                <>
                   <div>{$t(L.TheFollowingResourcesWillBeConsumed)}</div>
                   <div className="h5" />
@@ -97,10 +100,11 @@ function AddonToVictoryPointTab(): React.ReactNode {
                      ) : null}
                   </div>
                </>
-            }
+            )}
          >
             <button
                className="btn w100 filled row py5"
+               data-skip-sound
                disabled={
                   reforgeCost === 0 || !fromAddon || (G.save.state.addons.get(fromAddon)?.amount ?? 0) < reforgeCost
                }
@@ -110,13 +114,13 @@ function AddonToVictoryPointTab(): React.ReactNode {
                      !fromAddon ||
                      (G.save.state.addons.get(fromAddon)?.amount ?? 0) < reforgeCost
                   ) {
-                     playError();
+                     playSound("error");
                      return;
                   }
                   deductAddon(fromAddon, reforgeCost, G.save.state);
                   addResource("VictoryPoint", 1, G.save.state.resources, getElementCenter(e.target as HTMLElement));
                   GameStateUpdated.emit();
-                  playBling();
+                  playSound("bling");
                   showSuccess($t(L.AddOnReforgedSuccessfully$1, $t(L.VictoryPoint)));
                }}
             >
@@ -190,7 +194,7 @@ function AddonToAddonTab(): React.ReactNode {
          <div className="h10" />
          <FloatingTip
             w={300}
-            label={
+            label={() => (
                <>
                   <div>{$t(L.TheFollowingResourcesWillBeConsumed)}</div>
                   <div className="h5" />
@@ -206,10 +210,11 @@ function AddonToAddonTab(): React.ReactNode {
                      <ResourceListComp res={{ VictoryPoint: -1 }} />
                   </div>
                </>
-            }
+            )}
          >
             <button
                className="btn w100 filled row py5"
+               data-skip-sound
                disabled={
                   reforgeCost === 0 ||
                   !fromAddon ||
@@ -219,23 +224,23 @@ function AddonToAddonTab(): React.ReactNode {
                }
                onClick={(e) => {
                   if (reforgeCost === 0 || !fromAddon || !toAddon) {
-                     playError();
+                     playSound("error");
                      return;
                   }
                   const currentAmount = G.save.state.addons.get(fromAddon)?.amount ?? 0;
                   if (currentAmount < reforgeCost) {
-                     playError();
+                     playSound("error");
                      return;
                   }
                   if (!canSpendResource("VictoryPoint", 1, G.save.state.resources)) {
-                     playError();
+                     playSound("error");
                      return;
                   }
                   trySpendResource("VictoryPoint", 1, G.save.state.resources);
                   deductAddon(fromAddon, reforgeCost, G.save.state);
                   addAddon(toAddon, 1, G.save.state, getElementCenter(e.target as HTMLElement));
                   GameStateUpdated.emit();
-                  playBling();
+                  playSound("bling");
                   showSuccess($t(L.AddOnReforgedSuccessfully$1, Addons[toAddon].name()));
                }}
             >

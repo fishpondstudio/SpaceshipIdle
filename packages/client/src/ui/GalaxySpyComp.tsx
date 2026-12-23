@@ -2,7 +2,7 @@ import { cls, formatDelta, formatNumber, formatPercent, mathSign } from "@projec
 import { srand } from "@project/shared/src/utils/Random";
 import { useMemo } from "react";
 import type { Planet } from "../game/definitions/Galaxy";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { calcShipScore, generateShip } from "../game/logic/BattleLogic";
 import { getPlanetShipClass } from "../game/logic/GalaxyLogic";
 import { getShipClassElementLevel } from "../game/logic/QuantumElementLogic";
@@ -17,7 +17,7 @@ import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { ResourceListComp } from "./components/ResourceListComp";
 import { TextureComp } from "./components/TextureComp";
-import { playClick, playError } from "./Sound";
+import { playSound } from "./Sound";
 
 export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
@@ -42,7 +42,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
             <div className="divider my10 mx-10" />
             <table className="w100 text-sm">
                <tbody>
-                  <FloatingTip label={<StatDiffComp yours={hp} theirs={enemyHp} />}>
+                  <FloatingTip label={() => <StatDiffComp yours={hp} theirs={enemyHp} />}>
                      <tr>
                         <td>
                            <div className="mi">security</div>
@@ -57,7 +57,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
                         </td>
                      </tr>
                   </FloatingTip>
-                  <FloatingTip label={<StatDiffComp yours={dps} theirs={enemyDps} />}>
+                  <FloatingTip label={() => <StatDiffComp yours={dps} theirs={enemyDps} />}>
                      <tr>
                         <td>
                            <div className="mi">swords</div>
@@ -72,7 +72,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
                         </td>
                      </tr>
                   </FloatingTip>
-                  <FloatingTip label={<StatDiffComp yours={score} theirs={enemyScore} />}>
+                  <FloatingTip label={() => <StatDiffComp yours={score} theirs={enemyScore} />}>
                      <tr>
                         <td>
                            <div className="mi">cards_star</div>
@@ -105,17 +105,16 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
             className="btn w100"
             onClick={() => {
                if (!trySpendResource("VictoryPoint", 1, G.save.state.resources)) {
-                  playError();
+                  playSound("error");
                   return;
                }
-               playClick();
                planet.revealed = true;
                GameStateUpdated.emit();
             }}
             disabled={!canSpendResource("VictoryPoint", 1, G.save.state.resources)}
          >
             <FloatingTip
-               label={
+               label={() => (
                   <>
                      <div>{$t(L.GatherIntelligenceTooltip)}</div>
                      <div className="h5" />
@@ -123,7 +122,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
                         <ResourceListComp res={{ VictoryPoint: -1 }} />
                      </div>
                   </>
-               }
+               )}
             >
                <div className="row">
                   <div className="mi sm">visibility</div>

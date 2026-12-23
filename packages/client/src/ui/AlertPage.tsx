@@ -25,7 +25,9 @@ export function AlertPage(): React.ReactNode {
                <div className="panel m10" key={alert.time}>
                   <div className="title g5">
                      <FloatingTip
-                        label={html($t(L.GameTimeRealTimeWallClock$1$2, formatHMS(alert.tick * SECOND), timestamp))}
+                        label={() =>
+                           html($t(L.GameTimeRealTimeWallClock$1$2, formatHMS(alert.tick * SECOND), timestamp))
+                        }
                      >
                         <div>{timestamp}</div>
                      </FloatingTip>

@@ -1,5 +1,4 @@
-import { GameOptionUpdated } from "../game/GameOption";
-import { GameStateUpdated } from "../game/GameState";
+import { GameOptionUpdated, GameStateUpdated, OnSceneSwitched } from "../game/Events";
 import { BattleType } from "../game/logic/BattleType";
 import { Side } from "../game/logic/Side";
 import { ElementsScene } from "../scenes/ElementsScene";
@@ -7,7 +6,6 @@ import { GalaxyScene } from "../scenes/GalaxyScene";
 import { TechTreeScene } from "../scenes/TechTreeScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { OnSceneSwitched } from "../utils/SceneManager";
 import { BattlePanel, TimerPanel } from "./BattlePanel";
 import { ElementStatsPanel } from "./ElementStatsPanel";
 import { GalaxyInfoPanel } from "./GalaxyInfoPanel";

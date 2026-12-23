@@ -3,7 +3,8 @@ import { useForceUpdate } from "@mantine/hooks";
 import { formatNumber, formatPercent } from "@project/shared/src/utils/Helper";
 import type React from "react";
 import { useMemo } from "react";
-import { type GameState, GameStateUpdated, hashGameState } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
+import { type GameState, hashGameState } from "../game/GameState";
 import type { BattleInfo } from "../game/logic/BattleInfo";
 import { calcShipScore } from "../game/logic/BattleLogic";
 import { BattleType } from "../game/logic/BattleType";
@@ -16,17 +17,18 @@ import { ShipImageComp } from "../game/ShipImageComp";
 import { ShipScene } from "../scenes/ShipScene";
 import { G } from "../utils/Global";
 import { $t, L } from "../utils/i18n";
-import { hideModal } from "../utils/ToggleModal";
+import { ModalComp, useModal } from "../utils/ModalManager";
+import { hideSidebar } from "./common/SidebarManager";
 import { DeclareWarCostComp } from "./components/DeclareWarCostComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { hideLoading, showLoading } from "./components/LoadingComp";
 import { ResourceListComp } from "./components/ResourceListComp";
 import { MatchmakingShipComp } from "./MatchmakingShipComp";
-import { hideSidebar } from "./Sidebar";
-import { playClick, playError } from "./Sound";
+import { playSound } from "./Sound";
 
 export function PreBattleModal({ enemy, info }: { enemy: GameState; info: BattleInfo }): React.ReactNode {
    const forceUpdate = useForceUpdate();
+   const modal = useModal();
    const [score, hp, dps] = useMemo(() => calcShipScore(G.save.state), []);
    let enemyScore = 0;
    let enemyHp = 0;
@@ -36,90 +38,92 @@ export function PreBattleModal({ enemy, info }: { enemy: GameState; info: Battle
       [enemy, info.hideEnemyInfo],
    );
    return (
-      <div className="m10">
-         <div className="row">
-            <div className="f1">
-               <ShipHeaderComp gs={G.save.state} side={Side.Left} info={{}} />
+      <ModalComp size="lg">
+         <div className="m10">
+            <div className="row">
+               <div className="f1">
+                  <ShipHeaderComp gs={G.save.state} side={Side.Left} info={{}} />
+               </div>
+               <div className="f1">
+                  <ShipHeaderComp gs={enemy} side={Side.Right} info={info} forceUpdate={forceUpdate} />
+               </div>
             </div>
-            <div className="f1">
-               <ShipHeaderComp gs={enemy} side={Side.Right} info={info} forceUpdate={forceUpdate} />
-            </div>
-         </div>
-         <div className="h10" />
-         <ShipStatComp left={hp} right={enemyHp} icon="security" tooltip={$t(L.MatchmakingDefense)} />
-         <ShipStatComp left={dps} right={enemyDps} icon="swords" tooltip={$t(L.MatchmakingAttack)} />
-         <ShipStatComp left={score} right={enemyScore} icon="cards_star" tooltip={$t(L.MatchmakingScore)} />
-         <div className="h10" />
-         <div className="row">
-            <button
-               className="btn w100 py5"
-               onClick={() => {
-                  playClick();
-                  hideModal();
-               }}
-            >
-               {$t(L.Decline)}
-            </button>
-
-            <button
-               className="btn filled w100"
-               disabled={!canSpendResource("VictoryPoint", getWarmongerPenalty(G.save.state), G.save.state.resources)}
-               onClick={() => {
-                  if (!trySpendResource("VictoryPoint", getWarmongerPenalty(G.save.state), G.save.state.resources)) {
-                     playError();
-                     return;
-                  }
-
-                  playClick();
-                  showLoading();
-
-                  const me = structuredClone(G.save.state);
-                  me.resources.clear();
-                  enemy.resources.clear();
-
-                  G.save.data.battledShips.add(hashGameState(enemy));
-
-                  G.speed = 0;
-                  G.runtime = new Runtime({ state: me, options: G.save.options, data: G.save.data }, enemy);
-                  G.runtime.battleType = BattleType.Battle;
-                  G.runtime.battleInfo = info;
-
-                  G.scene.loadScene(ShipScene).requestFocus();
-
-                  if (!info.noWarmongerPenalty) {
-                     addStat("Warmonger", 1, G.save.state.stats);
-                  }
-
-                  if (info.backstabberPenalty) {
-                     addStat("Backstabber", 1, G.save.state.stats);
-                  }
-
-                  hideSidebar();
-                  hideModal();
-                  GameStateUpdated.emit();
-                  setTimeout(() => {
-                     G.speed = 1;
-                     hideLoading();
-                     GameStateUpdated.emit();
-                  }, 1000);
-               }}
-            >
-               <FloatingTip
-                  w={300}
-                  label={
-                     <DeclareWarCostComp
-                        planet={info.planetId ? findPlanet(info.planetId, G.save.data.galaxy) : undefined}
-                     />
-                  }
+            <div className="h10" />
+            <ShipStatComp left={hp} right={enemyHp} icon="security" tooltip={$t(L.MatchmakingDefense)} />
+            <ShipStatComp left={dps} right={enemyDps} icon="swords" tooltip={$t(L.MatchmakingAttack)} />
+            <ShipStatComp left={score} right={enemyScore} icon="cards_star" tooltip={$t(L.MatchmakingScore)} />
+            <div className="h10" />
+            <div className="row">
+               <button
+                  className="btn w100 py5"
+                  onClick={() => {
+                     modal.close();
+                  }}
                >
-                  <div className="row g5 py5">
-                     <div className="mi">swords</div>
-                     <div>{$t(L.StartBattle)}</div>
-                  </div>
-               </FloatingTip>
-            </button>
+                  {$t(L.Decline)}
+               </button>
+
+               <button
+                  className="btn filled w100"
+                  disabled={
+                     !canSpendResource("VictoryPoint", getWarmongerPenalty(G.save.state), G.save.state.resources)
+                  }
+                  onClick={() => {
+                     if (!trySpendResource("VictoryPoint", getWarmongerPenalty(G.save.state), G.save.state.resources)) {
+                        playSound("error");
+                        return;
+                     }
+
+                     showLoading();
+
+                     const me = structuredClone(G.save.state);
+                     me.resources.clear();
+                     enemy.resources.clear();
+
+                     G.save.data.battledShips.add(hashGameState(enemy));
+
+                     G.speed = 0;
+                     G.runtime = new Runtime({ state: me, options: G.save.options, data: G.save.data }, enemy);
+                     G.runtime.battleType = BattleType.Battle;
+                     G.runtime.battleInfo = info;
+
+                     G.scene.loadScene(ShipScene).requestFocus();
+
+                     if (!info.noWarmongerPenalty) {
+                        addStat("Warmonger", 1, G.save.state.stats);
+                     }
+
+                     if (info.backstabberPenalty) {
+                        addStat("Backstabber", 1, G.save.state.stats);
+                     }
+
+                     hideSidebar();
+                     modal.close();
+                     GameStateUpdated.emit();
+                     setTimeout(() => {
+                        G.speed = 1;
+                        hideLoading();
+                        GameStateUpdated.emit();
+                     }, 1000);
+                  }}
+               >
+                  <FloatingTip
+                     w={300}
+                     label={() => (
+                        <DeclareWarCostComp
+                           planet={info.planetId ? findPlanet(info.planetId, G.save.data.galaxy) : undefined}
+                        />
+                     )}
+                  >
+                     <div className="row g5 py5">
+                        <div className="mi">swords</div>
+                        <div>{$t(L.StartBattle)}</div>
+                     </div>
+                  </FloatingTip>
+               </button>
+            </div>
          </div>
-      </div>
+      </ModalComp>
    );
 }
 
@@ -142,8 +146,8 @@ function ShipStatComp({
             <div className="f1">
                <Progress color="green" size="lg" value={(100 * left) / max} />
             </div>
-            <FloatingTip label={tooltip}>
-               <div className="row g0" style={{ fontSize: 28, width: 50 }}>
+            <FloatingTip label={() => tooltip}>
+               <div className="row g0" style={{ fontSize: "2.8rem", width: "5rem" }}>
                   <div
                      style={{ visibility: right > 0 && left >= right ? "visible" : "hidden" }}
                      className="mi text-green"
@@ -163,7 +167,7 @@ function ShipStatComp({
                <Progress color="red" size="lg" value={(100 * right) / max} />
             </div>
          </div>
-         <div className="row" style={{ marginTop: -5 }}>
+         <div className="row" style={{ marginTop: "-0.5rem" }}>
             <div className="row f1">
                <div className="f1">{formatNumber(left)}</div>
                <div className="text-green text-sm">
@@ -172,7 +176,7 @@ function ShipStatComp({
                      : ""}
                </div>
             </div>
-            <div style={{ width: 50 }} />
+            <div style={{ width: "5rem" }} />
             <div className="row f1">
                <div className="f1 text-red text-sm">
                   {right > 0 && right - min > 0
@@ -199,7 +203,7 @@ function ShipHeaderComp({
 }): React.ReactNode {
    return (
       <>
-         <FloatingTip w={300} label={<MatchmakingShipComp ship={gs} />} disabled={info.hideEnemyInfo}>
+         <FloatingTip w={300} label={() => <MatchmakingShipComp ship={gs} />} disabled={info.hideEnemyInfo}>
             {side === Side.Left ? (
                <div className="text-xl row">
                   {$t(L.SpaceshipPrefix$1, gs.name)}
@@ -219,7 +223,7 @@ function ShipHeaderComp({
             <div
                style={{
                   objectFit: "contain",
-                  padding: 5,
+                  padding: "0.5rem",
                   aspectRatio: "4/3",
                   border: "1px solid var(--mantine-color-default-border)",
                   borderRadius: "var(--mantine-radius-sm)",
@@ -233,11 +237,10 @@ function ShipHeaderComp({
                   disabled={!canSpendResource("VictoryPoint", 1, G.save.state.resources)}
                   onClick={() => {
                      if (!trySpendResource("VictoryPoint", 1, G.save.state.resources)) {
-                        playError();
+                        playSound("error");
                         return;
                      }
 
-                     playClick();
                      info.hideEnemyInfo = false;
 
                      if (info.planetId) {
@@ -253,7 +256,7 @@ function ShipHeaderComp({
                >
                   <FloatingTip
                      w={300}
-                     label={
+                     label={() => (
                         <>
                            <div>{$t(L.GatherIntelligenceTooltip)}</div>
                            <div className="h5" />
@@ -261,7 +264,7 @@ function ShipHeaderComp({
                               <ResourceListComp res={{ VictoryPoint: -1 }} />
                            </div>
                         </>
-                     }
+                     )}
                   >
                      <div className="row g5 px10 py5">
                         <div className="mi">visibility</div>
@@ -276,7 +279,7 @@ function ShipHeaderComp({
                side={side}
                style={{
                   objectFit: "contain",
-                  padding: 5,
+                  padding: "0.5rem",
                   aspectRatio: "4/3",
                   border: "1px solid var(--mantine-color-default-border)",
                   borderRadius: "var(--mantine-radius-sm)",

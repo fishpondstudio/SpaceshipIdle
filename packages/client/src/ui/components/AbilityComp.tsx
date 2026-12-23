@@ -58,7 +58,7 @@ export function AbilityComp({
          <div className="row g5">
             <div className="f1">{$t(L.AbilityEffect)}</div>
             <div>{StatusEffects[ability.effect].name()}</div>
-            <FloatingTip label={StatusEffectTypeLabel[StatusEffects[ability.effect].type]}>
+            <FloatingTip label={() => StatusEffectTypeLabel[StatusEffects[ability.effect].type]}>
                <div className="mi sm">{StatusEffectTypeIcon[StatusEffects[ability.effect].type]}</div>
             </FloatingTip>
          </div>

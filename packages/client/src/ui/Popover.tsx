@@ -1,7 +1,8 @@
 import type React from "react";
 import { useState } from "react";
+import { SetPopover } from "../game/Events";
 import { useTypedEvent } from "../utils/Hook";
-import { type IPopover, SetPopover } from "./PopoverHelper";
+import type { IPopover } from "./PopoverHelper";
 
 export function Popover(): React.ReactNode {
    const [popover, setPopover] = useState<IPopover>();

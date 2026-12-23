@@ -70,6 +70,7 @@ export const Shortcut = {
    Downgrade10: () => $t(L.ShortcutDowngrade10),
    UpgradeMax: () => $t(L.ShortcutUpgradeMax),
    Recycle: () => $t(L.ShortcutRecycle),
+   CloseOpenModal: () => $t(L.ShortcutCloseOpenModal),
 } as const satisfies Record<string, () => string>;
 
 export type Shortcut = keyof typeof Shortcut;

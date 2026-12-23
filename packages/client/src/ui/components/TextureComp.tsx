@@ -1,12 +1,18 @@
 import { SCALE_MODES } from "pixi.js";
 import { G } from "../../utils/Global";
+import { pxToRem } from "../common/UIScaling";
 
 export function TextureComp({
    name,
    width,
    height,
    ...attrs
-}: { name: string; width?: number; height?: number } & React.HTMLAttributes<HTMLDivElement>): React.ReactNode {
+}: {
+   /** In pixels at 100% UI scale, like `height` */
+   width?: number;
+   name: string;
+   height?: number;
+} & React.HTMLAttributes<HTMLDivElement>): React.ReactNode {
    const { style, ...rest } = attrs;
    const spriteStyle = getTextureSpriteStyle(name, width, height, style);
    if (!spriteStyle) {
@@ -33,10 +39,10 @@ export function getTextureSpriteStyle(
    const spriteStyle: React.CSSProperties = {
       ...style,
       backgroundImage: `url("${G.atlasUrl.get(name)}")`,
-      width: texture.width * scale,
-      height: texture.height * scale,
-      backgroundPosition: `-${texture.frame.x * scale}px -${texture.frame.y * scale}px`,
-      backgroundSize: `${texture.baseTexture.width * scale}px ${texture.baseTexture.height * scale}px`,
+      width: pxToRem(texture.width * scale),
+      height: pxToRem(texture.height * scale),
+      backgroundPosition: `${pxToRem(-texture.frame.x * scale)} ${pxToRem(-texture.frame.y * scale)}`,
+      backgroundSize: `${pxToRem(texture.baseTexture.width * scale)} ${pxToRem(texture.baseTexture.height * scale)}`,
       imageRendering: isPixel ? "pixelated" : "auto",
    };
    return spriteStyle;

@@ -2,8 +2,8 @@ import { clamp, formatNumber, hasFlag, lookAt, type Tile, type ValueOf } from "@
 import type { Disposable } from "@project/shared/src/utils/TypedEvent";
 import { BitmapText, type ColorSource, Container, type IDestroyOptions, NineSlicePlane, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
-import { GameOptionFlag, GameOptionUpdated } from "../game/GameOption";
-import { GameStateUpdated } from "../game/GameState";
+import { GameOptionUpdated, GameStateUpdated } from "../game/Events";
+import { GameOptionFlag } from "../game/GameOption";
 import { GridSize, tileToPosCenter } from "../game/Grid";
 import type { ITileData } from "../game/ITileData";
 import { RuntimeFlag } from "../game/logic/RuntimeFlag";

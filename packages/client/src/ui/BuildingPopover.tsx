@@ -1,7 +1,7 @@
 import { CloseButton, ScrollArea } from "@mantine/core";
 import type React from "react";
 import { useEffect } from "react";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated, SetPopover } from "../game/Events";
 import { BattleType } from "../game/logic/BattleType";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { G } from "../utils/Global";
@@ -12,7 +12,6 @@ import { DefenseComp } from "./components/DefenseComp";
 import { StatusEffectComp } from "./components/StatusEffectComp";
 import { TitleComp } from "./components/TitleComp";
 import type { ITileWithGameState } from "./ITileWithGameState";
-import { SetPopover } from "./PopoverHelper";
 
 export function BuildingPopover({ tile, gs }: ITileWithGameState): React.ReactNode {
    const data = gs.tiles.get(tile);
@@ -31,13 +30,13 @@ export function BuildingPopover({ tile, gs }: ITileWithGameState): React.ReactNo
 
    return (
       <>
-         <div className="row mr5 ml10" style={{ height: 35 }}>
+         <div className="row mr5 ml10" style={{ height: "3.5rem" }}>
             <div>{getBuildingName(data.type)}</div>
             <div className="f1" />
             <CloseButton size="sm" onClick={() => SetPopover.emit(undefined)} />
          </div>
          <div className="divider" />
-         <ScrollArea.Autosize scrollbars="y" style={{ height: 400 - 35 - 1 }}>
+         <ScrollArea.Autosize scrollbars="y" style={{ height: "calc(100% - 3.5rem - 1px)" }}>
             <div className="h10" />
             <TitleComp>{$t(L.Level$1, data.level)}</TitleComp>
             <DefenseComp tile={tile} gs={gs} />

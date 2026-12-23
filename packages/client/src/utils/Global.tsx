@@ -1,6 +1,6 @@
 import type { ValueOf } from "@project/shared/src/utils/Helper";
-import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import type { Application, Texture } from "pixi.js";
+import { OnLanguageChanged } from "../game/Events";
 import type { SaveGame } from "../game/GameState";
 import { Languages } from "../game/Languages";
 import type { Runtime } from "../game/logic/Runtime";
@@ -37,8 +37,6 @@ export interface IGlobals {
    runtime: Runtime;
    speed: number;
 }
-
-export const OnLanguageChanged = new TypedEvent<void>();
 
 export function setLanguage(lang: keyof typeof Languages) {
    if (G.save) {

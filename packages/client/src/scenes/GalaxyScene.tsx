@@ -4,9 +4,10 @@ import { drawDashedLine, SECOND } from "@project/shared/src/utils/Helper";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import { type ColorSource, Container, type FederatedPointerEvent, LINE_CAP, Sprite } from "pixi.js";
 import { PlanetType } from "../game/definitions/Galaxy";
+import { showPanel } from "../ui/common/ShowPanel";
+import { hideSidebar } from "../ui/common/SidebarManager";
 import { GalaxyPage } from "../ui/GalaxyPage";
-import { hideSidebar, setSidebar } from "../ui/Sidebar";
-import { playClick } from "../ui/Sound";
+import { playSound } from "../ui/Sound";
 import { CustomAction } from "../utils/actions/CustomAction";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";
@@ -77,7 +78,7 @@ export class GalaxyScene extends Scene {
          this.viewport.center = { x: me.x, y: me.y };
          this.viewport.zoom = 1;
          if (this._selectedId) {
-            setSidebar(<GalaxyPage id={this._selectedId} />);
+            showPanel(GalaxyPage, { id: this._selectedId });
          }
       }
    }
@@ -85,7 +86,7 @@ export class GalaxyScene extends Scene {
    onEnable(): void {
       super.onEnable();
       if (this._selectedId) {
-         setSidebar(<GalaxyPage id={this._selectedId} />);
+         showPanel(GalaxyPage, { id: this._selectedId });
       }
    }
 
@@ -195,7 +196,7 @@ export class GalaxyScene extends Scene {
             pos.y > sprite.y - sprite.height / 2 &&
             pos.y < sprite.y + sprite.height / 2
          ) {
-            playClick();
+            playSound("click");
             this.select(id);
             return;
          }
@@ -222,7 +223,7 @@ export class GalaxyScene extends Scene {
 
    select(planetId: number): GalaxyScene {
       this._selectedId = planetId;
-      setSidebar(<GalaxyPage id={planetId} />);
+      showPanel(GalaxyPage, { id: planetId });
       return this;
    }
 }

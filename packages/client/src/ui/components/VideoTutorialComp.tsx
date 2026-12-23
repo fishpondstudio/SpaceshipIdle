@@ -1,7 +1,7 @@
 import { CloseButton } from "@mantine/core";
 import { cls } from "@project/shared/src/utils/Helper";
 import type React from "react";
-import { GameOptionUpdated } from "../../game/GameOption";
+import { GameOptionUpdated } from "../../game/Events";
 import { VideoTutorial } from "../../game/logic/VideoTutorials";
 import { TutorialVideos } from "../../game/Tutorial";
 import { G } from "../../utils/Global";
@@ -28,7 +28,7 @@ export function VideoTutorialComp({
       <FloatingTip
          position="left"
          w="33vw"
-         label={<video src={video} autoPlay loop muted style={{ width: "100%", display: "block" }} />}
+         label={() => <video src={video} autoPlay loop muted style={{ width: "100%", display: "block" }} />}
       >
          <div className={cls("video-tutorial", className)} style={style}>
             <video src={video} autoPlay loop muted />

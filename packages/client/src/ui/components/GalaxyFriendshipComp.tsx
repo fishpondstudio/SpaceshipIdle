@@ -12,14 +12,14 @@ import {
 import { Bonus } from "../../game/definitions/Bonus";
 import { FriendshipBaseCost, FriendshipDurationSeconds } from "../../game/definitions/Constant";
 import { type Planet, PlanetFlags } from "../../game/definitions/Galaxy";
-import { GameStateUpdated } from "../../game/GameState";
+import { GameStateUpdated } from "../../game/Events";
 import { getAvailableFriendship } from "../../game/logic/GalaxyLogic";
 import { getWarmongerPenalty } from "../../game/logic/PeaceTreatyLogic";
 import { canSpendResource, getStat, resourceOf, trySpendResource } from "../../game/logic/ResourceLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
 import { $t, L } from "../../utils/i18n";
-import { playBling, playError } from "../Sound";
+import { playSound } from "../Sound";
 import { FloatingTip } from "./FloatingTip";
 import { html } from "./RenderHTMLComp";
 import { ResourceRequirementComp } from "./ResourceListComp";
@@ -51,7 +51,7 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
                <div className="divider dashed my10 mx-10" />
                <div className="row g5">
                   <div>{$t(L.AutoRenew)}</div>
-                  <FloatingTip label={$t(L.AutoRenewDesc)}>
+                  <FloatingTip label={() => $t(L.AutoRenewDesc)}>
                      <div className="mi sm">info</div>
                   </FloatingTip>
                   <div className="f1" />
@@ -82,7 +82,7 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
          <div className="panel">
             <div className="title">{$t(L.Cost)}</div>
             <div className="h5" />
-            <FloatingTip label={<FriendshipCostComp />}>
+            <FloatingTip label={() => <FriendshipCostComp />}>
                <div>
                   {totalCost} <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
                </div>
@@ -106,34 +106,37 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
                getAvailableFriendship(G.save) <= 0
             }
             className="btn green w100"
+            data-skip-sound
             onClick={(e) => {
                if (getAvailableFriendship(G.save) <= 0) {
-                  playError();
+                  playSound("error");
                   return;
                }
 
                if (!trySpendResource("VictoryPoint", totalCost, G.save.state.resources)) {
-                  playError();
+                  playSound("error");
                   return;
                }
 
                planet.friendshipTimeLeft = FriendshipDurationSeconds;
                const action = Bonus[planet.friendshipBonus].onStart;
                if (action) {
-                  playBling();
+                  playSound("bling");
                   action(G.runtime, getElementCenter(e.target as HTMLElement));
+               } else {
+                  playSound("click");
                }
                planet.flags = setFlag(planet.flags, PlanetFlags.WasFriends);
                GameStateUpdated.emit();
             }}
          >
             <FloatingTip
-               label={
+               label={() => (
                   <>
                      <div className="text-red">{cannotDeclareFriendshipReason}</div>
                      <FriendshipCostComp />
                   </>
-               }
+               )}
             >
                <div className="row g5">
                   <div className="mi sm">handshake</div>

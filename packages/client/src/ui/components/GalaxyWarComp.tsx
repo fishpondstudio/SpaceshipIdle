@@ -3,7 +3,7 @@ import { srand } from "@project/shared/src/utils/Random";
 import { Addons } from "../../game/definitions/Addons";
 import { type Planet, PlanetFlags, PlanetType } from "../../game/definitions/Galaxy";
 import { Resources } from "../../game/definitions/Resource";
-import { GameStateUpdated } from "../../game/GameState";
+import { GameStateUpdated } from "../../game/Events";
 import { generateShip, getVictoryType } from "../../game/logic/BattleLogic";
 import { BattleVictoryTypeLabel } from "../../game/logic/BattleType";
 import { getAddonReward, getPlanetShipClass, getWarConsequences } from "../../game/logic/GalaxyLogic";
@@ -14,9 +14,8 @@ import { getShipClass } from "../../game/logic/TechLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
 import { $t, L } from "../../utils/i18n";
-import { showModal } from "../../utils/ToggleModal";
+import { showPanel } from "../common/ShowPanel";
 import { PreBattleModal } from "../PreBattleModal";
-import { playClick } from "../Sound";
 import { DeclareWarCostComp } from "./DeclareWarCostComp";
 import { FloatingTip } from "./FloatingTip";
 import { TextureComp } from "./TextureComp";
@@ -76,7 +75,7 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
          <div className="panel">
             <div className="title">{$t(L.Cost)}</div>
             <div className="h5" />
-            <FloatingTip label={<DeclareWarCostComp planet={planet} />}>
+            <FloatingTip label={() => <DeclareWarCostComp planet={planet} />}>
                <div>
                   <div>
                      {warmonger} <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
@@ -115,38 +114,32 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
             disabled={!!cannotDeclareWarReason || !canSpendResource("VictoryPoint", warmonger, G.save.state.resources)}
             className="btn red w100"
             onClick={() => {
-               playClick();
                const enemy = generateShip(
                   getPlanetShipClass(planet.id, G.save.data.galaxy),
                   getShipClassElementLevel(getShipClass(G.save.state), G.save.state),
                   srand(planet.seed),
                );
                enemy.name = planet.name;
-               showModal({
-                  children: (
-                     <PreBattleModal
-                        enemy={enemy}
-                        info={{
-                           hideEnemyInfo: !planet.revealed,
-                           noWarmongerPenalty: planet.type === PlanetType.Pirate,
-                           backstabberPenalty:
-                              planet.type === PlanetType.State && hasFlag(planet.flags, PlanetFlags.WasFriends),
-                           planetId: planet.id,
-                        }}
-                     />
-                  ),
-                  size: "lg",
+               showPanel(PreBattleModal, {
+                  enemy,
+                  info: {
+                     hideEnemyInfo: !planet.revealed,
+                     noWarmongerPenalty: planet.type === PlanetType.Pirate,
+                     backstabberPenalty:
+                        planet.type === PlanetType.State && hasFlag(planet.flags, PlanetFlags.WasFriends),
+                     planetId: planet.id,
+                  },
                });
             }}
          >
             <FloatingTip
                w={350}
-               label={
+               label={() => (
                   <>
                      <div className="text-red">{cannotDeclareWarReason}</div>
                      <DeclareWarCostComp planet={planet} />
                   </>
-               }
+               )}
             >
                <div className="row g5">
                   <div className="mi sm">swords</div>

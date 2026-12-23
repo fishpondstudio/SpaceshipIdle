@@ -26,10 +26,10 @@ export function BattleReportComp(): React.ReactNode {
             <div>{$t(L.HideBattleReport)}</div>
          </div>
          <div className="h5" />
-         <div className="panel" style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-            <div className="row fstart g5 title" style={{ margin: "-5px 0" }}>
+         <div className="panel" style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            <div className="row fstart g5 title" style={{ margin: "-0.5rem 0" }}>
                <div>{$t(L.ActualRawDamageByType)}</div>
-               <FloatingTip label={$t(L.ActualRawDamageTooltip)}>
+               <FloatingTip label={() => $t(L.ActualRawDamageTooltip)}>
                   <div className="mi sm">info</div>
                </FloatingTip>
             </div>
@@ -47,7 +47,7 @@ export function BattleReportComp(): React.ReactNode {
                );
             })}
             <div className="divider mx-10 my5" />
-            <div className="title" style={{ margin: "-5px 0" }}>
+            <div className="title" style={{ margin: "-0.5rem 0" }}>
                {$t(L.ActualDamageByModuleType)}
             </div>
             <div className="divider mx-10 my5" />

@@ -4,33 +4,34 @@
    left: 50%;
    top: 10vh;
    transform: translateX(-50%);
+   max-width: calc(100vw - 2rem);
+}
+
+/* The buttons of a modal that fades out must not work a second time */
+.modal-closing .modal {
+   pointer-events: none;
 }
 
 .modal.xl {
-   max-width: 80vw;
-   width: 800px;
+   width: 80rem;
 }
 
 .modal.lg {
-   max-width: 60vw;
-   width: 600px;
+   width: 60rem;
 }
 
 .modal.md {
-   max-width: 50vw;
-   width: 500px;
+   width: 50rem;
 }
 
 .modal.sm {
-   max-width: 40vw;
-   width: 400px;
+   width: 40rem;
 }
 
 .modal.xs {
-   max-width: 30vw;
-   width: 300px;
+   width: 30rem;
 }
 
 .modal .modal-content {
-   max-height: calc(80vh - 50px);
+   max-height: calc(80vh - 5rem);
 }

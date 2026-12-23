@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Config } from "../../game/Config";
 import { DamageTypeLabel } from "../../game/definitions/BuildingProps";
 import { ProjectileFlag } from "../../game/definitions/ProjectileFlag";
-import { GameOptionUpdated } from "../../game/GameOption";
+import { GameOptionUpdated } from "../../game/Events";
 import { getDamagePerFire } from "../../game/logic/BuildingLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
@@ -86,7 +86,7 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             {hasFlag(rs.props.projectileFlag, ProjectileFlag.LaserDamage) ? (
                <div className="row">
                   <div className="f1">{$t(L.LaserProjectile)}</div>
-                  <FloatingTip label={html($t(L.LaserProjectileDesc))}>
+                  <FloatingTip label={() => html($t(L.LaserProjectileDesc))}>
                      <div className="mi">info</div>
                   </FloatingTip>
                </div>
@@ -94,7 +94,7 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             {hasFlag(rs.props.projectileFlag, ProjectileFlag.DroneDamage) ? (
                <div className="row">
                   <div className="f1">{$t(L.DroneProjectile)}</div>
-                  <FloatingTip label={html($t(L.DroneProjectileDesc))}>
+                  <FloatingTip label={() => html($t(L.DroneProjectileDesc))}>
                      <div className="mi">info</div>
                   </FloatingTip>
                </div>

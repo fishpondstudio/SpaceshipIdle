@@ -2,7 +2,7 @@ import { ScrollArea } from "@mantine/core";
 import { keysOf } from "@project/shared/src/utils/Helper";
 import { Config } from "../game/Config";
 import { Catalyst, CatalystCat, CatalystCatList } from "../game/definitions/Catalyst";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import {
    canChooseCatalystCat,
@@ -19,7 +19,7 @@ import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
-import { playClick, playError } from "./Sound";
+import { playSound } from "./Sound";
 
 export function CatalystPage(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
@@ -59,7 +59,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
    if (selected === catalyst) {
       if (G.runtime.leftStat.isCatalystActivated(catalyst)) {
          header = (
-            <FloatingTip label={$t(L.CatalystActivated)}>
+            <FloatingTip label={() => $t(L.CatalystActivated)}>
                <div>
                   <div className="row g5">
                      <div className="mi sm text-green">check_circle</div>
@@ -71,7 +71,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
          );
       } else {
          header = (
-            <FloatingTip label={$t(L.CatalystNotActivated)}>
+            <FloatingTip label={() => $t(L.CatalystNotActivated)}>
                <div>
                   <div className="row g5">
                      <div className="mi sm text-red">do_not_disturb_on</div>
@@ -85,15 +85,14 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
    } else {
       if (canChooseCatalystCat(cat, G.runtime)) {
          header = (
-            <FloatingTip label={html($t(L.SelectCatalystTooltipHTML))}>
+            <FloatingTip label={() => html($t(L.SelectCatalystTooltipHTML))}>
                <div
                   className="pointer"
                   onClick={() => {
                      if (selected) {
-                        playError();
+                        playSound("error");
                         return;
                      }
-                     playClick();
                      G.save.state.selectedCatalysts.set(cat, catalyst);
                      GameStateUpdated.emit();
                   }}
@@ -108,7 +107,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
          );
       } else {
          header = (
-            <FloatingTip label={$t(L.YouHaveToActivateThePreviousCatalystFirst)}>
+            <FloatingTip label={() => $t(L.YouHaveToActivateThePreviousCatalystFirst)}>
                <div className="pointer">
                   <div className="row g5">
                      <div className="mi sm">lock</div>
@@ -131,7 +130,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
                   return (
                      <FloatingTip
                         w={350}
-                        label={
+                        label={() => (
                            <>
                               <div className="row g5">
                                  <div className="f1">{getBuildingName(b)}</div>
@@ -139,7 +138,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
                               </div>
                               <BuildingInfoComp building={b} />
                            </>
-                        }
+                        )}
                         key={b}
                      >
                         <TextureComp style={{ flexShrink: 0 }} name={`Building/${b}`} width={64} />

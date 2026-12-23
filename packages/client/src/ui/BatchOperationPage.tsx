@@ -1,6 +1,6 @@
 import type { Tile } from "@project/shared/src/utils/Helper";
 import { type ReactNode, useCallback } from "react";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { showWarning } from "../game/logic/AlertLogic";
 import { getBuildingCost, getTotalBuildingCost } from "../game/logic/BuildingLogic";
 import { refundResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
@@ -10,7 +10,6 @@ import { $t, L } from "../utils/i18n";
 import { useShortcut } from "../utils/ShortcutHook";
 import { FloatingTip } from "./components/FloatingTip";
 import { SidebarComp } from "./components/SidebarComp";
-import { playClick } from "./Sound";
 
 export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile> }): ReactNode {
    const tiles = new Set<Tile>();
@@ -82,7 +81,6 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
             <button
                className="btn w100"
                onClick={() => {
-                  playClick();
                   G.scene.getCurrent(ShipScene)?.selectTiles(G.save.state.tiles.keys());
                }}
             >
@@ -102,7 +100,7 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
          </div>
          <div className="h10" />
          <div className="mx10">
-            <FloatingTip label={$t(L.DistributeEvenlyDesc)}>
+            <FloatingTip label={() => $t(L.DistributeEvenlyDesc)}>
                <button
                   className="btn w100"
                   style={{ flex: 2 }}

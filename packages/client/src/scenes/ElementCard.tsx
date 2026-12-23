@@ -1,15 +1,15 @@
 import { BitmapText, Container, type IDestroyOptions, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
 import { Config } from "../game/Config";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { showError } from "../game/logic/AlertLogic";
 import { hasPermanentElementUpgrade } from "../game/logic/QuantumElementLogic";
 import { type ElementSymbol, GroupBlockLabel, PeriodicTable, StandardStateLabel } from "../game/PeriodicTable";
+import { showPanel } from "../ui/common/ShowPanel";
 import { ElementModal } from "../ui/ElementModal";
-import { playClick, playError } from "../ui/Sound";
+import { playSound } from "../ui/Sound";
 import { G } from "../utils/Global";
 import { $t, L } from "../utils/i18n";
-import { showModal } from "../utils/ToggleModal";
 import { UnicodeText } from "../utils/UnicodeText";
 import { RedCircle } from "./RedCircle";
 
@@ -124,20 +124,11 @@ export class ElementCard extends Container {
          this._frame.texture = G.textures.get("Misc/ElementFrameSelected")!;
          this._frame.tint = 0xfdcb6e;
          if (!this._content.visible) {
-            playError();
+            playSound("error");
             showError($t(L.ElementNotDiscoveredYet));
          } else {
-            playClick();
-            showModal({
-               children: <ElementModal symbol={this._elementSymbol} />,
-               size: "lg",
-               dismiss: true,
-               title: (
-                  <>
-                     {PeriodicTable[this._elementSymbol].name()} ({PeriodicTable[this._elementSymbol].symbol})
-                  </>
-               ),
-            });
+            playSound("click");
+            showPanel(ElementModal, { symbol: this._elementSymbol }, { dismissible: true });
          }
       } else {
          this._frame.texture = G.textures.get("Misc/ElementFrame")!;

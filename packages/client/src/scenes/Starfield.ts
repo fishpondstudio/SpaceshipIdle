@@ -1,7 +1,7 @@
 import { RingBuffer } from "@project/shared/src/utils/RingBuffer";
 import { BitmapText, Container, Geometry, type IDestroyOptions, Mesh, Shader } from "pixi.js";
 import { Fonts } from "../assets";
-import { GameOptionUpdated } from "../game/GameOption";
+import { GameOptionUpdated } from "../game/Events";
 import { getVersion } from "../game/Version";
 import { G } from "../utils/Global";
 import vert from "./shader.vert?raw";

@@ -31,9 +31,11 @@ export function MatchmakingShipComp({ ship }: { ship: GameState }): React.ReactN
             <div className="f1">{$t(L.Research)}</div>
             <div>{ship.unlockedTech.size}</div>
             <FloatingTip
-               label={Array.from(ship.unlockedTech)
-                  .map((tech) => getTechName(tech))
-                  .join(", ")}
+               label={() =>
+                  Array.from(ship.unlockedTech)
+                     .map((tech) => getTechName(tech))
+                     .join(", ")
+               }
             >
                <div className="mi sm text-space">info</div>
             </FloatingTip>

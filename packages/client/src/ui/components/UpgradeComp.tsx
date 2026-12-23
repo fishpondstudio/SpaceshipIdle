@@ -2,7 +2,7 @@ import { Popover, ScrollArea } from "@mantine/core";
 import { mMapOf, type Tile } from "@project/shared/src/utils/Helper";
 import { Fragment, useCallback } from "react";
 import { type Addon, Addons } from "../../game/definitions/Addons";
-import { GameStateUpdated } from "../../game/GameState";
+import { GameStateUpdated } from "../../game/Events";
 import { hasUnequippedAddon } from "../../game/logic/AddonLogic";
 import { getBuildingCost, getNextLevel, getTotalBuildingCost, upgradeMax } from "../../game/logic/BuildingLogic";
 import { canSpendResource, refundResource, trySpendResource } from "../../game/logic/ResourceLogic";
@@ -11,7 +11,7 @@ import { G } from "../../utils/Global";
 import { $t, L } from "../../utils/i18n";
 import { useShortcut } from "../../utils/ShortcutHook";
 import type { ITileWithGameState } from "../ITileWithGameState";
-import { playClick, playError } from "../Sound";
+import { playSound } from "../Sound";
 import { AddonComp } from "./AddonComp";
 import { FloatingTip } from "./FloatingTip";
 import { html } from "./RenderHTMLComp";
@@ -28,20 +28,20 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
    const canRecycle = isShipConnected(tiles);
    const recycle = useCallback(() => {
       if (canRecycle) {
-         playClick();
+         playSound("click");
          G.runtime.delete(tile);
          refundResource("Quantum", 1, gs.resources);
          refundResource("XP", getTotalBuildingCost(data.type, data.level, 0), gs.resources);
          GameStateUpdated.emit();
       } else {
-         playError();
+         playSound("error");
       }
    }, [data, tile, gs, canRecycle]);
 
    const upgrade = useCallback(
       (target: number) => {
          if (!trySpendResource("XP", getTotalBuildingCost(data.type, data.level, target), G.save.state.resources)) {
-            playError();
+            playSound("error");
             return;
          }
          data.level = target;
@@ -53,7 +53,7 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
    const downgrade = useCallback(
       (target: number) => {
          if (target <= 0) {
-            playError();
+            playSound("error");
             return;
          }
          refundResource("XP", getTotalBuildingCost(data.type, data.level, target), gs.resources);
@@ -112,7 +112,9 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                   >
                      <FloatingTip
                         w={300}
-                        label={<ResourceListComp res={{ XP: -getTotalBuildingCost(data.type, data.level, target) }} />}
+                        label={() => (
+                           <ResourceListComp res={{ XP: -getTotalBuildingCost(data.type, data.level, target) }} />
+                        )}
                      >
                         <div>+{target - data.level}</div>
                      </FloatingTip>
@@ -134,22 +136,24 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                   <button key={idx} className="btn f1" disabled={target <= 0} onClick={downgrade.bind(null, target)}>
                      <FloatingTip
                         w={300}
-                        label={<ResourceListComp res={{ XP: getTotalBuildingCost(data.type, data.level, target) }} />}
+                        label={() => (
+                           <ResourceListComp res={{ XP: getTotalBuildingCost(data.type, data.level, target) }} />
+                        )}
                      >
                         <div>{target - data.level}</div>
                      </FloatingTip>
                   </button>
                );
             })}
-            <button className="btn f1" disabled={!canRecycle} onClick={recycle}>
+            <button className="btn f1" disabled={!canRecycle} onClick={recycle} data-skip-sound>
                <FloatingTip
                   w={300}
-                  label={
+                  label={() => (
                      <>
                         {canRecycle ? null : <div className="text-red mb5">{$t(L.CannotRecycle)}</div>}
                         <ResourceListComp res={{ XP: getTotalBuildingCost(data.type, data.level, 0) }} />
                      </>
-                  }
+                  )}
                >
                   <div className="mi">recycling</div>
                </FloatingTip>
@@ -162,7 +166,7 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             {addon ? (
                <>
                   <TextureComp name={`Addon/${addon}`} />
-                  <FloatingTip label={<AddonComp addon={addon} showDetails showCraft={false} />}>
+                  <FloatingTip label={() => <AddonComp addon={addon} showDetails showCraft={false} />}>
                      <div>{Addons[addon].name()}</div>
                   </FloatingTip>
                   <div className="f1" />
@@ -222,7 +226,7 @@ function AddonOpButton({ addon, me }: { addon: Addon; me: Tile }): React.ReactNo
       );
    }
    return (
-      <FloatingTip disabled={!inv.tile} label={html($t(L.AlreadyEquippedTooltipHTML))}>
+      <FloatingTip disabled={!inv.tile} label={() => html($t(L.AlreadyEquippedTooltipHTML))}>
          <button
             className="btn row text-sm"
             onClick={() => {

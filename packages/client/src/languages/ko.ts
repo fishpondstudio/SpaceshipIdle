@@ -837,4 +837,6 @@ export const KO = {
    FullScreen: "Full Screen",
    EnterFullScreen: "Enter",
    ExitFullScreen: "Exit",
+   ShortcutCloseOpenModal: "Close Window",
+   UiScale: "UI Scale",
 };

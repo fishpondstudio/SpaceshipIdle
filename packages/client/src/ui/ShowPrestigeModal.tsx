@@ -1,13 +1,10 @@
-import { hasModalOpen } from "../utils/ModalManager";
-import { showModal } from "../utils/ToggleModal";
+import { hasOpenModal } from "../utils/ModalManager";
+import { showPanel } from "./common/ShowPanel";
 import { PrestigeModal } from "./PrestigeModal";
 import type { PrestigeReason } from "./PrestigeReason";
 
 export function showPrestigeModal(reason: PrestigeReason) {
-   if (!hasModalOpen()) {
-      showModal({
-         children: <PrestigeModal reason={reason} />,
-         size: "sm",
-      });
+   if (!hasOpenModal()) {
+      showPanel(PrestigeModal, { reason });
    }
 }

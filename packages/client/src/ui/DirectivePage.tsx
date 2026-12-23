@@ -3,7 +3,7 @@ import { cls, formatHMS, formatNumber, getElementCenter, HOUR, SECOND } from "@p
 import React from "react";
 import { Bonus } from "../game/definitions/Bonus";
 import { ShipClass, ShipClassList } from "../game/definitions/ShipClass";
-import { GameStateUpdated } from "../game/GameState";
+import { GameStateUpdated } from "../game/Events";
 import { getDirectives, hasUnlockedDirective } from "../game/logic/DirectiveLogic";
 import { getStat } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
@@ -13,7 +13,7 @@ import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
-import { playBling, playUpgrade } from "./Sound";
+import { playSound } from "./Sound";
 import { VictoryPointPerHourRowComp } from "./VictoryPointPerHourRowComp";
 
 export function DirectivePage(): React.ReactNode {
@@ -52,7 +52,7 @@ export function DirectivePage(): React.ReactNode {
                <FloatingTip
                   disabled={unlocked}
                   key={shipClass}
-                  label={html($t(L.UnlockDirectiveDescHTML$1, def.name()), { className: "render-html" })}
+                  label={() => html($t(L.UnlockDirectiveDescHTML$1, def.name()), { className: "render-html" })}
                >
                   <div className={cls("panel m10 p0", unlocked ? null : "text-dimmed")}>
                      <div className="row m10">
@@ -71,14 +71,15 @@ export function DirectivePage(): React.ReactNode {
                                  <div className="f1" />
                                  <button
                                     className="btn text-sm"
+                                    data-skip-sound
                                     onClick={(e) => {
                                        G.save.state.selectedDirectives.set(shipClass, bonus);
                                        const action = Bonus[bonus].onStart;
                                        if (action) {
-                                          playBling();
+                                          playSound("bling");
                                           action(G.runtime, getElementCenter(e.target as HTMLElement));
                                        } else {
-                                          playUpgrade();
+                                          playSound("upgrade");
                                        }
                                        GameStateUpdated.emit();
                                     }}
@@ -102,7 +103,7 @@ function VictoryPointPerHourComp(): React.ReactNode {
    const timeLeft = HOUR - getStat("VictoryPointTimer", G.save.state.stats) * SECOND;
    if (vpPerHour === 0) return null;
    return (
-      <FloatingTip w={300} label={<VictoryPointPerHourRowComp />}>
+      <FloatingTip w={300} label={() => <VictoryPointPerHourRowComp />}>
          <div className="panel m10 row">
             <TextureComp name="Others/Trophy" />
             <div className="f1">
