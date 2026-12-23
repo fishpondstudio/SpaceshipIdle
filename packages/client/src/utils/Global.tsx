@@ -41,7 +41,9 @@ export interface IGlobals {
 export const OnLanguageChanged = new TypedEvent<void>();
 
 export function setLanguage(lang: keyof typeof Languages) {
-   G.save.options.language = lang;
+   if (G.save) {
+      G.save.options.language = lang;
+   }
    // Start from English, so that texts missing from this language do not stay in the previous one
    Object.assign(L, EN, Languages[lang]);
    OnLanguageChanged.emit();

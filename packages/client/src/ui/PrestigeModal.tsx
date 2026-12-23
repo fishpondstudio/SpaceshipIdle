@@ -3,7 +3,7 @@ import { cls, mReduceOf } from "@project/shared/src/utils/Helper";
 import { useState } from "react";
 import { type Blueprint, Blueprints } from "../game/definitions/Blueprints";
 import { ShipClass, ShipClassList } from "../game/definitions/ShipClass";
-import { saveGame } from "../game/LoadSave";
+import { saveGame, stopSaving } from "../game/LoadSave";
 import { prestige } from "../game/logic/PrestigeLogic";
 import { getTotalElementLevels } from "../game/logic/QuantumElementLogic";
 import { getFullShipBlueprint } from "../game/logic/ShipLogic";
@@ -15,6 +15,7 @@ import { showLoading } from "./components/LoadingComp";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { PrestigeReason } from "./PrestigeReason";
+import { showReloadModal } from "./ReloadModal";
 import { ShipBlueprintComp } from "./ShipBlueprintModal";
 import { playClick } from "./Sound";
 
@@ -123,7 +124,13 @@ export function PrestigeModal({ reason }: { reason: PrestigeReason }): React.Rea
                   hideModal();
                   showLoading();
                   prestige(G.save, blueprint);
-                  await saveGame(G.save);
+                  try {
+                     await saveGame();
+                  } catch (error) {
+                     stopSaving();
+                     showReloadModal(error);
+                     return;
+                  }
                   window.location.reload();
                }}
             >

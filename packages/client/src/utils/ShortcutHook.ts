@@ -4,6 +4,9 @@ import { isShortcutEqual, makeShortcut, type Shortcut } from "../game/Shortcut";
 import { G } from "./Global";
 
 window.addEventListener("keydown", (e) => {
+   if (!G.save) {
+      return;
+   }
    const isTextInput =
       e.target instanceof HTMLTextAreaElement ||
       (e.target instanceof HTMLInputElement && (!e.target.type || e.target.type === "text")) ||

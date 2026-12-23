@@ -16,7 +16,7 @@ import { type Blueprint, Blueprints } from "./definitions/Blueprints";
 import { PlanetType } from "./definitions/Galaxy";
 import { type ShipClass, ShipClassList } from "./definitions/ShipClass";
 import { GameState } from "./GameState";
-import { loadGameStateFromFile, loadSaveGameFromFile, resetGame, saveGame } from "./LoadSave";
+import { importSave, loadGameStateFromFile, pickSave, resetGame, saveGame } from "./LoadSave";
 import { addAddon } from "./logic/AddonLogic";
 import { calcShipScore } from "./logic/BattleLogic";
 import { BattleStatus } from "./logic/BattleStatus";
@@ -39,7 +39,7 @@ export function addDebugFunctions(): void {
    };
    // @ts-expect-error
    globalThis.save = async () => {
-      await saveGame(G.save);
+      await saveGame();
       window.location.reload();
    };
    // @ts-expect-error
@@ -94,14 +94,17 @@ export function addDebugFunctions(): void {
    };
    // @ts-expect-error
    globalThis.loadGameState = async () => {
-      G.save.state = await loadGameStateFromFile();
-      await saveGame(G.save);
+      const gs = await loadGameStateFromFile();
+      if (!gs) return;
+      G.save.state = gs;
+      await saveGame();
       window.location.reload();
    };
    // @ts-expect-error
    globalThis.loadSaveGame = async () => {
-      G.save = await loadSaveGameFromFile();
-      await saveGame(G.save);
+      const data = await pickSave();
+      if (!data) return;
+      await importSave(data);
       window.location.reload();
    };
    // @ts-expect-error
@@ -203,6 +206,7 @@ export function addDebugFunctions(): void {
    // @ts-expect-error
    globalThis.battle = async () => {
       const gs = await loadGameStateFromFile();
+      if (!gs) return;
       showModal({
          children: <PreBattleModal enemy={gs} info={{}} />,
          size: "lg",

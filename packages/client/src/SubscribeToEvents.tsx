@@ -5,21 +5,19 @@ import { getDOMRectCenter } from "@project/shared/src/utils/Helper";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import { AddonTabElementId } from "./game/definitions/Constant";
 import { Resources } from "./game/definitions/Resource";
-import { saveGame } from "./game/LoadSave";
+import { autoSave } from "./game/LoadSave";
 import { OnAlert, showError } from "./game/logic/AlertLogic";
 import { BattleStatus } from "./game/logic/BattleStatus";
 import { BattleType } from "./game/logic/BattleType";
 import { RequestParticle } from "./game/logic/RequestParticle";
 import { addStat } from "./game/logic/ResourceLogic";
 import { OnBattleStatusChanged } from "./game/logic/Runtime";
-import { onSteamClose } from "./rpc/SteamClient";
 import { getTextureSpriteStyle } from "./ui/components/TextureComp";
 import { PeaceTreatyModal } from "./ui/PeaceTreatyModal";
 import { runFunc, sequence } from "./utils/actions/Actions";
 import { CustomAction } from "./utils/actions/CustomAction";
 import { Easing } from "./utils/actions/Easing";
 import { G } from "./utils/Global";
-import { SteamClient } from "./utils/Steam";
 import { showModal } from "./utils/ToggleModal";
 
 export function subscribeToEvents(): void {
@@ -47,7 +45,7 @@ export function subscribeToEvents(): void {
                   dismiss: false,
                });
                G.speed = 0;
-               saveGame(G.save);
+               autoSave();
                break;
             }
          }
@@ -89,11 +87,6 @@ export function subscribeToEvents(): void {
             G.save.data.alerts.pop();
          }
       }
-   });
-
-   onSteamClose(async () => {
-      await saveGame(G.save);
-      SteamClient.quit();
    });
 
    window.addEventListener("error", (event) => {

@@ -1,3 +1,4 @@
+const path = require("node:path");
 const fs = require("fs-extra");
 
 module.exports = {
@@ -27,8 +28,14 @@ module.exports = {
       },
    ],
    hooks: {
-      generateAssets: () => {
-         fs.copySync("../client/dist", "./dist");
+      postPackage: (_forgeConfig, { outputPaths }) => {
+         const clientDist = path.resolve(__dirname, "../client/dist");
+         if (!fs.existsSync(path.join(clientDist, "index.html"))) {
+            throw new Error(`Client build is missing: ${clientDist}`);
+         }
+         for (const outputPath of outputPaths) {
+            fs.copySync(clientDist, path.join(outputPath, "game"));
+         }
       },
    },
 };

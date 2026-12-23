@@ -6,6 +6,7 @@ import { Addons } from "../game/definitions/Addons";
 import { BaseWarmongerChangePerSec } from "../game/definitions/Constant";
 import type { BattleResult } from "../game/definitions/Galaxy";
 import { GameState, GameStateUpdated } from "../game/GameState";
+import { saveAfter } from "../game/LoadSave";
 import { addAddon } from "../game/logic/AddonLogic";
 import type { BattleInfo } from "../game/logic/BattleInfo";
 import { getVictoryType } from "../game/logic/BattleLogic";
@@ -25,6 +26,7 @@ import { hideLoading, showLoading } from "./components/LoadingComp";
 import { NumberSelect } from "./components/NumberInput";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
+import { showReloadModal } from "./ReloadModal";
 import { playBling } from "./Sound";
 
 export function PeaceTreatyModal({
@@ -77,6 +79,49 @@ export function PeaceTreatyModal({
          }
       });
    }
+
+   // The result and its rewards belong together, so this has to run inside `saveAfter`
+   const signPeaceTreaty = async (from: DOMRect) => {
+      showLoading();
+      hideModal();
+
+      G.speed = 1;
+      G.runtime = new Runtime(G.save, new GameState());
+      G.runtime.battleType = BattleType.Peace;
+      G.runtime.createXPTarget();
+
+      if (battleInfo.planetId) {
+         const planet = findPlanet(battleInfo.planetId, G.save.data.galaxy);
+
+         if (planet) {
+            planet.battleResult = battleResult.current;
+            planet.revealed = true;
+         }
+
+         G.scene.loadScene(GalaxyScene).select(battleInfo.planetId).lookAt(battleInfo.planetId);
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
+      hideLoading();
+      GameStateUpdated.emit();
+
+      if (victoryType !== "Defeated") {
+         playBling();
+      }
+
+      battleResult.current.resources.forEach((value, resource) => {
+         if (value > 0) {
+            addResource(resource, value, G.save.state.resources, getDOMRectCenter(from));
+         }
+      });
+
+      battleResult.current.addons.forEach((count, addon) => {
+         if (count > 0) {
+            addAddon(addon, count, G.save.state, getDOMRectCenter(from));
+         }
+      });
+   };
 
    return (
       <div className="m10">
@@ -168,47 +213,8 @@ export function PeaceTreatyModal({
             className="btn w100 filled p5"
             disabled={peaceTreatyScore < rewardValue}
             onClick={(e) => {
-               showLoading();
-               hideModal();
-
-               G.speed = 1;
-               G.runtime = new Runtime(G.save, new GameState());
-               G.runtime.battleType = BattleType.Peace;
-               G.runtime.createXPTarget();
-
-               if (battleInfo.planetId) {
-                  const planet = findPlanet(battleInfo.planetId, G.save.data.galaxy);
-
-                  if (planet) {
-                     planet.battleResult = battleResult.current;
-                     planet.revealed = true;
-                  }
-
-                  G.scene.loadScene(GalaxyScene).select(battleInfo.planetId).lookAt(battleInfo.planetId);
-               }
-
                const from = (e.target as HTMLButtonElement).getBoundingClientRect();
-
-               setTimeout(() => {
-                  hideLoading();
-                  GameStateUpdated.emit();
-
-                  if (victoryType !== "Defeated") {
-                     playBling();
-                  }
-
-                  battleResult.current.resources.forEach((value, resource) => {
-                     if (value > 0) {
-                        addResource(resource, value, G.save.state.resources, getDOMRectCenter(from));
-                     }
-                  });
-
-                  battleResult.current.addons.forEach((count, addon) => {
-                     if (count > 0) {
-                        addAddon(addon, count, G.save.state, getDOMRectCenter(from));
-                     }
-                  });
-               }, 1000);
+               saveAfter(() => signPeaceTreaty(from)).catch(showReloadModal);
             }}
          >
             <FloatingTip

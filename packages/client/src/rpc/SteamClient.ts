@@ -1,5 +1,6 @@
 import { rpcClient } from "@project/shared/src/thirdparty/TRPCClient";
 import type { IPCService } from "../../../electron/src/IPCService";
+import { saveBeforeClosing } from "../game/LoadSave";
 
 export function isSteam(): boolean {
    return typeof IPCBridge !== "undefined";
@@ -14,17 +15,20 @@ export const SteamClient = rpcClient<IPCService>({
    },
 });
 
-export function onSteamClose(callback: () => void): void {
-   if (typeof IPCBridge !== "undefined") {
-      IPCBridge.onClose(callback);
-   }
-}
+let closing: Promise<void> | null = null;
 
-window.addEventListener("DOMContentLoaded", () => {
-   onSteamClose(() => {
-      SteamClient.quit();
+if (typeof IPCBridge !== "undefined") {
+   IPCBridge.onClose(() => {
+      closing ??= saveBeforeClosing()
+         .then(
+            () => SteamClient.quit(),
+            (error) => SteamClient.closeFailed(String(error)),
+         )
+         .finally(() => {
+            closing = null;
+         });
    });
-});
+}
 
 export function openUrl(url: string): void {
    if (isSteam()) {

@@ -6,16 +6,19 @@ import MouseControl from "../assets/images/MouseControl.png";
 import { DiscordUrl, SteamUrl, TranslationUrl } from "../game/definitions/Constant";
 import { GameOptionFlag, GameOptionUpdated } from "../game/GameOption";
 import { GameStateFlags, GameStateUpdated } from "../game/GameState";
-import { resetGame, saveGameStateToFile } from "../game/LoadSave";
+import { exportSave, importSave, pickSave, resetGame, saveGameStateToFile } from "../game/LoadSave";
+import { showError } from "../game/logic/AlertLogic";
 import { getShortcutKey, isShortcutEqual, makeShortcut, Shortcut } from "../game/Shortcut";
 import { getVersion } from "../game/Version";
-import { openUrl } from "../rpc/SteamClient";
+import { isSteam, openUrl, SteamClient } from "../rpc/SteamClient";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
 import { ChangeLanguageComp } from "./ChangeLanguageComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
+import { replaceSaveAndReload } from "./ReplaceSave";
+import { playError } from "./Sound";
 
 interface TabContent {
    content: () => React.ReactNode;
@@ -233,13 +236,7 @@ function GeneralTab(): React.ReactNode {
          <div className="divider dashed my10 mx-10" />
          <div className="row">
             <div className="f1">{$t(L.HardReset)}</div>
-            <button
-               className="btn red text-sm"
-               onClick={async () => {
-                  await resetGame();
-                  window.location.reload();
-               }}
-            >
+            <button className="btn red text-sm" onClick={() => replaceSaveAndReload(resetGame)}>
                {$t(L.HardReset)}
             </button>
             <button
@@ -251,10 +248,46 @@ function GeneralTab(): React.ReactNode {
                {$t(L.ExportSpaceship)}
             </button>
          </div>
+         <div className="h10" />
+         <div className="row">
+            <div className="f1">{$t(L.SaveFile)}</div>
+            <button className="btn text-sm" onClick={importSaveFile}>
+               {$t(L.Import)}
+            </button>
+            <button className="btn text-sm" onClick={exportSave}>
+               {$t(L.Export)}
+            </button>
+         </div>
+         {isSteam() ? (
+            <>
+               <div className="h10" />
+               <div className="row">
+                  <div className="f1">{$t(L.FullScreen)}</div>
+                  <button className="btn text-sm" onClick={() => SteamClient.enterFullScreen()}>
+                     {$t(L.EnterFullScreen)}
+                  </button>
+                  <button className="btn text-sm" onClick={() => SteamClient.exitFullScreen()}>
+                     {$t(L.ExitFullScreen)}
+                  </button>
+               </div>
+            </>
+         ) : null}
          <div className="divider my10 mx-10" />
          <div className="text-center text-sm text-dimmed">{html($t(L.VersionNumber$1, getVersion()))}</div>
       </>
    );
+}
+
+async function importSaveFile(): Promise<void> {
+   try {
+      const data = await pickSave();
+      if (data) {
+         await replaceSaveAndReload(() => importSave(data));
+      }
+   } catch (error) {
+      playError();
+      showError(error instanceof Error ? error.message : String(error));
+   }
 }
 
 function ShortcutTab(): React.ReactNode {

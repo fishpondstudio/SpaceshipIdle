@@ -1,7 +1,6 @@
 import type { CountryCode } from "@project/shared/src/utils/CountryCode";
 import { uuid4, type ValueOf } from "@project/shared/src/utils/Helper";
 import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
-import { SaveFileVersion } from "./definitions/Constant";
 import type { Languages } from "./Languages";
 import type { VideoTutorial } from "./logic/VideoTutorials";
 import type { IShortcutConfig, Shortcut } from "./Shortcut";
@@ -89,9 +88,8 @@ export class GameOption {
    flag: GameOptionFlag = GameOptionFlag.RetroFilter;
    nebulaStrength = 0.5;
    volume = 1;
-   shortcuts = DefaultShortcuts;
+   shortcuts = { ...DefaultShortcuts };
    videoTutorials: Set<VideoTutorial> = new Set();
-   version = SaveFileVersion;
    build = 0;
    id = uuid4();
 }
