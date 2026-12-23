@@ -1,5 +1,5 @@
 import { forEach } from "@project/shared/src/utils/Helper";
-import { tryDismissSidebar } from "../ui/common/SidebarManager";
+import { isSidebarOpen, tryDismissSidebar } from "../ui/common/SidebarManager";
 import { isLoading } from "../ui/components/LoadingComp";
 import { G } from "../utils/Global";
 import { hasOpenModal, tryDismissTopModal } from "../utils/ModalManager";
@@ -27,14 +27,15 @@ function onKeydown(e: KeyboardEvent): void {
       if (!isShortcutEqual(config, shortcut)) {
          return;
       }
-      if (key !== "CloseOpenModal" && hasOpenModal()) {
+      // The other shortcuts belong to pages in the sidebar, which still listen while the sidebar fades out
+      if (key !== "CloseOpenModal" && (hasOpenModal() || !isSidebarOpen())) {
          return;
       }
       CurrentShortcuts.get(key)?.(e);
    });
 }
 
-function usesKeyboard(target: EventTarget | null): boolean {
+export function usesKeyboard(target: EventTarget | null): boolean {
    if (!(target instanceof HTMLElement)) {
       return false;
    }

@@ -2,7 +2,9 @@ import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import { type Application, type ColorSource, Container, type FederatedPointerEvent, type Texture } from "pixi.js";
 import { OnSceneSwitched } from "../game/Events";
 import { Camera } from "./Camera";
+import type { IEdgePanOptions } from "./EdgePanMovement";
 import type { SceneLifecycle } from "./SceneLifecycle";
+import type { IWASDOptions } from "./WASDMovement";
 
 export abstract class Scene implements SceneLifecycle {
    public readonly viewport: Camera;
@@ -11,11 +13,22 @@ export abstract class Scene implements SceneLifecycle {
    constructor(context: ISceneContext) {
       this.context = context;
       const { app } = context;
-      this.viewport = new Camera(app, { scrollSensitivity: () => 1 });
+      this.viewport = new Camera(app, {
+         scrollSensitivity: () => 1,
+         wasdOptions: this.wasdOptions.bind(this),
+         edgePanOptions: this.edgePanOptions.bind(this),
+      });
    }
 
    abstract backgroundColor(): ColorSource;
    abstract id(): string;
+
+   wasdOptions(): IWASDOptions | undefined {
+      return undefined;
+   }
+   edgePanOptions(): IEdgePanOptions | undefined {
+      return undefined;
+   }
 
    onMoved(point: IHaveXY): void {}
    onZoomed(zoom: number): void {}

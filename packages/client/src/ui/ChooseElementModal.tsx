@@ -9,7 +9,7 @@ import type { ElementChoice } from "../game/GameState";
 import { addElementShard, addElementThisRun } from "../game/logic/PrestigeLogic";
 import { getElementDesc, getElementUpgradeCost } from "../game/logic/QuantumElementLogic";
 import { type ElementSymbol, PeriodicTable } from "../game/PeriodicTable";
-import { runFunc, sequence } from "../utils/actions/Actions";
+import { runFunc, sequence } from "../utils/actions/ActionHelper";
 import { CustomAction } from "../utils/actions/CustomAction";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";

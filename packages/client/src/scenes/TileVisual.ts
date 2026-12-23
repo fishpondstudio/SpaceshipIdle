@@ -9,7 +9,7 @@ import type { ITileData } from "../game/ITileData";
 import { RuntimeFlag } from "../game/logic/RuntimeFlag";
 import { isEnemy } from "../game/logic/ShipLogic";
 import type { Action } from "../utils/actions/Action";
-import { runFunc, sequence, to } from "../utils/actions/Actions";
+import { runFunc, sequence, to } from "../utils/actions/ActionHelper";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";
 import { ShipScene } from "./ShipScene";

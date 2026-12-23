@@ -1,6 +1,6 @@
 import { Input, SegmentedControl, Select, Slider, Switch, TextInput } from "@mantine/core";
 import { useForceUpdate } from "@mantine/hooks";
-import { clearFlag, forEach, hasFlag, mapOf, noop, range, setFlag } from "@project/shared/src/utils/Helper";
+import { clearFlag, forEach, hasFlag, mapOf, noop, range, setFlag, toggleFlag } from "@project/shared/src/utils/Helper";
 import { useState } from "react";
 import MouseControl from "../assets/images/MouseControl.png";
 import { DiscordUrl, SteamUrl, TranslationUrl } from "../game/definitions/Constant";
@@ -9,7 +9,7 @@ import { GameOptionFlag } from "../game/GameOption";
 import { GameStateFlags } from "../game/GameState";
 import { exportSave, importSave, pickSave, resetGame, saveGameStateToFile } from "../game/LoadSave";
 import { showError } from "../game/logic/AlertLogic";
-import { getShortcutKey, isShortcutEqual, makeShortcut, Shortcut } from "../game/Shortcut";
+import { canShareKey, getShortcutKey, isShortcutEqual, makeShortcut, Shortcut } from "../game/Shortcut";
 import { getVersion } from "../game/Version";
 import { isSteam, openUrl, SteamClient } from "../rpc/SteamClient";
 import { G } from "../utils/Global";
@@ -347,7 +347,7 @@ function ShortcutTab(): React.ReactNode {
                         }
                         const config = makeShortcut(e);
                         forEach(G.save.options.shortcuts, (k, cfg) => {
-                           if (isShortcutEqual(cfg, config)) {
+                           if (isShortcutEqual(cfg, config) && !canShareKey(k, shortcut)) {
                               G.save.options.shortcuts[k] = {
                                  ctrl: false,
                                  shift: false,
@@ -366,6 +366,72 @@ function ShortcutTab(): React.ReactNode {
                </div>
             );
          })}
+         <div className="divider my10 mx-10" />
+         <div className="row my10">
+            <div>{$t(L.MovementSpeed)}</div>
+            <FloatingTip label={() => $t(L.MovementSpeedDesc)}>
+               <div className="mi sm text-space">info</div>
+            </FloatingTip>
+            <div className="f1" />
+            <Slider
+               w="50%"
+               value={G.save.options.wasdMovementSpeed}
+               onChange={(v) => {
+                  G.save.options.wasdMovementSpeed = v;
+                  GameOptionUpdated.emit();
+               }}
+               min={100}
+               max={2000}
+               step={100}
+            />
+         </div>
+         <div className="row my10">
+            <div>{$t(L.MovementResponsiveness)}</div>
+            <FloatingTip label={() => $t(L.MovementResponsivenessDesc)}>
+               <div className="mi sm text-space">info</div>
+            </FloatingTip>
+            <div className="f1" />
+            <Slider
+               w="50%"
+               value={G.save.options.wasdMovementResponsiveness}
+               onChange={(v) => {
+                  G.save.options.wasdMovementResponsiveness = v;
+                  GameOptionUpdated.emit();
+               }}
+               min={1}
+               max={30}
+               step={1}
+            />
+         </div>
+         <div className="row my10">
+            <div>{$t(L.EdgePan)}</div>
+            <FloatingTip label={() => $t(L.EdgePanDesc)}>
+               <div className="mi sm text-space">info</div>
+            </FloatingTip>
+            <div className="f1" />
+            <Switch
+               checked={hasFlag(G.save.options.flag, GameOptionFlag.EdgePan)}
+               onChange={() => {
+                  G.save.options.flag = toggleFlag(G.save.options.flag, GameOptionFlag.EdgePan);
+                  GameOptionUpdated.emit();
+               }}
+            />
+         </div>
+         <div className="row my10">
+            <div>{$t(L.EdgePanSize)}</div>
+            <div className="f1" />
+            <Slider
+               w="50%"
+               value={G.save.options.edgePanSize}
+               onChange={(v) => {
+                  G.save.options.edgePanSize = v;
+                  GameOptionUpdated.emit();
+               }}
+               min={5}
+               max={100}
+               step={5}
+            />
+         </div>
       </>
    );
 }

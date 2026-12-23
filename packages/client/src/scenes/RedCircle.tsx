@@ -1,6 +1,6 @@
 import { Container, Sprite } from "pixi.js";
 import type { Action } from "../utils/actions/Action";
-import { repeat, runFunc, sequence, to } from "../utils/actions/Actions";
+import { repeat, runFunc, sequence, to } from "../utils/actions/ActionHelper";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";
 

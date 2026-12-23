@@ -15,15 +15,19 @@ import { Fonts } from "../assets";
 import { Config } from "../game/Config";
 import { ShipClass } from "../game/definitions/ShipClass";
 import type { Tech } from "../game/definitions/TechDefinitions";
+import { RefreshTechTree } from "../game/Events";
 import { getTechDesc, getTechName, isTechUnderDevelopment } from "../game/logic/TechLogic";
 import { showPanel } from "../ui/common/ShowPanel";
 import { hideSidebar } from "../ui/common/SidebarManager";
 import { playSound } from "../ui/Sound";
 import { TechPage } from "../ui/TechPage";
 import { WheelMode } from "../utils/Camera";
+import type { IEdgePanOptions } from "../utils/EdgePanMovement";
 import { G } from "../utils/Global";
 import { destroyAllChildren, type ISceneContext, Scene } from "../utils/SceneManager";
 import { UnicodeText } from "../utils/UnicodeText";
+import type { IWASDOptions } from "../utils/WASDMovement";
+import { getEdgePanOptions, getWASDOptions } from "./SceneMovement";
 
 const BoxWidth = 200;
 const BoxHeight = 75;
@@ -50,6 +54,14 @@ export class TechTreeScene extends Scene {
       return TechTreeScene.name;
    }
 
+   override wasdOptions(): IWASDOptions | undefined {
+      return getWASDOptions();
+   }
+
+   override edgePanOptions(): IEdgePanOptions | undefined {
+      return getEdgePanOptions();
+   }
+
    constructor(context: ISceneContext) {
       super(context);
       const { app, textures } = this.context;
@@ -71,6 +83,11 @@ export class TechTreeScene extends Scene {
       this.viewport.zoom = zoom;
       this.viewport.wheelMode = WheelMode.HorizontalScroll;
       this.viewport.center = { x: 0, y: height / 2 };
+
+      this.viewport.on("pointermove", (e) => {
+         const tech = this.getTechByPosition(this.viewport.screenToWorld(e.screen));
+         this.viewport.cursor = tech ? "pointer" : "default";
+      });
 
       this._graphics = this.viewport.addChild(new SmoothGraphics());
       this._selectedGraphics = this.viewport.addChild(new SmoothGraphics());
@@ -204,6 +221,8 @@ export class TechTreeScene extends Scene {
          });
       });
 
+      RefreshTechTree.on(() => this.drawSelected());
+
       // G.pixi.renderer.extract.image(this.viewport).then((image) => {
       //    image.style.position = "absolute";
       //    image.style.top = "0";
@@ -212,10 +231,6 @@ export class TechTreeScene extends Scene {
       // });
 
       // this.viewport.zoom = 0.5;
-   }
-
-   public refresh(): void {
-      this.drawSelected();
    }
 
    private drawSelected(tech?: Tech): void {

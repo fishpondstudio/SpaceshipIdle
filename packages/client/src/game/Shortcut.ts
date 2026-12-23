@@ -71,6 +71,17 @@ export const Shortcut = {
    UpgradeMax: () => $t(L.ShortcutUpgradeMax),
    Recycle: () => $t(L.ShortcutRecycle),
    CloseOpenModal: () => $t(L.ShortcutCloseOpenModal),
+   MoveMapUp: () => $t(L.MoveMapUp),
+   MoveMapDown: () => $t(L.MoveMapDown),
+   MoveMapLeft: () => $t(L.MoveMapLeft),
+   MoveMapRight: () => $t(L.MoveMapRight),
 } as const satisfies Record<string, () => string>;
 
 export type Shortcut = keyof typeof Shortcut;
+
+const MapShortcuts: ReadonlySet<Shortcut> = new Set(["MoveMapUp", "MoveMapDown", "MoveMapLeft", "MoveMapRight"]);
+
+/** The map does not move in the scene that has the module shortcuts, so one key can do both */
+export function canShareKey(a: Shortcut, b: Shortcut): boolean {
+   return a !== "CloseOpenModal" && b !== "CloseOpenModal" && MapShortcuts.has(a) !== MapShortcuts.has(b);
+}

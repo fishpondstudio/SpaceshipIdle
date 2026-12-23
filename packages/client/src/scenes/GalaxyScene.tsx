@@ -10,9 +10,12 @@ import { GalaxyPage } from "../ui/GalaxyPage";
 import { playSound } from "../ui/Sound";
 import { CustomAction } from "../utils/actions/CustomAction";
 import { Easing } from "../utils/actions/Easing";
+import type { IEdgePanOptions } from "../utils/EdgePanMovement";
 import { G } from "../utils/Global";
 import { type ISceneContext, Scene } from "../utils/SceneManager";
+import type { IWASDOptions } from "../utils/WASDMovement";
 import { type GalaxyEntityVisual, PlanetVisual, StarSystemVisual } from "./GalaxyEntity";
+import { getEdgePanOptions, getWASDOptions } from "./SceneMovement";
 
 export class GalaxyScene extends Scene {
    private _graphics: SmoothGraphics;
@@ -32,6 +35,14 @@ export class GalaxyScene extends Scene {
    }
    id(): string {
       return GalaxyScene.name;
+   }
+
+   override wasdOptions(): IWASDOptions | undefined {
+      return getWASDOptions();
+   }
+
+   override edgePanOptions(): IEdgePanOptions | undefined {
+      return getEdgePanOptions();
    }
 
    constructor(context: ISceneContext) {

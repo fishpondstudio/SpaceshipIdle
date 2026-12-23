@@ -11,6 +11,7 @@ export const GameStateUpdated = new TypedEvent<void>();
 // UI
 export const OnLanguageChanged = new TypedEvent<void>();
 export const OnSceneSwitched = new TypedEvent<void>();
+export const RefreshTechTree = new TypedEvent<void>();
 export const ShowModal = new TypedEvent<ShowModalEvent>();
 export const CloseModal = new TypedEvent<CloseModalEvent>();
 export const UpdateSidebar = new TypedEvent<ReactElement>();

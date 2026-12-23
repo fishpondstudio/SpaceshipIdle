@@ -8,6 +8,7 @@ import {
    Text,
    type TextStyle,
 } from "pixi.js";
+import { Fonts } from "../assets";
 
 export class UnicodeText extends Container {
    private _text?: Text;
@@ -29,6 +30,12 @@ export class UnicodeText extends Container {
       const style = this._style;
       if (containsNonASCII(text)) {
          const textStyle: Partial<ITextStyle> = { ...this._fallbackStyle, ...style };
+         if (style.fontName) {
+            // Bold is a separate bitmap font, but only a weight of the normal font
+            const isBold = style.fontName === Fonts.SpaceshipIdleBold;
+            textStyle.fontFamily = [isBold ? Fonts.SpaceshipIdle : style.fontName, "sans-serif"];
+            textStyle.fontWeight = isBold ? "bold" : "normal";
+         }
          if (style.tint) {
             if (typeof style.tint === "number") {
                textStyle.fill = style.tint;

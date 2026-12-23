@@ -5,7 +5,7 @@ import { ChooseElementModal } from "./ui/ChooseElementModal";
 import { showPanel } from "./ui/common/ShowPanel";
 import { isLoading } from "./ui/components/LoadingComp";
 import { OfflineTimeModal } from "./ui/OfflineTimeModal";
-import { tickActions } from "./utils/actions/Actions";
+import { tickActions } from "./utils/actions/ActionRuntime";
 import { G } from "./utils/Global";
 import { hasOpenModal } from "./utils/ModalManager";
 

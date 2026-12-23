@@ -51,12 +51,14 @@ import { showPanel } from "../ui/common/ShowPanel";
 import { scalePx } from "../ui/common/UIScaling";
 import { playSound } from "../ui/Sound";
 import { TilePage } from "../ui/TilePage";
-import { delay, runFunc, sequence, to } from "../utils/actions/Actions";
+import { delay, runFunc, sequence, to } from "../utils/actions/ActionHelper";
 import { Easing } from "../utils/actions/Easing";
+import type { IEdgePanOptions } from "../utils/EdgePanMovement";
 import { G } from "../utils/Global";
 import { $t, L } from "../utils/i18n";
 import { destroyAllChildren, type ISceneContext, Scene } from "../utils/SceneManager";
 import { UnicodeText } from "../utils/UnicodeText";
+import { getEdgePanOptions } from "./SceneMovement";
 import { TileVisual, TileVisualFlag } from "./TileVisual";
 
 const PaintMode = Number.parseInt(new URLSearchParams(location.href.split("?")[1]).get("paint") ?? "0");
@@ -86,6 +88,10 @@ export class ShipScene extends Scene {
 
    id(): string {
       return ShipScene.name;
+   }
+
+   override edgePanOptions(): IEdgePanOptions | undefined {
+      return getEdgePanOptions();
    }
 
    constructor(context: ISceneContext) {

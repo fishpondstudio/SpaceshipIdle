@@ -2,7 +2,9 @@ import { clamp, lerp, sizeOf, type ValueOf } from "@project/shared/src/utils/Hel
 import { type IHaveXY, lerpVector2, v2 } from "@project/shared/src/utils/Vector2";
 import type { Application, FederatedPointerEvent, IDestroyOptions } from "pixi.js";
 import { Container, Rectangle } from "pixi.js";
+import { EdgePanMovement, type IEdgePanOptions } from "./EdgePanMovement";
 import type { SceneLifecycle } from "./SceneLifecycle";
+import { type IWASDOptions, WASDMovement } from "./WASDMovement";
 
 const DEAD_ZONE_SQR = 25;
 
@@ -16,6 +18,8 @@ export type WheelMode = ValueOf<typeof WheelMode>;
 
 export interface ICameraOptions {
    scrollSensitivity: () => number;
+   wasdOptions: () => IWASDOptions | undefined;
+   edgePanOptions: () => IEdgePanOptions | undefined;
 }
 
 export class Camera extends Container implements SceneLifecycle {
@@ -26,6 +30,8 @@ export class Camera extends Container implements SceneLifecycle {
       super();
       this.eventMode = "static";
       this.interactiveChildren = false;
+      this.wasdMovement = new WASDMovement(this, options.wasdOptions);
+      this.edgePanMovement = new EdgePanMovement(this, app.renderer.events.domElement, options.edgePanOptions);
 
       this.on("pointerdown", this.onPointerDown);
       this.on("pointermove", this.onPointerMove);
@@ -35,6 +41,8 @@ export class Camera extends Container implements SceneLifecycle {
       this.on("pointerleave", this.onPointerOut);
    }
 
+   private wasdMovement: WASDMovement;
+   private edgePanMovement: EdgePanMovement;
    private pressedPointers: Map<number, { x: number; y: number; dx: number; dy: number; moved: boolean }> = new Map();
    private lastPointerUpAt = 0;
    private lastPointerUpPosition: IHaveXY | null = null;
@@ -127,9 +135,9 @@ export class Camera extends Container implements SceneLifecycle {
       };
    }
 
-   private disableContextMenu(e: Event): void {
+   private disableContextMenu = (e: Event): void => {
       e.preventDefault();
-   }
+   };
 
    public get screenWidth() {
       return this.app.screen.width;
@@ -194,7 +202,19 @@ export class Camera extends Container implements SceneLifecycle {
       this.emit("moved", clamped);
    }
 
+   /** `displacement` is in screen pixels */
+   public moveBy(displacement: IHaveXY): void {
+      this.targetOrigin = null;
+      this.moveOrigin({
+         x: this.pivot.x + displacement.x / this.zoom,
+         y: this.pivot.y + displacement.y / this.zoom,
+      });
+   }
+
    private update = () => {
+      const unscaled = this.app.ticker.deltaMS / 1000;
+      this.wasdMovement.update(unscaled);
+      this.edgePanMovement.update(unscaled);
       if (this.targetZoom) {
          const posBefore = this.screenToWorld(this.cursorPos!);
          const newZoom = lerp(this.zoom, this.targetZoom, Math.min(0.01 * this.app.ticker.deltaMS, 1 / 3));
@@ -310,15 +330,19 @@ export class Camera extends Container implements SceneLifecycle {
    }
 
    public onEnable(): void {
-      this.app.renderer.events.domElement.addEventListener("contextmenu", this.disableContextMenu.bind(this));
+      this.app.renderer.events.domElement.addEventListener("contextmenu", this.disableContextMenu);
       this.app.renderer.events.domElement.addEventListener("wheel", this.onMouseWheel);
       this.app.ticker.add(this.update);
+      this.wasdMovement.onEnable();
+      this.edgePanMovement.onEnable();
    }
 
    public onDisable(): void {
       this.app.renderer.events.domElement.removeEventListener("contextmenu", this.disableContextMenu);
       this.app.renderer.events.domElement.removeEventListener("wheel", this.onMouseWheel);
       this.app.ticker.remove(this.update);
+      this.wasdMovement.onDisable();
+      this.edgePanMovement.onDisable();
    }
 
    override destroy(options?: boolean | IDestroyOptions | undefined): void {

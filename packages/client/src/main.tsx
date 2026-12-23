@@ -122,5 +122,8 @@ if (import.meta.env.DEV) {
 }
 
 G.pixi = app;
-document.body.appendChild(app.view as HTMLCanvasElement);
+const canvas = app.view as HTMLCanvasElement;
+// Scenes play their own sounds
+canvas.dataset.skipSound = "";
+document.body.appendChild(canvas);
 bootstrap();

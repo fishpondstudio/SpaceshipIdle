@@ -1,8 +1,11 @@
 import { AABB, type IAABB } from "@project/shared/src/utils/AABB";
 import type { ColorSource, FederatedPointerEvent } from "pixi.js";
 import type { ElementSymbol } from "../game/PeriodicTable";
+import type { IEdgePanOptions } from "../utils/EdgePanMovement";
 import { type ISceneContext, Scene } from "../utils/SceneManager";
+import type { IWASDOptions } from "../utils/WASDMovement";
 import { ElementCard } from "./ElementCard";
+import { getEdgePanOptions, getWASDOptions } from "./SceneMovement";
 
 export class ElementsScene extends Scene {
    private _elementAABB: Map<ElementSymbol, { aabb: IAABB; container: ElementCard }> = new Map();
@@ -13,6 +16,14 @@ export class ElementsScene extends Scene {
 
    id(): string {
       return ElementsScene.name;
+   }
+
+   override wasdOptions(): IWASDOptions | undefined {
+      return getWASDOptions();
+   }
+
+   override edgePanOptions(): IEdgePanOptions | undefined {
+      return getEdgePanOptions();
    }
 
    constructor(context: ISceneContext) {

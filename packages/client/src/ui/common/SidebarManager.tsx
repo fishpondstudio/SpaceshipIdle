@@ -3,10 +3,14 @@ import { useState } from "react";
 import { ToggleSidebar, UpdateSidebar } from "../../game/Events";
 import { useTypedEvent } from "../../utils/Hook";
 
-let isSidebarOpen = false;
+let isOpen = false;
+
+export function isSidebarOpen(): boolean {
+   return isOpen;
+}
 
 export function tryDismissSidebar(): boolean {
-   if (!isSidebarOpen) {
+   if (!isOpen) {
       return false;
    }
    hideSidebar();
@@ -21,12 +25,12 @@ export function Sidebar(): React.ReactNode {
    const [sidebar, setSidebar] = useState<React.ReactNode>();
    const [mounted, setMounted] = useState(false);
    useTypedEvent(UpdateSidebar, (e) => {
-      isSidebarOpen = true;
+      isOpen = true;
       setSidebar(e);
       setMounted(true);
    });
    useTypedEvent(ToggleSidebar, (open) => {
-      isSidebarOpen = open;
+      isOpen = open;
       setMounted(open);
    });
    return (

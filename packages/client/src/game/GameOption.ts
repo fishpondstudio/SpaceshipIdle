@@ -17,6 +17,7 @@ export const GameOptionFlag = {
    DisableWeaponFireAnimation: 1 << 8,
    AddonGridView: 1 << 9,
    BuildingGridView: 1 << 10,
+   EdgePan: 1 << 11,
 };
 
 export type GameOptionFlag = ValueOf<typeof GameOptionFlag>;
@@ -85,6 +86,34 @@ export const DefaultShortcuts: Record<Shortcut, IShortcutConfig> = {
       shift: false,
       meta: false,
    },
+   MoveMapUp: {
+      key: "w",
+      ctrl: false,
+      alt: false,
+      shift: false,
+      meta: false,
+   },
+   MoveMapDown: {
+      key: "s",
+      ctrl: false,
+      alt: false,
+      shift: false,
+      meta: false,
+   },
+   MoveMapLeft: {
+      key: "a",
+      ctrl: false,
+      alt: false,
+      shift: false,
+      meta: false,
+   },
+   MoveMapRight: {
+      key: "d",
+      ctrl: false,
+      alt: false,
+      shift: false,
+      meta: false,
+   },
 } as const;
 
 export class GameOption {
@@ -95,6 +124,9 @@ export class GameOption {
    nebulaStrength = 0.5;
    volume = 1;
    uiScale = 1;
+   edgePanSize = 20;
+   wasdMovementSpeed = 500;
+   wasdMovementResponsiveness = 15;
    shortcuts = { ...DefaultShortcuts };
    videoTutorials: Set<VideoTutorial> = new Set();
    build = 0;

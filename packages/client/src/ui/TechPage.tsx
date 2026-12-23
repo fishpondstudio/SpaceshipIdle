@@ -2,14 +2,13 @@ import { formatNumber, mapOf } from "@project/shared/src/utils/Helper";
 import { Config } from "../game/Config";
 import { ShipClass } from "../game/definitions/ShipClass";
 import type { Tech } from "../game/definitions/TechDefinitions";
-import { GameStateUpdated } from "../game/Events";
+import { GameStateUpdated, RefreshTechTree } from "../game/Events";
 import { showInfo } from "../game/logic/AlertLogic";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { getTotalElementLevels } from "../game/logic/QuantumElementLogic";
 import { canSpendResource, trySpendResource } from "../game/logic/ResourceLogic";
 import { checkTechPrerequisites, getShipClass, getTechName, techColumnToShipClass } from "../game/logic/TechLogic";
 import { ShipScene } from "../scenes/ShipScene";
-import { TechTreeScene } from "../scenes/TechTreeScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { $t, L } from "../utils/i18n";
@@ -107,7 +106,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                            }
                         }
                         GameStateUpdated.emit();
-                        G.scene.enqueue(TechTreeScene, (t) => t.refresh());
+                        RefreshTechTree.emit();
                      }}
                      disabled={
                         !canUnlock ||
