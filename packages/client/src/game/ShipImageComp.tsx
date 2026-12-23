@@ -2,7 +2,7 @@ import { Image, type ImageProps } from "@mantine/core";
 import { LRUCache } from "@project/shared/src/utils/LRUCache";
 import { useEffect, useRef } from "react";
 import { ShipImage } from "../scenes/ShipImage";
-import { G } from "../utils/Global";
+import { extractCanvas } from "../utils/ExtractCanvas";
 import { type GameState, hashGameState } from "./GameState";
 import { Side } from "./logic/Side";
 
@@ -25,7 +25,7 @@ export function ShipImageComp({ ship, side, ...props }: ImageProps & { ship: Gam
       }
 
       const shipImage = new ShipImage(ship, side);
-      const canvas = G.pixi.renderer.extract.canvas(shipImage);
+      const canvas = extractCanvas(shipImage);
       canvas.toBlob?.((blob) => {
          if (image.current && blob) {
             cache.set(hash, blob);

@@ -1,13 +1,12 @@
 import { Image, type ImageProps } from "@mantine/core";
-import type { Application } from "pixi.js";
 import { useEffect, useRef } from "react";
 import { ElementCard } from "../scenes/ElementCard";
-import { G } from "../utils/Global";
+import { extractCanvas } from "../utils/ExtractCanvas";
 import type { ElementSymbol } from "./PeriodicTable";
 
 const elementImages = new Map<string, Blob>();
 
-export function getElementImage(app: Application, symbol: ElementSymbol, color: number): Promise<Blob> {
+export function getElementImage(symbol: ElementSymbol, color: number): Promise<Blob> {
    const key = `${symbol}:${color}`;
    const cached = elementImages.get(key);
    if (cached) {
@@ -15,7 +14,7 @@ export function getElementImage(app: Application, symbol: ElementSymbol, color: 
    }
    return new Promise((resolve, reject) => {
       const card = new ElementCard(symbol, color, 1);
-      const canvas = app.renderer.extract.canvas(card);
+      const canvas = extractCanvas(card);
       canvas.toBlob?.((blob) => {
          if (blob) {
             elementImages.set(key, blob);
@@ -34,7 +33,7 @@ export function ElementImageComp({
 }: ImageProps & { symbol: ElementSymbol; color: number }): React.ReactNode {
    const image = useRef<HTMLImageElement>(null);
    useEffect(() => {
-      getElementImage(G.pixi, symbol, color).then((blob) => {
+      getElementImage(symbol, color).then((blob) => {
          if (image.current && blob) {
             image.current.src = URL.createObjectURL(blob);
          }

@@ -106,24 +106,28 @@ createRoot(root).render(
    </MantineProvider>,
 );
 
-const app = new Application({
-   resizeTo: document.body,
-   autoDensity: true,
-   resolution: window.devicePixelRatio,
-   sharedTicker: true,
-   background: 0x000000,
-   backgroundAlpha: 1,
-});
+async function startGame(): Promise<void> {
+   const app = new Application();
+   await app.init({
+      resizeTo: document.body,
+      autoDensity: true,
+      resolution: window.devicePixelRatio,
+      sharedTicker: true,
+      background: 0x000000,
+      backgroundAlpha: 1,
+   });
 
-app.ticker.maxFPS = 60;
+   app.ticker.maxFPS = 60;
 
-if (import.meta.env.DEV) {
-   initDevtools({ app });
+   if (import.meta.env.DEV) {
+      initDevtools({ app });
+   }
+
+   G.pixi = app;
+   // Scenes play their own sounds
+   app.canvas.dataset.skipSound = "";
+   document.body.appendChild(app.canvas);
+   await bootstrap();
 }
 
-G.pixi = app;
-const canvas = app.view as HTMLCanvasElement;
-// Scenes play their own sounds
-canvas.dataset.skipSound = "";
-document.body.appendChild(canvas);
-bootstrap();
+startGame();

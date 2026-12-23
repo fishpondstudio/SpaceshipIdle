@@ -1,8 +1,15 @@
-import { LINE_SCALE_MODE, SmoothGraphics } from "@pixi/graphics-smooth";
 import { AABB } from "@project/shared/src/utils/AABB";
-import { drawDashedLine, SECOND } from "@project/shared/src/utils/Helper";
+import { SECOND } from "@project/shared/src/utils/Helper";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
-import { type ColorSource, Container, type FederatedPointerEvent, LINE_CAP, Sprite } from "pixi.js";
+import {
+   type ColorSource,
+   Container,
+   DashLineShader,
+   type FederatedPointerEvent,
+   SmoothGraphics,
+   Sprite,
+   type StrokeStyle,
+} from "pixi.js";
 import { PlanetType } from "../game/definitions/Galaxy";
 import { showPanel } from "../ui/common/ShowPanel";
 import { hideSidebar } from "../ui/common/SidebarManager";
@@ -17,8 +24,12 @@ import type { IWASDOptions } from "../utils/WASDMovement";
 import { type GalaxyEntityVisual, PlanetVisual, StarSystemVisual } from "./GalaxyEntity";
 import { getEdgePanOptions, getWASDOptions } from "./SceneMovement";
 
+const OrbitLine: StrokeStyle = { width: 3, color: 0xffffff, alpha: 0.25, alignment: 0.5, pixelLine: true };
+
 export class GalaxyScene extends Scene {
    private _graphics: SmoothGraphics;
+   private _dashedLines: SmoothGraphics;
+   private _dashShader = new DashLineShader();
 
    private _planetsContainer: Container<GalaxyEntityVisual>;
    private _entities = new Map<number, GalaxyEntityVisual>();
@@ -51,6 +62,8 @@ export class GalaxyScene extends Scene {
       const { app, textures } = this.context;
 
       this._graphics = this.viewport.addChild(new SmoothGraphics());
+      this._dashedLines = this.viewport.addChild(new SmoothGraphics());
+      this._dashedLines.context.customShader = this._dashShader;
 
       this._planetsContainer = this.viewport.addChild(new Container<GalaxyEntityVisual>());
       this._selector = this.viewport.addChild(new Sprite(textures.get("Misc/GalaxySelector")));
@@ -103,6 +116,10 @@ export class GalaxyScene extends Scene {
 
    render(dt: number, unscaled: number): void {
       this._graphics.clear();
+      this._dashedLines.clear();
+      // With `pixelLine`, dashes are also measured in screen pixels
+      this._dashShader.dash = 3 * this.viewport.zoom;
+      this._dashShader.gap = 6 * this.viewport.zoom;
       const now = Date.now() / SECOND;
 
       let selectorRendered = false;
@@ -122,14 +139,6 @@ export class GalaxyScene extends Scene {
                this._selector.alpha = alpha;
                selectorRendered = true;
 
-               this._graphics.lineStyle({
-                  width: 32,
-                  color: 0xffffff,
-                  alpha: 0.1 * alpha,
-                  alignment: 0.5,
-                  scaleMode: LINE_SCALE_MODE.NORMAL,
-                  cap: LINE_CAP.ROUND,
-               });
                const next = G.save.data.galaxy.starSystems[i + 1];
                if (next) {
                   this._graphics.moveTo(starSystem.x, starSystem.y);
@@ -140,6 +149,7 @@ export class GalaxyScene extends Scene {
                   this._graphics.moveTo(starSystem.x, starSystem.y);
                   this._graphics.lineTo(prev.x, prev.y);
                }
+               this._graphics.stroke({ width: 32, color: 0xffffff, alpha: 0.1 * alpha, alignment: 0.5, cap: "round" });
             }
          }
 
@@ -160,26 +170,13 @@ export class GalaxyScene extends Scene {
             }
 
             visual.visible = true;
-            this._graphics.lineStyle({
-               width: 3,
-               color: 0xffffff,
-               alpha: 0.25,
-               alignment: 0.5,
-               scaleMode: LINE_SCALE_MODE.NONE,
-            });
-
-            drawDashedLine(this._graphics, { x: starSystem.x, y: starSystem.y }, { x: visual.x, y: visual.y }, 3, 6);
+            this._dashedLines.moveTo(starSystem.x, starSystem.y);
+            this._dashedLines.lineTo(visual.x, visual.y);
 
             if (this._selectedId === planet.id) {
                this._graphics
-                  .lineStyle({
-                     width: visual.sprite.width,
-                     color: 0xffffff,
-                     alpha: 0.1,
-                     alignment: 0.5,
-                     scaleMode: LINE_SCALE_MODE.NORMAL,
-                  })
-                  .drawCircle(starSystem.x, starSystem.y, planet.r);
+                  .circle(starSystem.x, starSystem.y, planet.r)
+                  .stroke({ width: visual.sprite.width, color: 0xffffff, alpha: 0.1, alignment: 0.5 });
                this._selector.position.set(visual.x, visual.y);
                this._selector.visible = true;
                this._selector.scale.set(0.28);
@@ -188,6 +185,8 @@ export class GalaxyScene extends Scene {
             }
          }
       }
+
+      this._dashedLines.stroke(OrbitLine);
 
       if (!selectorRendered) {
          this._selector.visible = false;

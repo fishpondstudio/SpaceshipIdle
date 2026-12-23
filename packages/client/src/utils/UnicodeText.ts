@@ -1,25 +1,24 @@
 import { containsNonASCII } from "@project/shared/src/utils/Helper";
-import {
-   BitmapText,
-   Container,
-   type IBitmapTextStyle,
-   type ITextStyle,
-   type ObservablePoint,
-   Text,
-   type TextStyle,
-} from "pixi.js";
+import { BitmapText, Container, type ObservablePoint, Text, type TextStyleOptions } from "pixi.js";
 import { Fonts } from "../assets";
+
+export interface IUnicodeTextStyle {
+   fontName: string;
+   fontSize: number;
+   tint: number;
+   letterSpacing?: number;
+}
 
 export class UnicodeText extends Container {
    private _text?: Text;
    private _bitmapText?: BitmapText;
 
-   private readonly _style: Partial<IBitmapTextStyle>;
+   private readonly _style: IUnicodeTextStyle;
 
    constructor(
       text: string,
-      style: Partial<IBitmapTextStyle> = {},
-      private readonly _fallbackStyle: Partial<TextStyle> = {},
+      style: IUnicodeTextStyle,
+      private readonly _fallbackStyle: TextStyleOptions = {},
    ) {
       super();
       this._style = { ...style };
@@ -27,26 +26,23 @@ export class UnicodeText extends Container {
    }
 
    private createText(text: string): void {
-      const style = this._style;
+      const { fontName, tint, ...style } = this._style;
       if (containsNonASCII(text)) {
-         const textStyle: Partial<ITextStyle> = { ...this._fallbackStyle, ...style };
-         if (style.fontName) {
-            // Bold is a separate bitmap font, but only a weight of the normal font
-            const isBold = style.fontName === Fonts.SpaceshipIdleBold;
-            textStyle.fontFamily = [isBold ? Fonts.SpaceshipIdle : style.fontName, "sans-serif"];
-            textStyle.fontWeight = isBold ? "bold" : "normal";
-         }
-         if (style.tint) {
-            if (typeof style.tint === "number") {
-               textStyle.fill = style.tint;
-            } else {
-               console.warn("UnicodeText: `style.tint` should be a number, but got", style.tint);
-            }
-         }
-         this._text = new Text(text, textStyle);
+         // Bold is a separate bitmap font, but only a weight of the normal font
+         const isBold = fontName === Fonts.SpaceshipIdleBold;
+         this._text = new Text({
+            text,
+            style: {
+               ...this._fallbackStyle,
+               ...style,
+               fontFamily: [isBold ? Fonts.SpaceshipIdle : fontName, "sans-serif"],
+               fontWeight: isBold ? "bold" : "normal",
+               fill: tint,
+            },
+         });
          this.addChild(this._text);
       } else {
-         this._bitmapText = new BitmapText(text, style);
+         this._bitmapText = new BitmapText({ text, style: { ...style, fontFamily: fontName }, tint });
          this.addChild(this._bitmapText);
       }
    }
@@ -56,7 +52,7 @@ export class UnicodeText extends Container {
          return this._text.style.fontSize as number;
       }
       if (this._bitmapText) {
-         return this._bitmapText.fontSize;
+         return this._bitmapText.style.fontSize;
       }
       throw new Error("UnicodeText: No Text or BitmapText!");
    }
@@ -67,7 +63,7 @@ export class UnicodeText extends Container {
          this._text.style.fontSize = size;
       }
       if (this._bitmapText) {
-         this._bitmapText.fontSize = size;
+         this._bitmapText.style.fontSize = size;
       }
    }
 
@@ -101,7 +97,7 @@ export class UnicodeText extends Container {
       }
    }
 
-   public set tint(tint: number) {
+   public override set tint(tint: number) {
       this._style.tint = tint;
       if (this._text) {
          this._text.style.fill = tint;

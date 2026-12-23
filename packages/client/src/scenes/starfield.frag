@@ -40,7 +40,7 @@ float noise(vec3 p) {
 
    return o4.y * d.y + o4.x * (1.0 - d.y);
 }
-float field(in vec3 p, float s) {
+float field(vec3 p, float s) {
    float time = iTime / 10.;
    float strength = 16. + .03 * log(1.e-6 + fract(sin(time) * 4373.11));
    float accum = s / 4.;
@@ -58,7 +58,7 @@ float field(in vec3 p, float s) {
 }
 
 // Less iterations for second layer
-float field2(in vec3 p, float s) {
+float field2(vec3 p, float s) {
    float time = iTime / 10.;
    float strength = 16. + .03 * log(1.e-6 + fract(sin(time) * 4373.11));
    float accum = s / 4.;
@@ -82,7 +82,7 @@ vec3 nrand3(vec2 co) {
    return c;
 }
 
-void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+void mainImage(out vec4 fragColor, vec2 fragCoord) {
    float time = iTime / 10.;
    vec2 uv = 2. * fragCoord.xy / iResolution.xy - 1.;
    vec2 uvs = uv * iResolution.xy / max(iResolution.x, iResolution.y);

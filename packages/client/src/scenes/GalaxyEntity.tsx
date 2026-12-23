@@ -8,14 +8,14 @@ import { UnicodeText } from "../utils/UnicodeText";
 export class GalaxyEntityVisual extends Container {
    constructor(
       public sprite: Sprite,
-      public label: UnicodeText,
+      public nameText: UnicodeText,
    ) {
       super();
       this.addChild(this.sprite);
       this.sprite.anchor.set(0.5);
-      this.addChild(this.label);
-      this.label.anchor.set(0.5, 0);
-      this.label.position.set(0, this.sprite.height / 2);
+      this.addChild(this.nameText);
+      this.nameText.anchor.set(0.5, 0);
+      this.nameText.position.set(0, this.sprite.height / 2);
    }
 }
 
@@ -52,7 +52,7 @@ export class StarSystemVisual extends GalaxyEntityVisual {
       } else {
          this.sprite.scale.set(1);
       }
-      this.label.position.set(0, this.sprite.height / 2);
+      this.nameText.position.set(0, this.sprite.height / 2);
    }
 }
 

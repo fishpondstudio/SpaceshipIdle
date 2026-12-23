@@ -1,4 +1,4 @@
-import { BitmapText, Container, type IDestroyOptions, Sprite } from "pixi.js";
+import { BitmapText, Container, type DestroyOptions, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
 import { Config } from "../game/Config";
 import { GameStateUpdated } from "../game/Events";
@@ -34,9 +34,9 @@ export class ElementCard extends Container {
       this._content = this.addChild(new Container());
 
       const symbol = this._content.addChild(
-         new BitmapText(element.symbol, {
-            fontName: Fonts.SpaceshipIdle,
-            fontSize: 96,
+         new BitmapText({
+            text: element.symbol,
+            style: { fontFamily: Fonts.SpaceshipIdle, fontSize: 96 },
             tint: this._tint,
          }),
       );
@@ -58,9 +58,9 @@ export class ElementCard extends Container {
       }
 
       const number = this._content.addChild(
-         new BitmapText(element.atomicNumber, {
-            fontName: Fonts.SpaceshipIdle,
-            fontSize: 36,
+         new BitmapText({
+            text: element.atomicNumber,
+            style: { fontFamily: Fonts.SpaceshipIdle, fontSize: 36 },
             tint: this._tint,
          }),
       );
@@ -68,9 +68,9 @@ export class ElementCard extends Container {
       number.position.set(25, 25);
 
       const mass = this._content.addChild(
-         new BitmapText(element.atomicMass, {
-            fontName: Fonts.SpaceshipIdle,
-            fontSize: 24,
+         new BitmapText({
+            text: element.atomicMass,
+            style: { fontFamily: Fonts.SpaceshipIdle, fontSize: 24 },
             tint: this._tint,
          }),
       );
@@ -115,7 +115,7 @@ export class ElementCard extends Container {
       this._content.visible = !!permanent || !!thisRun;
    }
 
-   destroy(options?: IDestroyOptions | boolean): void {
+   destroy(options?: DestroyOptions): void {
       super.destroy(options);
    }
 

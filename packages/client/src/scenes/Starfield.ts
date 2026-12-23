@@ -1,5 +1,5 @@
 import { RingBuffer } from "@project/shared/src/utils/RingBuffer";
-import { BitmapText, Container, Geometry, type IDestroyOptions, Mesh, Shader } from "pixi.js";
+import { BitmapText, Container, type DestroyOptions, Mesh, MeshGeometry, Shader, UniformGroup } from "pixi.js";
 import { Fonts } from "../assets";
 import { GameOptionUpdated } from "../game/Events";
 import { getVersion } from "../game/Version";
@@ -8,29 +8,36 @@ import vert from "./shader.vert?raw";
 import frag from "./starfield.frag?raw";
 
 export class Starfield extends Container {
-   private quad: Mesh<Shader>;
+   private quad: Mesh<MeshGeometry, Shader>;
    private fps: RingBuffer<number>;
    private watermark: BitmapText;
    private version: string;
-   private shader: Shader;
+   private uniforms = new UniformGroup({
+      iTime: { value: Math.random() * 1_000_000, type: "f32" },
+      iResolution: { value: new Float32Array(3), type: "vec3<f32>" },
+      iStrength: { value: 1, type: "f32" },
+   });
 
    constructor() {
       super();
-      const app = G.pixi;
-      const quadGeometry = new Geometry()
-         .addAttribute("aVertexPosition", [-100, -100, 100, -100, 100, 100, -100, 100], 2)
-         .addAttribute("aUvs", [0, 0, 1, 0, 1, 1, 0, 1], 2)
-         .addIndex([0, 1, 2, 0, 2, 3]);
-      this.shader = Shader.from(vert, frag, {
-         iTime: Math.random() * 1_000_000,
-         iResolution: [app.renderer.width, app.renderer.height, 1],
-         iStrength: 1,
+      const geometry = new MeshGeometry({
+         positions: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]),
+         uvs: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]),
+         indices: new Uint32Array([0, 1, 2, 0, 2, 3]),
       });
-      this.quad = this.addChild(new Mesh(quadGeometry, this.shader));
+      const shader = Shader.from({
+         gl: { vertex: vert, fragment: frag },
+         resources: { starfield: this.uniforms },
+      });
+      this.quad = this.addChild(new Mesh({ geometry, shader }));
 
       this.version = getVersion();
       this.watermark = G.scene.overlay.addChild(
-         new BitmapText("", { fontName: Fonts.SpaceshipIdle, fontSize: 12, tint: 0x999999, align: "right" }),
+         new BitmapText({
+            text: "",
+            style: { fontFamily: Fonts.SpaceshipIdle, fontSize: 12, align: "right" },
+            tint: 0x999999,
+         }),
       );
       this.watermark.anchor.set(1, 1);
       this.fps = new RingBuffer<number>(120);
@@ -41,27 +48,25 @@ export class Starfield extends Container {
    }
 
    public updateNebulaStrength(): void {
-      this.shader.uniforms.iStrength = G.save.options.nebulaStrength;
+      this.uniforms.uniforms.iStrength = G.save.options.nebulaStrength;
    }
 
    onResize() {
       const app = G.pixi;
-      this.quad.shader.uniforms.iResolution = [app.renderer.width, app.renderer.height, 1];
-      this.quad.width = app.renderer.width;
-      this.quad.height = app.renderer.height;
-      this.quad.x = app.renderer.width / 2;
-      this.quad.y = app.renderer.height / 2;
+      // The shader works with physical pixels, unlike `app.screen`
+      this.uniforms.uniforms.iResolution = new Float32Array([app.canvas.width, app.canvas.height, 1]);
+      this.quad.setSize(app.screen.width, app.screen.height);
       this.watermark.position.set(app.screen.width - 10, app.screen.height - 10);
    }
 
-   override destroy(options?: IDestroyOptions | boolean): void {
+   override destroy(options?: DestroyOptions): void {
       super.destroy(options);
    }
 
    public update(): void {
       this.fps.push(G.pixi.ticker.FPS);
       this.watermark.text = `TICK: ${G.save.data.tick}    FPS: ${Math.round(this.fps.reduce(sum, 0) / this.fps.size)}    VERSION: ${this.version}    ${navigator.onLine ? "ONLINE" : "OFFLINE"}`;
-      this.shader.uniforms.iTime += G.pixi.ticker.elapsedMS / 1000;
+      this.uniforms.uniforms.iTime += G.pixi.ticker.elapsedMS / 1000;
    }
 }
 

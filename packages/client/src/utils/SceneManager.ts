@@ -78,11 +78,11 @@ export class SceneManager {
       context.app.renderer.on("resize", (width: number, height: number) => {
          this.currentScene?.onResize(width, height);
       });
-      context.app.stage.name = "Stage";
+      context.app.stage.label = "Stage";
       this.root = context.app.stage.addChild(new Container());
-      this.root.name = "SceneManager.Root";
+      this.root.label = "SceneManager.Root";
       this.overlay = context.app.stage.addChild(new Container());
-      this.overlay.name = "SceneManager.Overlay";
+      this.overlay.label = "SceneManager.Overlay";
    }
 
    public getContext(): ISceneContext {
@@ -157,6 +157,6 @@ export class SceneManager {
 export function destroyAllChildren(co: Container): void {
    const removed = co.removeChildren();
    for (let i = 0; i < removed.length; ++i) {
-      removed[i].destroy({ children: true, texture: false, baseTexture: false });
+      removed[i].destroy({ children: true, texture: false, textureSource: false });
    }
 }

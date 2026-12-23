@@ -12,14 +12,7 @@ import {
 } from "@project/shared/src/utils/Helper";
 import { ObjectPool } from "@project/shared/src/utils/ObjectPool";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
-import {
-   type ColorSource,
-   Container,
-   type FederatedPointerEvent,
-   ParticleContainer,
-   Sprite,
-   TilingSprite,
-} from "pixi.js";
+import { type ColorSource, Container, type FederatedPointerEvent, Sprite, TilingSprite } from "pixi.js";
 import { Fonts } from "../assets";
 import { Config } from "../game/Config";
 import { AbilityTiming, abilityTarget } from "../game/definitions/Ability";
@@ -163,19 +156,13 @@ export class ShipScene extends Scene {
 
       this._grid = this.viewport.addChild(new Container());
       this._tileContainer = this.viewport.addChild(new Container());
-      this._projectileContainer = this.viewport.addChild(
-         new ParticleContainer(10000, {
-            position: true,
-            rotation: true,
-            alpha: true,
-         }),
-      );
-      this.viewport.addChild(new TilingSprite(textures.get("Misc/Frame")!, width, height)).alpha = 0.15;
+      this._projectileContainer = this.viewport.addChild(new Container());
+      this.viewport.addChild(new TilingSprite({ texture: textures.get("Misc/Frame")!, width, height, alpha: 0.15 }));
       this._targetIndicator = this.viewport.addChild(new Sprite(G.textures.get("Misc/TargetIndicator")));
       this._targetIndicator.anchor.set(0.5, 0.5);
       this._targetIndicator.tint = 0xe74c3c;
       this._targetIndicator.visible = false;
-      this._targetIndicator.name = "TargetIndicator";
+      this._targetIndicator.label = "TargetIndicator";
 
       RequestFloater.on(({ tile, amount }) => {
          if (hasFlag(G.save.options.flag, GameOptionFlag.HideXPText)) {
@@ -270,10 +257,10 @@ export class ShipScene extends Scene {
 
       this._tileVisuals.forEach((visual, tile) => {
          if (!rt.left.tiles.has(tile) && !rt.right.tiles.has(tile)) {
-            visual.destroy({ children: true, baseTexture: false });
+            visual.destroy({ children: true });
             this._tileVisuals.delete(tile);
             if ((dt > 0 && rt.battleType !== BattleType.Peace) || isEnemy(tile)) {
-               this.explode(tileToPosCenter(tile), visual.tint);
+               this.explode(tileToPosCenter(tile), visual.spriteTint);
             }
          }
       });
@@ -283,7 +270,7 @@ export class ShipScene extends Scene {
 
       this._projectileVisuals.forEach((visual, id) => {
          if (!rt.leftProjectiles.has(id) && !rt.rightProjectiles.has(id)) {
-            visual.destroy({ children: true, baseTexture: false });
+            visual.destroy({ children: true });
             this._projectileVisuals.delete(id);
          }
       });
@@ -325,7 +312,7 @@ export class ShipScene extends Scene {
          let visual = this._tileVisuals.get(tile);
          if (visual && visual.data !== data) {
             this._tileVisuals.delete(tile);
-            visual.destroy({ children: true, baseTexture: false });
+            visual.destroy({ children: true });
             visual = undefined;
          }
          if (!visual) {

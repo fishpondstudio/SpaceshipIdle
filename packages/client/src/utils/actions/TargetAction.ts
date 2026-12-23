@@ -1,5 +1,4 @@
-import type { IPoint, IPointData } from "pixi.js";
-import { DisplayObject } from "pixi.js";
+import { Container, type PointData } from "pixi.js";
 import { Action } from "./Action";
 import type { EasingFunction } from "./Easing";
 import { Easing } from "./Easing";
@@ -21,7 +20,7 @@ export class TargetAction<T extends Record<string, any>> extends Action {
    }
 
    tick(delta: number): boolean {
-      if (!this.target || (this.target instanceof DisplayObject && (this.target.destroyed || !this.target.parent))) {
+      if (!this.target || (this.target instanceof Container && (this.target.destroyed || !this.target.parent))) {
          return true;
       }
       let key: keyof T;
@@ -42,10 +41,10 @@ export class TargetAction<T extends Record<string, any>> extends Action {
       for (key in this.targetValue) {
          const value = this.targetValue[key] as any;
          if (isPointLike(value)) {
-            const target = value as IPointData;
-            const initial = this.initialValue[key] as IPointData;
-            (this.target[key] as IPointData).x = initial.x + (target.x - initial.x) * factor;
-            (this.target[key] as IPointData).y = initial.y + (target.y - initial.y) * factor;
+            const target = value as PointData;
+            const initial = this.initialValue[key] as PointData;
+            (this.target[key] as PointData).x = initial.x + (target.x - initial.x) * factor;
+            (this.target[key] as PointData).y = initial.y + (target.y - initial.y) * factor;
          } else {
             this.target[key] = ((this.initialValue[key] as number) +
                ((value as number) - (this.initialValue[key] as number)) * factor) as any;
@@ -65,6 +64,6 @@ export class TargetAction<T extends Record<string, any>> extends Action {
    }
 }
 
-function isPointLike(value: any): value is IPoint {
+function isPointLike(value: any): value is PointData {
    return typeof value === "object" && "x" in value && "y" in value;
 }

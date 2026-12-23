@@ -1,6 +1,6 @@
 import { clamp, formatNumber, hasFlag, lookAt, type Tile, type ValueOf } from "@project/shared/src/utils/Helper";
 import type { Disposable } from "@project/shared/src/utils/TypedEvent";
-import { BitmapText, type ColorSource, Container, type IDestroyOptions, NineSlicePlane, Sprite } from "pixi.js";
+import { BitmapText, type ColorSource, Container, type DestroyOptions, NineSliceSprite, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
 import { GameOptionUpdated, GameStateUpdated } from "../game/Events";
 import { GameOptionFlag } from "../game/GameOption";
@@ -29,8 +29,8 @@ const SpriteSize = 75;
 export class TileVisual extends Container {
    private _sprite: Sprite;
    private _transform = { x: 0, y: 0, rotation: 0 };
-   private _healthBar: NineSlicePlane;
-   private _healthBarDamage: NineSlicePlane;
+   private _healthBar: NineSliceSprite;
+   private _healthBarDamage: NineSliceSprite;
    private _floaterValue = 0;
    private _damageValue = 0;
    private _floaterTimer = 0;
@@ -38,12 +38,12 @@ export class TileVisual extends Container {
    private _bottomRightText: BitmapText;
    private _bottomLeftSprite: Sprite;
    private _isWorking = false;
-   private _healthBarBg: Sprite;
+   private _healthBarContainer: Container;
    private _background: Sprite;
    private _buff: BitmapText;
    private _debuff: BitmapText;
 
-   private progressIndicator: NineSlicePlane;
+   private progressIndicator: NineSliceSprite;
    private _fireAction: Action | undefined;
 
    constructor(
@@ -61,7 +61,15 @@ export class TileVisual extends Container {
       this._background.position.set(-GridSize / 2, -GridSize / 2);
       this._background.alpha = AlphaNormal;
 
-      this.progressIndicator = this.addChild(new NineSlicePlane(G.textures.get("Misc/FrameFill")!, 8, 8, 8, 8));
+      this.progressIndicator = this.addChild(
+         new NineSliceSprite({
+            texture: G.textures.get("Misc/FrameFill")!,
+            leftWidth: 8,
+            topHeight: 8,
+            rightWidth: 8,
+            bottomHeight: 8,
+         }),
+      );
       this.progressIndicator.tint = 0xffffff;
       this.progressIndicator.alpha = 0.2;
       this.progressIndicator.position.set(
@@ -78,27 +86,33 @@ export class TileVisual extends Container {
 
       this._sprite.rotation += hasFlag(flag, TileVisualFlag.FlipHorizontal) ? Math.PI * 1.5 : Math.PI * 0.5;
 
-      this._healthBarBg = this.addChild(new Sprite(G.textures.get("Misc/HealthBar")));
-      this._healthBarBg.tint = 0x000000;
-      this._healthBarBg.alpha = 0.7;
-      this._healthBarBg.anchor.set(0, 0);
-      this._healthBarBg.position.set(-40, -41);
-      this._healthBarBg.width = 80;
+      const healthBarOptions = {
+         texture: G.textures.get("Misc/HealthBar")!,
+         leftWidth: 4,
+         topHeight: 0,
+         rightWidth: 4,
+         bottomHeight: 0,
+      };
+      this._healthBarContainer = this.addChild(new Container());
+      this._healthBarContainer.alpha = 0.7;
+      this._healthBarContainer.position.set(-40, -41);
 
-      this._healthBarDamage = this._healthBarBg.addChild(
-         new NineSlicePlane(G.textures.get("Misc/HealthBar")!, 4, 0, 4, 0),
-      );
+      const healthBarBg = this._healthBarContainer.addChild(new Sprite(healthBarOptions.texture));
+      healthBarBg.tint = 0x000000;
+      healthBarBg.width = 80;
+
+      this._healthBarDamage = this._healthBarContainer.addChild(new NineSliceSprite(healthBarOptions));
       this._healthBarDamage.width = 80;
       this._healthBarDamage.tint = 0xffeaa7;
 
-      this._healthBar = this._healthBarBg.addChild(new NineSlicePlane(G.textures.get("Misc/HealthBar")!, 4, 0, 4, 0));
+      this._healthBar = this._healthBarContainer.addChild(new NineSliceSprite(healthBarOptions));
       this._healthBar.width = 80;
       this._healthBar.tint = isEnemy(this._tile) ? 0xe74c3c : 0x2ecc71;
 
       this._buff = this.addChild(
-         new BitmapText("", {
-            fontName: Fonts.SpaceshipIdleBold,
-            fontSize: 18,
+         new BitmapText({
+            text: "",
+            style: { fontFamily: Fonts.SpaceshipIdleBold, fontSize: 18 },
             tint: 0x7bed9f,
          }),
       );
@@ -107,9 +121,9 @@ export class TileVisual extends Container {
       this._buff.visible = false;
 
       this._debuff = this.addChild(
-         new BitmapText("", {
-            fontName: Fonts.SpaceshipIdleBold,
-            fontSize: 18,
+         new BitmapText({
+            text: "",
+            style: { fontFamily: Fonts.SpaceshipIdleBold, fontSize: 18 },
             tint: 0xff7675,
          }),
       );
@@ -118,9 +132,9 @@ export class TileVisual extends Container {
       this._debuff.visible = false;
 
       this._bottomRightText = this.addChild(
-         new BitmapText(this.levelLabel, {
-            fontName: Fonts.SpaceshipIdleBold,
-            fontSize: 18,
+         new BitmapText({
+            text: this.levelLabel,
+            style: { fontFamily: Fonts.SpaceshipIdleBold, fontSize: 18 },
             tint: 0xffffff,
          }),
       );
@@ -138,8 +152,7 @@ export class TileVisual extends Container {
       this._disposables.push(GameStateUpdated.on(this.onGameStateUpdated.bind(this)));
 
       if (hasFlag(flag, TileVisualFlag.Static)) {
-         this._healthBarBg.visible = false;
-         this._healthBar.visible = false;
+         this._healthBarContainer.visible = false;
          this._background.visible = false;
       } else {
          this.alpha = 0;
@@ -147,7 +160,7 @@ export class TileVisual extends Container {
       }
    }
 
-   override destroy(options?: IDestroyOptions | boolean): void {
+   override destroy(options?: DestroyOptions): void {
       this._disposables.forEach((d) => {
          d.dispose();
       });
@@ -161,7 +174,7 @@ export class TileVisual extends Container {
 
    private onGameOptionUpdated(): void {}
 
-   public get tint(): ColorSource {
+   public get spriteTint(): ColorSource {
       return this._sprite.tint;
    }
 

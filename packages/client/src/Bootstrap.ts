@@ -1,6 +1,6 @@
 import { forEach, setFlag, sizeOf } from "@project/shared/src/utils/Helper";
 import * as Sentry from "@sentry/browser";
-import { Assets, BitmapFont, SCALE_MODES, type Spritesheet, type TextStyleFontWeight, type Texture } from "pixi.js";
+import { Assets, BitmapFontManager, type Spritesheet, type TextStyleFontWeight, type Texture } from "pixi.js";
 import { FontFaces, Fonts } from "./assets";
 import { checkBuildingTextures } from "./CheckBuildingTextures";
 import { startGameLoop } from "./GameLoop";
@@ -36,28 +36,24 @@ export async function bootstrap(): Promise<void> {
    console.timeEnd("Load Assets");
    console.time("Load Font");
    FontFaces.forEach((f) => {
-      BitmapFont.from(
-         f.family + (f.weight === "normal" ? "" : "Bold"),
-         Object.assign(
-            {
-               fill: "#ffffff",
-               fontSize: 64,
-               fontFamily: f.family,
-               fontWeight: f.weight as TextStyleFontWeight,
-            },
-            f.family === Fonts.SpaceshipIdle
-               ? {
-                    dropShadow: true,
-                    dropShadowAlpha: 0.75,
-                    dropShadowColor: "#000000",
-                    dropShadowAngle: Math.PI / 6,
-                    dropShadowBlur: 0,
-                    dropShadowDistance: 3,
-                 }
-               : {},
-         ),
-         { chars: BitmapFont.ASCII, resolution: 2, padding: 8 },
-      );
+      const font = BitmapFontManager.install({
+         name: f.family + (f.weight === "normal" ? "" : "Bold"),
+         style: {
+            fill: "#ffffff",
+            fontSize: 64,
+            fontFamily: f.family,
+            fontWeight: f.weight as TextStyleFontWeight,
+            dropShadow:
+               f.family === Fonts.SpaceshipIdle
+                  ? { alpha: 0.75, color: "#000000", angle: Math.PI / 6, blur: 0, distance: 3 }
+                  : false,
+         },
+         chars: BitmapFontManager.ASCII,
+         resolution: 2,
+         padding: 8,
+      });
+      // Text is positioned with a line that is as high as the font size, but Pixi adds extra space
+      Object.assign(font, { lineHeight: font.baseMeasurementFontSize });
    });
    console.timeEnd("Load Font");
 
@@ -75,7 +71,7 @@ export async function bootstrap(): Promise<void> {
    forEach(pixelBundle.textures, (path, texture) => {
       textures.set(String(path), texture);
       atlasUrl.set(String(path), pixelBundle.data.meta.image!);
-      texture.baseTexture.scaleMode = SCALE_MODES.NEAREST;
+      texture.source.scaleMode = "nearest";
    });
 
    G.textures = textures;

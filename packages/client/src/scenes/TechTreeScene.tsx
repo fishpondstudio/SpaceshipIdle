@@ -1,4 +1,3 @@
-import { LINE_SCALE_MODE, SmoothGraphics } from "@pixi/graphics-smooth";
 import { AABB, type IAABB } from "@project/shared/src/utils/AABB";
 import { equal, forEach, layoutSpaceBetween } from "@project/shared/src/utils/Helper";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
@@ -6,10 +5,10 @@ import {
    type ColorSource,
    Container,
    type FederatedPointerEvent,
-   LINE_CAP,
-   LINE_JOIN,
-   NineSlicePlane,
+   NineSliceSprite,
+   SmoothGraphics,
    Sprite,
+   type StrokeStyle,
 } from "pixi.js";
 import { Fonts } from "../assets";
 import { Config } from "../game/Config";
@@ -38,6 +37,17 @@ const TopMargin = 40;
 const BottomMargin = 40;
 const BottomPadding = 100;
 const Gap = 20;
+
+const ConnectionLine: StrokeStyle = {
+   width: 3,
+   color: 0xffffff,
+   alpha: 0.25,
+   alignment: 0.5,
+   join: "round",
+   cap: "round",
+   pixelLine: true,
+};
+const SelectedConnectionLine: StrokeStyle = { ...ConnectionLine, color: 0xfdcb6e, alpha: 1 };
 
 export class TechTreeScene extends Scene {
    private _graphics: SmoothGraphics;
@@ -98,7 +108,13 @@ export class TechTreeScene extends Scene {
          const x = def.range[0] * ColumnWidth + Gap + leftMargin;
          const y = TopMargin;
          const frame = this._boxContainer.addChild(
-            new NineSlicePlane(G.textures.get("Misc/ClassFrame")!, 90, 90, 90, 90),
+            new NineSliceSprite({
+               texture: G.textures.get("Misc/ClassFrame")!,
+               leftWidth: 90,
+               topHeight: 90,
+               rightWidth: 90,
+               bottomHeight: 90,
+            }),
          );
          frame.position.set(x, y);
          frame.width = (def.range[1] - def.range[0] + 1) * ColumnWidth - Gap;
@@ -110,7 +126,7 @@ export class TechTreeScene extends Scene {
                fontName: Fonts.SpaceshipIdleBold,
                fontSize: 28,
                tint: 0xffffff,
-               letterSpacing: 28,
+               letterSpacing: 12,
             }),
          );
          name.anchor.set(0.5);
@@ -203,15 +219,6 @@ export class TechTreeScene extends Scene {
          if (!from) {
             return;
          }
-         this._graphics.lineStyle({
-            width: 3,
-            color: 0xffffff,
-            alignment: 0.5,
-            join: LINE_JOIN.ROUND,
-            cap: LINE_CAP.ROUND,
-            alpha: 0.25,
-            scaleMode: LINE_SCALE_MODE.NONE,
-         });
          def.requires.forEach((t) => {
             const dep = this._techs.get(t);
             if (!dep) {
@@ -220,6 +227,7 @@ export class TechTreeScene extends Scene {
             this.drawConnection(this._graphics, from, dep);
          });
       });
+      this._graphics.stroke(ConnectionLine);
 
       RefreshTechTree.on(() => this.drawSelected());
 
@@ -261,15 +269,6 @@ export class TechTreeScene extends Scene {
       frame.position.set(box.center.x, box.center.y);
       frame.alpha = 1;
       const to = this._techs.get(tech);
-      this._selectedGraphics.lineStyle({
-         width: 3,
-         color: 0xfdcb6e,
-         alignment: 0.5,
-         join: LINE_JOIN.ROUND,
-         cap: LINE_CAP.ROUND,
-         alpha: 1,
-         scaleMode: LINE_SCALE_MODE.NONE,
-      });
       if (drawConnection) {
          Config.Tech[tech].requires.forEach((r) => {
             const from = this._techs.get(r);
@@ -277,6 +276,7 @@ export class TechTreeScene extends Scene {
                this.drawConnection(this._selectedGraphics, from, to);
             }
          });
+         this._selectedGraphics.stroke(SelectedConnectionLine);
       }
    }
 
