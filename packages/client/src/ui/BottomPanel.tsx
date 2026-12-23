@@ -32,7 +32,7 @@ import { ShipScene } from "../scenes/ShipScene";
 import { TechTreeScene } from "../scenes/TechTreeScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { OnSceneSwitched } from "../utils/SceneManager";
 import { Scenes } from "../utils/Scenes";
 import { showModal } from "../utils/ToggleModal";
@@ -78,7 +78,7 @@ function SpeedSwitcher({ speed }: { speed: number }): React.ReactNode {
                }, 1000);
             }}
          >
-            {t(L.ReturnToSpaceship)}
+            {$t(L.ReturnToSpaceship)}
          </button>
       );
    }
@@ -171,7 +171,7 @@ function Tutorial(): React.ReactNode {
                   children: <TutorialProgressModal />,
                   size: "lg",
                   dismiss: true,
-                  title: t(L.TutorialProgress),
+                  title: $t(L.TutorialProgress),
                });
             }}
          >
@@ -242,7 +242,7 @@ function SceneSwitcher(): React.ReactNode {
             data={[
                {
                   label: (
-                     <FloatingTip position="top" label={t(L.TabSpaceship)}>
+                     <FloatingTip position="top" label={$t(L.TabSpaceship)}>
                         <TextureComp name="Others/Spaceship24" />
                      </FloatingTip>
                   ),
@@ -254,7 +254,7 @@ function SceneSwitcher(): React.ReactNode {
                },
                {
                   label: (
-                     <FloatingTip position="top" label={t(L.TabResearch)}>
+                     <FloatingTip position="top" label={$t(L.TabResearch)}>
                         <TextureComp id={ResearchTabElementId} name="Others/Research24" />
                      </FloatingTip>
                   ),
@@ -290,7 +290,7 @@ function DirectiveTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasSelectableDirectives(G.save.state)) {
       return (
-         <FloatingTip position="top" label={t(L.YouCanIssueDirectivesTooltip)}>
+         <FloatingTip position="top" label={$t(L.YouCanIssueDirectivesTooltip)}>
             <Indicator color="red" processing>
                <TextureComp name="Others/Directive24" />
             </Indicator>
@@ -298,7 +298,7 @@ function DirectiveTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={t(L.TabDirective)}>
+      <FloatingTip position="top" label={$t(L.TabDirective)}>
          <TextureComp name="Others/Directive24" />
       </FloatingTip>
    );
@@ -313,16 +313,16 @@ function GalaxyTabLabel(): React.ReactNode {
 
    const tooltip: string[] = [];
    if (hasAvailableFriendship(G.save) && victoryPoint >= warmongerPenalty + backstabberPenalty + FriendshipBaseCost) {
-      tooltip.push(t(L.YouHaveAvailableFriendshipTooltip));
+      tooltip.push($t(L.YouHaveAvailableFriendshipTooltip));
    }
    if (hasAvailablePirates(G.save.data.galaxy) && victoryPoint >= warmongerPenalty) {
-      tooltip.push(t(L.YouHaveAvailablePiratesTooltip));
+      tooltip.push($t(L.YouHaveAvailablePiratesTooltip));
    }
    if (canClaimAnyConquestReward(G.save.data.galaxy)) {
-      tooltip.push(t(L.YouHaveAvailableConquestRewardTooltip));
+      tooltip.push($t(L.YouHaveAvailableConquestRewardTooltip));
    }
    if (canExploreAnyPlanet(G.save.data.galaxy)) {
-      tooltip.push(t(L.YouCanExploreANewStarSystemTooltip));
+      tooltip.push($t(L.YouCanExploreANewStarSystemTooltip));
    }
 
    if (tooltip.length > 0) {
@@ -342,7 +342,7 @@ function GalaxyTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={t(L.TabGalaxy)}>
+      <FloatingTip position="top" label={$t(L.TabGalaxy)}>
          <TextureComp id={GalaxyTabElementId} name="Others/Galaxy24" />
       </FloatingTip>
    );
@@ -352,7 +352,7 @@ function CatalystTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasCatalystToChoose(G.save, G.runtime)) {
       return (
-         <FloatingTip position="top" label={t(L.YouHaveCatalystToChooseTooltip)}>
+         <FloatingTip position="top" label={$t(L.YouHaveCatalystToChooseTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={CatalystTabElementId} name="Others/Catalyst24" />
             </Indicator>
@@ -360,7 +360,7 @@ function CatalystTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={t(L.TabCatalyst)}>
+      <FloatingTip position="top" label={$t(L.TabCatalyst)}>
          <TextureComp id={CatalystTabElementId} name="Others/Catalyst24" />
       </FloatingTip>
    );
@@ -370,7 +370,7 @@ function ElementTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasUnassignedElements(G.save.state)) {
       return (
-         <FloatingTip position="top" label={t(L.YouHaveUnassignedElementTooltip)}>
+         <FloatingTip position="top" label={$t(L.YouHaveUnassignedElementTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={ElementTabElementId} name="Others/Element24" />
             </Indicator>
@@ -379,7 +379,7 @@ function ElementTabLabel(): React.ReactNode {
    }
    if (hasUpgradeableElements(G.save.state)) {
       return (
-         <FloatingTip position="top" label={t(L.YouHaveUpgradeableElementTooltip)}>
+         <FloatingTip position="top" label={$t(L.YouHaveUpgradeableElementTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={ElementTabElementId} name="Others/Element24" />
             </Indicator>
@@ -387,7 +387,7 @@ function ElementTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={t(L.TabElement)}>
+      <FloatingTip position="top" label={$t(L.TabElement)}>
          <TextureComp name="Others/Element24" />
       </FloatingTip>
    );
@@ -397,7 +397,7 @@ function AddonTabLabel(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    if (hasUnequippedAddon(G.save.state)) {
       return (
-         <FloatingTip position="top" label={t(L.YouHaveUnequippedAddonTooltip)}>
+         <FloatingTip position="top" label={$t(L.YouHaveUnequippedAddonTooltip)}>
             <Indicator color="red" processing>
                <TextureComp id={AddonTabElementId} name="Others/Addon24" />
             </Indicator>
@@ -405,7 +405,7 @@ function AddonTabLabel(): React.ReactNode {
       );
    }
    return (
-      <FloatingTip position="top" label={t(L.TabAddon)}>
+      <FloatingTip position="top" label={$t(L.TabAddon)}>
          <TextureComp id={AddonTabElementId} name="Others/Addon24" />
       </FloatingTip>
    );

@@ -1,5 +1,5 @@
 import type { TypedEvent } from "@project/shared/src/utils/TypedEvent";
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
 
 export function makeObservableHook<T, K>(event: TypedEvent<T>, getter: (param: K) => T) {
    return function observe(param: K): T {
@@ -33,5 +33,31 @@ export function refreshOnTypedEvent<T>(event: TypedEvent<T>): number {
          event.off(update);
       };
    }, [event]);
+   return handle;
+}
+
+export function refreshOnTypedEventWhen<T>(
+   event: TypedEvent<T>,
+   dependenciesFunc: () => unknown[],
+   log = false,
+): number {
+   const [handle, update] = useReducer(reducer, 0);
+   const deps = useRef(dependenciesFunc());
+   useEffect(() => {
+      const checkChanges = () => {
+         const newDeps = dependenciesFunc();
+         if (newDeps.length !== deps.current.length || newDeps.some((dep, i) => !Object.is(dep, deps.current[i]))) {
+            if (log) {
+               console.warn("refreshOnTypedEventWhen:", deps.current, newDeps);
+            }
+            update();
+         }
+         deps.current = newDeps;
+      };
+      event.on(checkChanges);
+      return () => {
+         event.off(checkChanges);
+      };
+   }, [event, dependenciesFunc, log]);
    return handle;
 }

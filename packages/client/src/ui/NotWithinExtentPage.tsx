@@ -1,9 +1,9 @@
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { SidebarComp } from "./components/SidebarComp";
 
 export function NotWithinExtentPage(): React.ReactNode {
    return (
-      <SidebarComp title={t(L.Build)}>
+      <SidebarComp title={$t(L.Build)}>
          <div className="m10">
             <div
                className="p10 row text-red text-sm mb10"
@@ -13,7 +13,7 @@ export function NotWithinExtentPage(): React.ReactNode {
                }}
             >
                <div className="mi lg">error</div>
-               <div className="f1">{t(L.NotWithinExtent)}</div>
+               <div className="f1">{$t(L.NotWithinExtent)}</div>
             </div>
          </div>
       </SidebarComp>

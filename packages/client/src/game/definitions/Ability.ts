@@ -1,5 +1,5 @@
 import { clamp, createTile, hasFlag, type Tile, tileToPoint, type ValueOf } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import { getDamagePerFire } from "../logic/BuildingLogic";
 import type { Multipliers } from "../logic/IMultiplier";
@@ -16,13 +16,13 @@ export const AbilityTiming = {
 } as const;
 
 export const AbilityTimingLabel: Record<AbilityTiming, () => string> = {
-   [AbilityTiming.OnFire]: () => t(L.AbilityTimingOnFire),
-   [AbilityTiming.OnHit]: () => t(L.AbilityTimingOnHit),
+   [AbilityTiming.OnFire]: () => $t(L.AbilityTimingOnFire),
+   [AbilityTiming.OnHit]: () => $t(L.AbilityTimingOnHit),
 };
 
 export const AbilityTargetLabel: Record<AbilityTiming, () => string> = {
-   [AbilityTiming.OnFire]: () => t(L.AbilityTargetOnFire),
-   [AbilityTiming.OnHit]: () => t(L.AbilityTargetOnHit),
+   [AbilityTiming.OnFire]: () => $t(L.AbilityTargetOnFire),
+   [AbilityTiming.OnHit]: () => $t(L.AbilityTargetOnHit),
 };
 
 export type AbilityTiming = ValueOf<typeof AbilityTiming>;
@@ -36,19 +36,19 @@ export const AbilityFlag = {
 export type AbilityFlag = ValueOf<typeof AbilityFlag>;
 
 export const AbilityRangeLabel: Record<AbilityRange, () => string> = {
-   [AbilityRange.Single]: () => t(L.AbilityRangeSingle),
-   [AbilityRange.Adjacent]: () => t(L.AbilityRangeAdjacent),
-   [AbilityRange.Front]: () => t(L.AbilityRangeFront),
-   [AbilityRange.FrontTrio]: () => t(L.AbilityRangeFrontTrio),
-   [AbilityRange.Rear]: () => t(L.AbilityRangeRear),
-   [AbilityRange.RearTrio]: () => t(L.AbilityRangeRearTrio),
-   [AbilityRange.FrontAndRear]: () => t(L.AbilityRangeFrontAndRear),
-   [AbilityRange.Flanks]: () => t(L.AbilityRangeFlanks),
-   [AbilityRange.Range1]: () => t(L.AbilityRangeRange1),
-   [AbilityRange.Range2]: () => t(L.AbilityRangeRange2),
-   [AbilityRange.Range3]: () => t(L.AbilityRangeRange3),
-   [AbilityRange.Row]: () => t(L.AbilityRangeRow),
-   [AbilityRange.Column]: () => t(L.AbilityRangeColumn),
+   [AbilityRange.Single]: () => $t(L.AbilityRangeSingle),
+   [AbilityRange.Adjacent]: () => $t(L.AbilityRangeAdjacent),
+   [AbilityRange.Front]: () => $t(L.AbilityRangeFront),
+   [AbilityRange.FrontTrio]: () => $t(L.AbilityRangeFrontTrio),
+   [AbilityRange.Rear]: () => $t(L.AbilityRangeRear),
+   [AbilityRange.RearTrio]: () => $t(L.AbilityRangeRearTrio),
+   [AbilityRange.FrontAndRear]: () => $t(L.AbilityRangeFrontAndRear),
+   [AbilityRange.Flanks]: () => $t(L.AbilityRangeFlanks),
+   [AbilityRange.Range1]: () => $t(L.AbilityRangeRange1),
+   [AbilityRange.Range2]: () => $t(L.AbilityRangeRange2),
+   [AbilityRange.Range3]: () => $t(L.AbilityRangeRange3),
+   [AbilityRange.Row]: () => $t(L.AbilityRangeRow),
+   [AbilityRange.Column]: () => $t(L.AbilityRangeColumn),
 };
 
 export const AbilityRangeTexture: Partial<Record<AbilityRange, string>> = {

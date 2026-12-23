@@ -4,7 +4,7 @@ import { GameStateUpdated } from "../game/GameState";
 import { canSpendResource, refundResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { ResourceListComp } from "./components/ResourceListComp";
@@ -19,13 +19,13 @@ export function AugmentPage(): React.ReactNode {
          title={
             <div className="row g5">
                <TextureComp name="Others/Propeller" />
-               <div className="f1">{t(L.Augment)}</div>
+               <div className="f1">{$t(L.Augment)}</div>
             </div>
          }
       >
          <div className="panel m10 row">
             <TextureComp name="Others/Quantum24" />
-            <div>{t(L.Quantum)}</div>
+            <div>{$t(L.Quantum)}</div>
             <div className="f1" />
             <div>{resourceOf("Quantum", G.save.state.resources).current}</div>
          </div>
@@ -51,7 +51,7 @@ export function AugmentPage(): React.ReactNode {
                         <div className="divider dashed mx-10 my10" />
                         <div className="row">
                            <FloatingTip label={Augments[augment].desc(level, G.runtime)}>
-                              <div className="f1">{t(L.LevelX, level)}</div>
+                              <div className="f1">{$t(L.Level$1, level)}</div>
                            </FloatingTip>
                            <button
                               disabled={!canSpendResource("Quantum", upgradeCost, G.save.state.resources)}
@@ -70,10 +70,10 @@ export function AugmentPage(): React.ReactNode {
                                  w={300}
                                  label={
                                     <>
-                                       {t(L.LevelXWillHaveTheFollowingEffect, level + 1)}
+                                       {$t(L.Level$1WillHaveTheFollowingEffect, level + 1)}
                                        <div className="text-space">{Augments[augment].desc(level + 1, G.runtime)}</div>
                                        <div className="h10" />
-                                       {t(L.AndConsumeTheFollowingResources)}
+                                       {$t(L.AndConsumeTheFollowingResources)}
                                        <div className="h5" />
                                        <div className="flex-table mx-10">
                                           <ResourceListComp res={{ Quantum: -upgradeCost }} />
@@ -81,7 +81,7 @@ export function AugmentPage(): React.ReactNode {
                                     </>
                                  }
                               >
-                                 <div>{t(L.Upgrade)}</div>
+                                 <div>{$t(L.Upgrade)}</div>
                               </FloatingTip>
                            </button>
                            <button
@@ -103,9 +103,9 @@ export function AugmentPage(): React.ReactNode {
                               <FloatingTip
                                  label={
                                     <>
-                                       {html(t(L.ResettingToLevel0AndRefundAllTheQuantum, totalCost))}
+                                       {html($t(L.ResettingToLevel0AndRefundAllTheQuantum$1, totalCost))}
                                        <div className="h10" />
-                                       {t(L.AndConsumeTheFollowingResources)}
+                                       {$t(L.AndConsumeTheFollowingResources)}
                                        <div className="h5" />
                                        <div className="flex-table mx-10">
                                           <ResourceListComp res={{ VictoryPoint: -level }} />
@@ -114,15 +114,15 @@ export function AugmentPage(): React.ReactNode {
                                  }
                                  w={300}
                               >
-                                 <div>{t(L.Reset)}</div>
+                                 <div>{$t(L.Reset)}</div>
                               </FloatingTip>
                            </button>
                         </div>
                      </>
                   ) : (
-                     <FloatingTip label={html(t(L.UnlockAugmentTooltipHTML, starSystem.name))}>
+                     <FloatingTip label={html($t(L.UnlockAugmentTooltipHTML$1, starSystem.name))}>
                         <div className="row text-dimmed">
-                           <div>{t(L.UnlockWhenDiscoverX, starSystem.name)}</div>
+                           <div>{$t(L.UnlockWhenDiscover$1, starSystem.name)}</div>
                            <div className="f1" />
                            <div className="mi">lock</div>
                         </div>

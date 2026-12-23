@@ -8,7 +8,7 @@ import { getBuildingCost, getNextLevel, getTotalBuildingCost, upgradeMax } from 
 import { canSpendResource, refundResource, trySpendResource } from "../../game/logic/ResourceLogic";
 import { isShipConnected } from "../../game/logic/ShipLogic";
 import { G } from "../../utils/Global";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { useShortcut } from "../../utils/ShortcutHook";
 import type { ITileWithGameState } from "../ITileWithGameState";
 import { playClick, playError } from "../Sound";
@@ -91,8 +91,8 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
    return (
       <>
          <div className="title">
-            <div className="f1">{t(L.Upgrade)}</div>
-            <div>{t(L.LevelX, data.level)}</div>
+            <div className="f1">{$t(L.Upgrade)}</div>
+            <div>{$t(L.Level$1, data.level)}</div>
          </div>
          <div className="divider my10" />
          <div className="row mx10">
@@ -124,7 +124,7 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                disabled={!canSpendResource("XP", getBuildingCost(data.type, data.level + 1), G.save.state.resources)}
                onClick={upgradeMaxCached}
             >
-               {t(L.UpgradeMax)}
+               {$t(L.UpgradeMax)}
             </button>
          </div>
          <div className="h10" />
@@ -146,7 +146,7 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                   w={300}
                   label={
                      <>
-                        {canRecycle ? null : <div className="text-red mb5">{t(L.CannotRecycle)}</div>}
+                        {canRecycle ? null : <div className="text-red mb5">{$t(L.CannotRecycle)}</div>}
                         <ResourceListComp res={{ XP: getTotalBuildingCost(data.type, data.level, 0) }} />
                      </>
                   }
@@ -156,7 +156,7 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             </button>
          </div>
          <div className="divider my10" />
-         <div className="title">{t(L.Addon)}</div>
+         <div className="title">{$t(L.Addon)}</div>
          <div className="divider my10" />
          <div className="row mx10">
             {addon ? (
@@ -168,9 +168,9 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                   <div className="f1" />
                </>
             ) : hasUnequippedAddon(G.save.state) ? (
-               <div className="f1 text-green">{t(L.EquippableAddons)}</div>
+               <div className="f1 text-green">{$t(L.EquippableAddons)}</div>
             ) : (
-               <div className="f1 text-dimmed">{t(L.NoEquippedAddon)}</div>
+               <div className="f1 text-dimmed">{$t(L.NoEquippedAddon)}</div>
             )}
             <Popover width={350} position="bottom-end" shadow="md" classNames={{ dropdown: "col stretch p0" }}>
                <Popover.Target>
@@ -194,7 +194,7 @@ export function UpgradeComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                            </Fragment>
                         );
                      })}
-                     {G.save.state.addons.size === 0 ? <div className="p10">{t(L.NoAvailableAddons)}</div> : null}
+                     {G.save.state.addons.size === 0 ? <div className="p10">{$t(L.NoAvailableAddons)}</div> : null}
                   </ScrollArea.Autosize>
                </Popover.Dropdown>
             </Popover>
@@ -217,12 +217,12 @@ function AddonOpButton({ addon, me }: { addon: Addon; me: Tile }): React.ReactNo
                GameStateUpdated.emit();
             }}
          >
-            {t(L.Unequip)}
+            {$t(L.Unequip)}
          </button>
       );
    }
    return (
-      <FloatingTip disabled={!inv.tile} label={html(t(L.AlreadyEquippedTooltipHTML))}>
+      <FloatingTip disabled={!inv.tile} label={html($t(L.AlreadyEquippedTooltipHTML))}>
          <button
             className="btn row text-sm"
             onClick={() => {
@@ -235,7 +235,7 @@ function AddonOpButton({ addon, me }: { addon: Addon; me: Tile }): React.ReactNo
                GameStateUpdated.emit();
             }}
          >
-            <div>{inv.tile ? t(L.Reequip) : t(L.Equip)}</div>
+            <div>{inv.tile ? $t(L.Reequip) : $t(L.Equip)}</div>
          </button>
       </FloatingTip>
    );

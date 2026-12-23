@@ -4,6 +4,7 @@ import type { Application, Texture } from "pixi.js";
 import type { SaveGame } from "../game/GameState";
 import { Languages } from "../game/Languages";
 import type { Runtime } from "../game/logic/Runtime";
+import { EN } from "../languages/en";
 import type { Starfield } from "../scenes/Starfield";
 import { L } from "./i18n";
 import type { SceneManager } from "./SceneManager";
@@ -41,6 +42,7 @@ export const OnLanguageChanged = new TypedEvent<void>();
 
 export function setLanguage(lang: keyof typeof Languages) {
    G.save.options.language = lang;
-   Object.assign(L, Languages[lang]);
+   // Start from English, so that texts missing from this language do not stay in the previous one
+   Object.assign(L, EN, Languages[lang]);
    OnLanguageChanged.emit();
 }

@@ -7,7 +7,7 @@ import {
    type Tile,
    type ValueOf,
 } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import { MaxTile } from "../Grid";
 import { RuntimeFlag } from "../logic/RuntimeFlag";
@@ -60,8 +60,8 @@ export interface IStatusEffect {
 
 export const StatusEffects = {
    TickExplosiveDamage: {
-      name: () => t(L.TickExplosiveDamage),
-      desc: (value) => t(L.TickExplosiveDamageDesc, formatNumber(value)),
+      name: () => $t(L.TickExplosiveDamage),
+      desc: (value) => $t(L.TickExplosiveDamageDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Chemical,
       onTick: (se, rs) => {
@@ -69,8 +69,8 @@ export const StatusEffects = {
       },
    },
    TickEnergyDamage: {
-      name: () => t(L.TickEnergyDamage),
-      desc: (value) => t(L.TickEnergyDamageDesc, formatNumber(value)),
+      name: () => $t(L.TickEnergyDamage),
+      desc: (value) => $t(L.TickEnergyDamageDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Chemical,
       onTick: (se, rs) => {
@@ -78,8 +78,8 @@ export const StatusEffects = {
       },
    },
    TickKineticDamage: {
-      name: () => t(L.TickKineticDamage),
-      desc: (value) => t(L.TickKineticDamageDesc, formatNumber(value)),
+      name: () => $t(L.TickKineticDamage),
+      desc: (value) => $t(L.TickKineticDamageDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -87,8 +87,8 @@ export const StatusEffects = {
       },
    },
    RecoverHp: {
-      name: () => t(L.RecoverHp),
-      desc: (value) => t(L.RecoverHpDesc, formatNumber(value)),
+      name: () => $t(L.RecoverHp),
+      desc: (value) => $t(L.RecoverHpDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -96,8 +96,8 @@ export const StatusEffects = {
       },
    },
    ReduceArmor: {
-      name: () => t(L.ReduceArmor),
-      desc: (value) => t(L.ReduceArmorDesc, formatNumber(value)),
+      name: () => $t(L.ReduceArmor),
+      desc: (value) => $t(L.ReduceArmorDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -105,8 +105,8 @@ export const StatusEffects = {
       },
    },
    ReduceDeflection: {
-      name: () => t(L.ReduceDeflection),
-      desc: (value) => t(L.ReduceDeflectionDesc, formatNumber(value)),
+      name: () => $t(L.ReduceDeflection),
+      desc: (value) => $t(L.ReduceDeflectionDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -114,8 +114,8 @@ export const StatusEffects = {
       },
    },
    ReduceArmorAndShield: {
-      name: () => t(L.ReduceArmorAndShield),
-      desc: (value) => t(L.ReduceArmorAndShieldDesc, formatNumber(value)),
+      name: () => $t(L.ReduceArmorAndShield),
+      desc: (value) => $t(L.ReduceArmorAndShieldDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -124,8 +124,8 @@ export const StatusEffects = {
       },
    },
    ReduceArmorAndDeflection: {
-      name: () => t(L.ReduceArmorAndDeflection),
-      desc: (value) => t(L.ReduceArmorAndDeflectionDesc, formatNumber(value)),
+      name: () => $t(L.ReduceArmorAndDeflection),
+      desc: (value) => $t(L.ReduceArmorAndDeflectionDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -134,8 +134,8 @@ export const StatusEffects = {
       },
    },
    IncreaseArmor: {
-      name: () => t(L.IncreaseArmor),
-      desc: (value) => t(L.IncreaseArmorDesc, formatNumber(value)),
+      name: () => $t(L.IncreaseArmor),
+      desc: (value) => $t(L.IncreaseArmorDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -143,8 +143,8 @@ export const StatusEffects = {
       },
    },
    IncreaseDeflection: {
-      name: () => t(L.IncreaseDeflection),
-      desc: (value) => t(L.IncreaseDeflectionDesc, formatNumber(value)),
+      name: () => $t(L.IncreaseDeflection),
+      desc: (value) => $t(L.IncreaseDeflectionDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -152,8 +152,8 @@ export const StatusEffects = {
       },
    },
    ReduceShield: {
-      name: () => t(L.ReduceShield),
-      desc: (value) => t(L.ReduceShieldDesc, formatNumber(value)),
+      name: () => $t(L.ReduceShield),
+      desc: (value) => $t(L.ReduceShieldDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -161,8 +161,8 @@ export const StatusEffects = {
       },
    },
    IncreaseShield: {
-      name: () => t(L.IncreaseShield),
-      desc: (value) => t(L.IncreaseShieldDesc, formatNumber(value)),
+      name: () => $t(L.IncreaseShield),
+      desc: (value) => $t(L.IncreaseShieldDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -170,8 +170,8 @@ export const StatusEffects = {
       },
    },
    IncreaseEvasion: {
-      name: () => t(L.IncreaseEvasion),
-      desc: (value) => t(L.IncreaseEvasionDesc, value),
+      name: () => $t(L.IncreaseEvasion),
+      desc: (value) => $t(L.IncreaseEvasionDesc$1, value),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -179,8 +179,8 @@ export const StatusEffects = {
       },
    },
    CriticalDamage2: {
-      name: () => t(L.CriticalDamage2),
-      desc: (value) => t(L.CriticalDamage2Desc, formatPercent(value)),
+      name: () => $t(L.CriticalDamage2),
+      desc: (value) => $t(L.CriticalDamage2Desc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -188,8 +188,8 @@ export const StatusEffects = {
       },
    },
    LifeSteal: {
-      name: () => t(L.LifeSteal),
-      desc: (value) => t(L.LifeStealDesc, formatPercent(value)),
+      name: () => $t(L.LifeSteal),
+      desc: (value) => $t(L.LifeStealDesc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onDealingDamage: (value, damage, damageType, damageSource, damageTarget) => {
@@ -197,8 +197,8 @@ export const StatusEffects = {
       },
    },
    DamageControl: {
-      name: () => t(L.DamageControl),
-      desc: (value) => t(L.DamageControlDesc, formatPercent(value)),
+      name: () => $t(L.DamageControl),
+      desc: (value) => $t(L.DamageControlDesc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -206,8 +206,8 @@ export const StatusEffects = {
       },
    },
    IncreaseMaxHp: {
-      name: () => t(L.IncreaseMaxHp),
-      desc: (value) => t(L.IncreaseMaxHpDesc, formatNumber(value)),
+      name: () => $t(L.IncreaseMaxHp),
+      desc: (value) => $t(L.IncreaseMaxHpDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -215,8 +215,8 @@ export const StatusEffects = {
       },
    },
    ReduceDamage: {
-      name: () => t(L.ReduceDamage),
-      desc: (value) => t(L.ReduceDamageDesc, formatNumber(value)),
+      name: () => $t(L.ReduceDamage),
+      desc: (value) => $t(L.ReduceDamageDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -228,8 +228,8 @@ export const StatusEffects = {
       },
    },
    IncreaseFireCooldown: {
-      name: () => t(L.IncreaseFireCooldown),
-      desc: (value) => t(L.IncreaseFireCooldownDesc, formatNumber(value)),
+      name: () => $t(L.IncreaseFireCooldown),
+      desc: (value) => $t(L.IncreaseFireCooldownDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {
@@ -237,8 +237,8 @@ export const StatusEffects = {
       },
    },
    ReflectDamage: {
-      name: () => t(L.ReflectDamage),
-      desc: (value) => t(L.ReflectDamageDesc, formatPercent(value)),
+      name: () => $t(L.ReflectDamage),
+      desc: (value) => $t(L.ReflectDamageDesc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTakingDamage: (value, damage, damageType, damageSource, damageTarget) => {
@@ -246,8 +246,8 @@ export const StatusEffects = {
       },
    },
    RecoverHpOnTakingDamage2x: {
-      name: () => t(L.RecoverHpOnTakingDamage2x),
-      desc: (value) => t(L.RecoverHpOnTakingDamage2xDesc, formatPercent(value)),
+      name: () => $t(L.RecoverHpOnTakingDamage2x),
+      desc: (value) => $t(L.RecoverHpOnTakingDamage2xDesc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTakingDamage: (value, damage, damageType, damageSource, damageTarget) => {
@@ -257,8 +257,8 @@ export const StatusEffects = {
       },
    },
    RecoverHpOnDealingDamage10: {
-      name: () => t(L.RecoverHpOnDealingDamage10),
-      desc: (value) => t(L.RecoverHpOnDealingDamage10Desc, formatPercent(value)),
+      name: () => $t(L.RecoverHpOnDealingDamage10),
+      desc: (value) => $t(L.RecoverHpOnDealingDamage10Desc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onDealingDamage: (value, damage, damageType, damageSource, damageTarget) => {
@@ -268,8 +268,8 @@ export const StatusEffects = {
       },
    },
    IncreaseMaxHpPct: {
-      name: () => t(L.IncreaseMaxHpPct),
-      desc: (value) => t(L.IncreaseMaxHpPctDesc, formatPercent(value)),
+      name: () => $t(L.IncreaseMaxHpPct),
+      desc: (value) => $t(L.IncreaseMaxHpPctDesc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -277,8 +277,8 @@ export const StatusEffects = {
       },
    },
    IncreaseDamagePct: {
-      name: () => t(L.DamageBoost),
-      desc: (value) => t(L.DamageBoostDesc, formatPercent(value)),
+      name: () => $t(L.DamageBoost),
+      desc: (value) => $t(L.DamageBoostDesc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -286,8 +286,8 @@ export const StatusEffects = {
       },
    },
    NullifyBuff: {
-      name: () => t(L.NullifyBuff),
-      desc: (value) => t(L.NullifyBuffDesc),
+      name: () => $t(L.NullifyBuff),
+      desc: (value) => $t(L.NullifyBuffDesc),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -302,8 +302,8 @@ export const StatusEffects = {
       },
    },
    PurifyDebuff: {
-      name: () => t(L.PurifyDebuff),
-      desc: (value) => t(L.PurifyDebuffDesc),
+      name: () => $t(L.PurifyDebuff),
+      desc: (value) => $t(L.PurifyDebuffDesc),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -318,8 +318,8 @@ export const StatusEffects = {
       },
    },
    IncreaseMaxHpAutoCannonCluster: {
-      name: () => t(L.IncreaseMaxHpAutoCannonCluster),
-      desc: (value) => t(L.IncreaseMaxHpAutoCannonClusterDesc, formatPercent(value)),
+      name: () => $t(L.IncreaseMaxHpAutoCannonCluster),
+      desc: (value) => $t(L.IncreaseMaxHpAutoCannonClusterDesc$1, formatPercent(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -334,8 +334,8 @@ export const StatusEffects = {
       },
    },
    Blackout: {
-      name: () => t(L.EMPBlackout),
-      desc: (value) => t(L.EMPBlackoutDesc),
+      name: () => $t(L.EMPBlackout),
+      desc: (value) => $t(L.EMPBlackoutDesc),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -343,8 +343,8 @@ export const StatusEffects = {
       },
    },
    Wreckage: {
-      name: () => t(L.Wreckage),
-      desc: (value) => t(L.WreckageDesc),
+      name: () => $t(L.Wreckage),
+      desc: (value) => $t(L.WreckageDesc),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -352,8 +352,8 @@ export const StatusEffects = {
       },
    },
    LaserBlocker: {
-      name: () => t(L.LaserBlocker),
-      desc: (value) => t(L.LaserBlockerDesc),
+      name: () => $t(L.LaserBlocker),
+      desc: (value) => $t(L.LaserBlockerDesc),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -361,8 +361,8 @@ export const StatusEffects = {
       },
    },
    KineticImmune: {
-      name: () => t(L.KineticImmune),
-      desc: (value) => t(L.KineticImmuneDesc),
+      name: () => $t(L.KineticImmune),
+      desc: (value) => $t(L.KineticImmuneDesc),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -370,8 +370,8 @@ export const StatusEffects = {
       },
    },
    IgnoreEvasion: {
-      name: () => t(L.IgnoreEvasion),
-      desc: (value) => t(L.IgnoreEvasionDesc),
+      name: () => $t(L.IgnoreEvasion),
+      desc: (value) => $t(L.IgnoreEvasionDesc),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -379,8 +379,8 @@ export const StatusEffects = {
       },
    },
    Recover5WhenHPisBelow10: {
-      name: () => t(L.FailsafeReover5),
-      desc: (value) => t(L.FailsafeReover5Desc),
+      name: () => $t(L.FailsafeReover5),
+      desc: (value) => $t(L.FailsafeReover5Desc),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onTick: (se, rs) => {
@@ -390,8 +390,8 @@ export const StatusEffects = {
       },
    },
    LastStandRegen: {
-      name: () => t(L.LastStandRegen),
-      desc: (value) => t(L.LastStandRegenDesc, formatNumber(value)),
+      name: () => $t(L.LastStandRegen),
+      desc: (value) => $t(L.LastStandRegenDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Positive,
       type: StatusEffectType.Electrical,
       onDestroyed: (value, rs) => {
@@ -404,8 +404,8 @@ export const StatusEffects = {
       },
    },
    ReduceMaxHp: {
-      name: () => t(L.ReduceMaxHp),
-      desc: (value) => t(L.ReduceMaxHpDesc, formatNumber(value)),
+      name: () => $t(L.ReduceMaxHp),
+      desc: (value) => $t(L.ReduceMaxHpDesc$1, formatNumber(value)),
       flag: StatusEffectFlag.Negative,
       type: StatusEffectType.Mechanical,
       onTick: (se, rs) => {

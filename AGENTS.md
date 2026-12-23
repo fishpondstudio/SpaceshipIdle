@@ -20,6 +20,14 @@
 - Run `pnpm run check` in the **root** folder to check for format and linter. This rewrites files
 - Run `pnpm run lint` in the **root** folder to do the same checks without changing files
 - Run `pnpm test run` in the **packages/client** folder to run unit test
-- Do not run `pnpm run translate`: it currently deletes translations that are still needed
+- Run `pnpm run translate` in the **root** folder to validate translations. This does not change files
 
 When running `pnpm` command, prefer approved elevated execution (Codex), especially if you get Corepack `EPERM` error.
+
+## Localization
+
+Localization guide: docs/internal/Localization.md
+
+After changing `packages/client/src/languages/en.ts` or any `$t()` call
+- Run `pnpm run translate` in the **root** folder to validate translations
+- Run `pnpm run translate --write` if you have added new keys. Do not use other flags unless explicitly asked to

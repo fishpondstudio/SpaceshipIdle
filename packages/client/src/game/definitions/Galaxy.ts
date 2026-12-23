@@ -1,5 +1,5 @@
 import type { ValueOf } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import type { Addon } from "./Addons";
 import type { Bonus } from "./Bonus";
 import type { Resource } from "./Resource";
@@ -60,9 +60,9 @@ export const PlanetType = {
 export type PlanetType = ValueOf<typeof PlanetType>;
 
 export const PlanetTypeLabel = {
-   [PlanetType.Me]: () => t(L.You),
-   [PlanetType.Pirate]: () => t(L.Pirate),
-   [PlanetType.State]: () => t(L.NeutralState),
+   [PlanetType.Me]: () => $t(L.You),
+   [PlanetType.Pirate]: () => $t(L.Pirate),
+   [PlanetType.State]: () => $t(L.NeutralState),
 } as const satisfies Record<PlanetType, () => string>;
 
 export interface BattleResult {

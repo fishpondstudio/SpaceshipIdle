@@ -1,12 +1,14 @@
-import { BitmapText, Container, Sprite } from "pixi.js";
+import { Container, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
 import { type Planet, PlanetType, type StarSystem } from "../game/definitions/Galaxy";
 import { G } from "../utils/Global";
+import { $t, L } from "../utils/i18n";
+import { UnicodeText } from "../utils/UnicodeText";
 
 export class GalaxyEntityVisual extends Container {
    constructor(
       public sprite: Sprite,
-      public label: BitmapText,
+      public label: UnicodeText,
    ) {
       super();
       this.addChild(this.sprite);
@@ -22,7 +24,7 @@ export class StarSystemVisual extends GalaxyEntityVisual {
 
    constructor(public data: StarSystem) {
       const sprite = new Sprite();
-      const label = new BitmapText(data.name, {
+      const label = new UnicodeText(data.name, {
          fontName: Fonts.SpaceshipIdle,
          fontSize: 12,
          tint: 0xffffff,
@@ -63,12 +65,12 @@ export class PlanetVisual extends GalaxyEntityVisual {
       const sprite = new Sprite(texture);
       const label =
          data.type === PlanetType.Me
-            ? new BitmapText("You", {
+            ? new UnicodeText($t(L.You), {
                  fontName: Fonts.SpaceshipIdle,
                  fontSize: 12,
                  tint: 0xffeaa7,
               })
-            : new BitmapText(data.name, {
+            : new UnicodeText(data.name, {
                  fontName: Fonts.SpaceshipIdle,
                  fontSize: 12,
                  tint: 0xffffff,

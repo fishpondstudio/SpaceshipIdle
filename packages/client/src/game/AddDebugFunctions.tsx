@@ -8,7 +8,7 @@ import { PreBattleModal } from "../ui/PreBattleModal";
 import { PrestigeModal } from "../ui/PrestigeModal";
 import { PrestigeReason } from "../ui/PrestigeReason";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal, showModal } from "../utils/ToggleModal";
 import { Config } from "./Config";
 import { Addons } from "./definitions/Addons";
@@ -194,7 +194,7 @@ export function addDebugFunctions(): void {
       showModal({
          children: <NewPlayerModal />,
          size: "lg",
-         title: t(L.WelcomeToSpaceshipIdle),
+         title: $t(L.WelcomeToSpaceshipIdle),
          dismiss: false,
       });
    };

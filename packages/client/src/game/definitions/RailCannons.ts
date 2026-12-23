@@ -1,4 +1,4 @@
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { AbilityFlag, AbilityStatDamagePct, AbilityTiming, abilityChance, abilityStat } from "./Ability";
 import { AbilityRange } from "./AbilityRange";
 import { DamageType, type IBuildingDefinition, type IBuildingProp } from "./BuildingProps";
@@ -21,7 +21,7 @@ export const RailCannonBaseProps: IBuildingProp = {
 
 export const RC50: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Fennec),
+   pet: () => $t(L.Fennec),
    type: BuildingType.RC,
    fireCooldown: 1.5,
    element: "Li",
@@ -29,7 +29,7 @@ export const RC50: IBuildingDefinition = {
 
 export const RC50A: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Culpeo),
+   pet: () => $t(L.Culpeo),
    type: BuildingType.RC,
    damagePct: AbilityStatDamagePct,
    fireCooldown: 1.5,
@@ -46,7 +46,7 @@ export const RC50A: IBuildingDefinition = {
 
 export const RC50B: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Dhole),
+   pet: () => $t(L.Dhole),
    type: BuildingType.RC,
    damagePct: AbilityStatDamagePct,
    fireCooldown: 1.5,
@@ -63,7 +63,7 @@ export const RC50B: IBuildingDefinition = {
 
 export const RC100: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Corsac),
+   pet: () => $t(L.Corsac),
    type: BuildingType.RC,
    damagePct: 0.75,
    fireCooldown: 1.5,
@@ -72,7 +72,7 @@ export const RC100: IBuildingDefinition = {
 
 export const RC100A: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Sechuran),
+   pet: () => $t(L.Sechuran),
    type: BuildingType.RC,
    damagePct: 0.75,
    fireCooldown: 1.5,
@@ -89,7 +89,7 @@ export const RC100A: IBuildingDefinition = {
 
 export const RC150: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Grayfox),
+   pet: () => $t(L.Grayfox),
    type: BuildingType.RC,
    fireCooldown: 1.5,
    element: "Ca",
@@ -97,7 +97,7 @@ export const RC150: IBuildingDefinition = {
 
 export const RC150A: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Grayfox),
+   pet: () => $t(L.Grayfox),
    type: BuildingType.RC,
    damagePct: 0.75,
    fireCooldown: 1.5,
@@ -114,7 +114,7 @@ export const RC150A: IBuildingDefinition = {
 
 export const RC150B: IBuildingDefinition = {
    ...RailCannonBaseProps,
-   pet: () => t(L.Bushdog),
+   pet: () => $t(L.Bushdog),
    type: BuildingType.RC,
    damagePct: 0.75,
    fireCooldown: 1.5,

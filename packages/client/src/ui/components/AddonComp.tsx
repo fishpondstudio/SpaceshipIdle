@@ -11,7 +11,7 @@ import { canCraftAddon, craftAddon } from "../../game/logic/AddonLogic";
 import { showSuccess } from "../../game/logic/AlertLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { playError, playUpgrade } from "../Sound";
 import { FloatingTip } from "./FloatingTip";
 import { html } from "./RenderHTMLComp";
@@ -53,53 +53,53 @@ function _AddonComp({
                </div>
                {AddonCraftRecipe[addon] ? (
                   <div className="text-space">
-                     <div className="mi inline sm">build</div> {t(L.ThisAddOnCanOnlyBeCrafted)}
+                     <div className="mi inline sm">build</div> {$t(L.ThisAddOnCanOnlyBeCrafted)}
                   </div>
                ) : null}
                {amount > 0 && data && data.tile === null ? (
                   <div className="text-red">
-                     <div className="mi inline sm">error</div> {t(L.ThisAddOnIsNotEquipped)}
+                     <div className="mi inline sm">error</div> {$t(L.ThisAddOnIsNotEquipped)}
                   </div>
                ) : null}
             </>
          )}
          <div className="row">
-            <div className="f1 text-dimmed">{t(L.Amount)}</div>
+            <div className="f1 text-dimmed">{$t(L.Amount)}</div>
             <div>{formatNumber(amount)}</div>
          </div>
          <div className="row fstart wrap">
-            <div className="text-dimmed">{t(L.Effect)}</div>
+            <div className="text-dimmed">{$t(L.Effect)}</div>
             <div className="f1"></div>
             <div>{def.effectDesc(getAddonEffect(amount))}</div>
          </div>
          {showDetails && (
             <>
                <div className="text-sm text-space">
-                  <div className="mi inline sm">info</div> {t(L.BaseEffect)}: {def.effectDesc(getAddonEffect(1))}
+                  <div className="mi inline sm">info</div> {$t(L.BaseEffect)}: {def.effectDesc(getAddonEffect(1))}
                </div>
                <div className="divider dashed my10 mx-10" />
                <div className="row g5">
-                  <div className="text-dimmed">{t(L.UnconditionalTarget)}</div>
+                  <div className="text-dimmed">{$t(L.UnconditionalTarget)}</div>
                   <div className="f1" />
-                  <div>{t(L.EquippedModule)}</div>
+                  <div>{$t(L.EquippedModule)}</div>
                </div>
                <div className="row g5">
-                  <div className="text-dimmed">{t(L.ConditionalTarget)}</div>
+                  <div className="text-dimmed">{$t(L.ConditionalTarget)}</div>
                   <div className="f1" />
                   {texture && <TextureComp name={texture} />}
                   <div>{AbilityRangeLabel[def.range]()}</div>
-                  <FloatingTip label={t(L.CurrentlyApplyingToConditionalTargets, count)}>
+                  <FloatingTip label={$t(L.CurrentlyApplyingToConditionalTargets$1, count)}>
                      <Badge variant="outline" color="green" circle>
                         {count}
                      </Badge>
                   </FloatingTip>
                </div>
                <div className="row wrap fstart">
-                  <div className="f1 text-dimmed">{t(L.Condition)}</div>
+                  <div className="f1 text-dimmed">{$t(L.Condition)}</div>
                   <div>{AddonRequirementLabel[def.requirement]()}</div>
                </div>
                <div className="text-sm text-space">
-                  <div className="mi inline sm">info</div> {t(L.AddonEffectTooltip)}
+                  <div className="mi inline sm">info</div> {$t(L.AddonEffectTooltip)}
                </div>
                {(recipe || craftInfo) && <div className="divider dashed my10 mx-10" />}
                {craftInfo && (
@@ -107,7 +107,7 @@ function _AddonComp({
                      w={300}
                      label={
                         <>
-                           <div>{html(t(L.ThisAddOnCanBeCraftedIntoTheFollowingAddOns))}</div>
+                           <div>{html($t(L.ThisAddOnCanBeCraftedIntoTheFollowingAddOns))}</div>
                            <div className="h5" />
                            <div className="flex-table mx-10">
                               {craftInfo.map((addon) => {
@@ -123,7 +123,7 @@ function _AddonComp({
                      }
                   >
                      <div className="row">
-                        <div className="text-dimmed">{t(L.CraftInto)}</div>
+                        <div className="text-dimmed">{$t(L.CraftInto)}</div>
                         <div className="f1" />
                         {craftInfo.map((addon) => {
                            return (
@@ -140,7 +140,7 @@ function _AddonComp({
                      w={300}
                      label={
                         <>
-                           <div>{html(t(L.ThisAddonCanBeOnlyBeCraftedFromTheFollowingRecipe))}</div>
+                           <div>{html($t(L.ThisAddonCanBeOnlyBeCraftedFromTheFollowingRecipe))}</div>
                            <div className="h5" />
                            <div className="flex-table mx-10">
                               {mapOf(recipe, (addon, count) => {
@@ -163,7 +163,7 @@ function _AddonComp({
                   >
                      <div>
                         <div className="row">
-                           <div className="text-dimmed">{t(L.CraftFrom)}</div>
+                           <div className="text-dimmed">{$t(L.CraftFrom)}</div>
                            <div className="f1" />
                            {mapOf(recipe, (addon, count) => {
                               return (
@@ -200,10 +200,10 @@ function _AddonComp({
                                     playUpgrade();
                                     craftAddon(addon, G.save.state);
                                     GameStateUpdated.emit();
-                                    showSuccess(t(L.AddOnCraftedSuccessfully, Addons[addon].name()));
+                                    showSuccess($t(L.AddOnCraftedSuccessfully$1, Addons[addon].name()));
                                  }}
                               >
-                                 <div className="mi inline">build</div> {t(L.Craft)}
+                                 <div className="mi inline">build</div> {$t(L.Craft)}
                               </button>
                            </div>
                         )}

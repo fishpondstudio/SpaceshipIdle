@@ -1,9 +1,7 @@
 const { existsSync, readFileSync, statSync } = require("node:fs");
-const { createRequire } = require("node:module");
 const { dirname, join, relative, resolve } = require("node:path");
-const { pathToFileURL } = require("node:url");
+const { ROOT, loadParser } = require("./ParseSource");
 
-const ROOT = resolve(__dirname, "..");
 const CLIENT = join(ROOT, "packages/client/src");
 const SHARED = "@project/shared/";
 
@@ -48,10 +46,7 @@ function getImports(node, result = []) {
 }
 
 async function main() {
-   // TypeScript 7 has no parser API, and Vite is only installed in the client
-   const vite = createRequire(join(ROOT, "packages/client/package.json")).resolve("vite");
-   const { parseAst } = await import(pathToFileURL(vite).href);
-
+   const parse = await loadParser();
    const errors = [];
    const importedBy = new Map(ENTRIES.map((f) => [f, null]));
 
@@ -72,7 +67,7 @@ async function main() {
       if (!file.endsWith(".ts")) {
          continue;
       }
-      for (const specifier of getImports(parseAst(readFileSync(file, "utf-8"), { lang: "ts" }).body)) {
+      for (const specifier of getImports(parse(file, readFileSync(file, "utf-8")))) {
          if (UI_PACKAGE.test(specifier)) {
             report(`UI package "${specifier}"`, file);
             continue;
@@ -99,4 +94,7 @@ async function main() {
    console.log(`🟢 Battle simulation does not import UI code (${importedBy.size} files checked)`);
 }
 
-main();
+main().catch((error) => {
+   console.error(error);
+   process.exit(1);
+});

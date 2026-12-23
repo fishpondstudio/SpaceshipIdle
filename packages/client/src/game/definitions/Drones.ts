@@ -1,4 +1,4 @@
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { AbilityFlag, AbilityTiming, abilityDamage } from "./Ability";
 import { AbilityRange } from "./AbilityRange";
 import { DamageType, type IBuildingDefinition, type IBuildingProp } from "./BuildingProps";
@@ -20,7 +20,7 @@ export const DroneBaseProps: IBuildingProp = {
 
 export const FD1: IBuildingDefinition = {
    ...DroneBaseProps,
-   pet: () => t(L.Eoraptor),
+   pet: () => $t(L.Eoraptor),
    type: BuildingType.FD,
    damageType: DamageType.Explosive,
    projectileFlag: ProjectileFlag.DroneDamage,
@@ -29,7 +29,7 @@ export const FD1: IBuildingDefinition = {
 
 export const FD1A: IBuildingDefinition = {
    ...DroneBaseProps,
-   pet: () => t(L.Eoraptor),
+   pet: () => $t(L.Eoraptor),
    type: BuildingType.FD,
    damagePct: 0.5,
    damageType: DamageType.Explosive,
@@ -46,7 +46,7 @@ export const FD1A: IBuildingDefinition = {
 };
 export const FD1B: IBuildingDefinition = {
    ...DroneBaseProps,
-   pet: () => t(L.Parvicursor),
+   pet: () => $t(L.Parvicursor),
    type: BuildingType.FD,
    damagePct: 0.5,
    damageType: DamageType.Explosive,
@@ -67,7 +67,7 @@ export const FD1B: IBuildingDefinition = {
 
 export const FD1C: IBuildingDefinition = {
    ...DroneBaseProps,
-   pet: () => t(L.Parvicursor),
+   pet: () => $t(L.Parvicursor),
    type: BuildingType.FD,
    damagePct: 0.5,
    damageType: DamageType.Explosive,

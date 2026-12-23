@@ -1,7 +1,7 @@
 import logo from "../assets/images/logo.png";
 import { OnLanguageChanged } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { ChangeLanguageComp } from "./ChangeLanguageComp";
 import { html } from "./components/RenderHTMLComp";
@@ -12,7 +12,7 @@ export function NewPlayerModal(): React.ReactNode {
    return (
       <div className="m10">
          <img src={logo} className="w100 br5" />
-         {html(t(L.WelcomeToSpaceshipIdle2ndPlaytest))}
+         {html($t(L.WelcomeToSpaceshipIdle2ndPlaytest))}
          <div className="h10" />
          <ChangeLanguageComp />
          <div className="h10" />
@@ -20,13 +20,13 @@ export function NewPlayerModal(): React.ReactNode {
             className="btn filled text-lg w100 py5 row"
             onClick={() =>
                showModal({
-                  title: t(L.TutorialIntroduction),
+                  title: $t(L.TutorialIntroduction),
                   children: <TutorialBasicConceptModal />,
                   size: "lg",
                })
             }
          >
-            {t(L.Next)}
+            {$t(L.Next)}
          </button>
       </div>
    );

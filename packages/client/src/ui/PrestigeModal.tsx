@@ -8,7 +8,7 @@ import { prestige } from "../game/logic/PrestigeLogic";
 import { getTotalElementLevels } from "../game/logic/QuantumElementLogic";
 import { getFullShipBlueprint } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { FloatingTip } from "./components/FloatingTip";
 import { showLoading } from "./components/LoadingComp";
@@ -32,18 +32,18 @@ export function PrestigeModal({ reason }: { reason: PrestigeReason }): React.Rea
             <>
                <div className="row panel red m10 text-sm">
                   <div className="mi lg fstart">sync_problem</div>
-                  <div>{t(L.PrestigeReasonInvalidShip)}</div>
+                  <div>{$t(L.PrestigeReasonInvalidShip)}</div>
                </div>
                <div className="divider my10" />
             </>
          ) : (
             <div className="h10" />
          )}
-         <div className="title">{t(L.PrestigeRewards)}</div>
+         <div className="title">{$t(L.PrestigeRewards)}</div>
          <div className="divider my10" />
          <div className="row m10">
-            <div>{t(L.ElementThisRun)}</div>
-            <FloatingTip label={html(t(L.ElementThisRunTooltipHTML))}>
+            <div>{$t(L.ElementThisRun)}</div>
+            <FloatingTip label={html($t(L.ElementThisRunTooltipHTML))}>
                <div className="mi sm">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -52,15 +52,15 @@ export function PrestigeModal({ reason }: { reason: PrestigeReason }): React.Rea
          <div className="divider my10" />
          <FloatingTip
             label={html(
-               t(
-                  L.ThisShipBlueprintRequiresPermanentElementLevelYouCurrentlyHave,
+               $t(
+                  L.ThisShipBlueprintRequiresPermanentElementLevelYouCurrentlyHave$1$2,
                   requiredElementLevel,
                   currentElementLevel,
                ),
             )}
          >
             <div className="title g5">
-               <div className="f1">{t(L.NewShipBlueprint)}</div>
+               <div className="f1">{$t(L.NewShipBlueprint)}</div>
                <TextureComp name="Others/Element16" />
                <div>{requiredElementLevel}</div>
                {currentElementLevel >= requiredElementLevel ? (
@@ -76,7 +76,7 @@ export function PrestigeModal({ reason }: { reason: PrestigeReason }): React.Rea
             checkIconPosition="right"
             allowDeselect={false}
             data={Object.entries(Blueprints).map(([key, def]) => ({
-               label: t(L.SpaceshipPrefix, def.name()),
+               label: $t(L.SpaceshipPrefix$1, def.name()),
                value: key,
             }))}
             value={blueprint}
@@ -85,9 +85,9 @@ export function PrestigeModal({ reason }: { reason: PrestigeReason }): React.Rea
          {desc ? (
             <div className="panel m10 py5">
                <div className="h5" />
-               <div className="title my5">{t(L.UniqueBonus)}</div>
+               <div className="title my5">{$t(L.UniqueBonus)}</div>
                <div className="h5" />
-               {html(desc(), "render-html")}
+               {html(desc(), { className: "render-html" })}
             </div>
          ) : null}
          <div className="panel p0 m10">
@@ -127,9 +127,9 @@ export function PrestigeModal({ reason }: { reason: PrestigeReason }): React.Rea
                   window.location.reload();
                }}
             >
-               <div>{t(L.Prestige)}</div>
+               <div>{$t(L.Prestige)}</div>
                <div>
-                  +{fromThisRun} <TextureComp name="Others/Element16" className="inline-middle" /> {t(L.Shards)}
+                  +{fromThisRun} <TextureComp name="Others/Element16" className="inline-middle" /> {$t(L.Shards)}
                </div>
             </button>
          </div>

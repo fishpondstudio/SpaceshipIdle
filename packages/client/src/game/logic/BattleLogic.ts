@@ -11,7 +11,7 @@ import {
 } from "@project/shared/src/utils/Helper";
 import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import { AbilityTiming, abilityTarget } from "../definitions/Ability";
 import { Blueprints } from "../definitions/Blueprints";
@@ -117,7 +117,7 @@ export function tickProjectiles(
             damageTarget.onTakingDamage(damage, projectile.damageType, damageSource);
             damageSource?.onDealingDamage(damage, projectile.damageType, damageTarget);
             if (projectile.critical) {
-               runtime.emit(RequestTextIndicator, { tile, text: t(L.CriticalParticle), tint: 0xe74c3c });
+               runtime.emit(RequestTextIndicator, { tile, text: $t(L.CriticalParticle), tint: 0xe74c3c });
             }
          }
          if (damageTarget.isDead) {

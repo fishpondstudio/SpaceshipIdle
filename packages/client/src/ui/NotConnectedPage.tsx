@@ -1,11 +1,11 @@
 import { Image } from "@mantine/core";
 import NotConnected from "../assets/images/NotConnected.png";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { SidebarComp } from "./components/SidebarComp";
 
 export function NotConnectedPage(): React.ReactNode {
    return (
-      <SidebarComp title={t(L.Build)}>
+      <SidebarComp title={$t(L.Build)}>
          <div className="m10">
             <div
                className="p10 row text-red text-sm mb10"
@@ -15,7 +15,7 @@ export function NotConnectedPage(): React.ReactNode {
                }}
             >
                <div className="mi lg">error</div>
-               <div className="f1">{t(L.NotConnected)}</div>
+               <div className="f1">{$t(L.NotConnected)}</div>
             </div>
             <Image radius="sm" src={NotConnected} />
          </div>

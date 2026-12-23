@@ -1,5 +1,5 @@
 import { keysOf, numberToRoman } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import type { Multipliers } from "../logic/IMultiplier";
 import type { Building } from "./Buildings";
@@ -14,7 +14,7 @@ export interface ICatalystDefinition {
 
 export const _Catalyst = {
    A1: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 3,
       multipliers: {
@@ -22,7 +22,7 @@ export const _Catalyst = {
       },
    },
    A2: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 3,
       multipliers: {
@@ -30,7 +30,7 @@ export const _Catalyst = {
       },
    },
    A3: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 3,
       multipliers: {
@@ -38,7 +38,7 @@ export const _Catalyst = {
       },
    },
    A4: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 3,
       multipliers: {
@@ -46,7 +46,7 @@ export const _Catalyst = {
       },
    },
    A5: {
-      trait: () => t(L.XClassWeapon, t(L.TechSkiff)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechSkiff)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Skiff",
       amount: 6,
       multipliers: {
@@ -54,7 +54,7 @@ export const _Catalyst = {
       },
    },
    A6: {
-      trait: () => t(L.XClassWeapon, t(L.TechSkiff)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechSkiff)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Skiff",
       amount: 6,
       multipliers: {
@@ -62,7 +62,7 @@ export const _Catalyst = {
       },
    },
    A7: {
-      trait: () => t(L.XClassWeapon, t(L.TechSkiff)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechSkiff)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Skiff",
       amount: 6,
       multipliers: {
@@ -71,7 +71,7 @@ export const _Catalyst = {
       },
    },
    A8: {
-      trait: () => t(L.WeaponWithoutAbility),
+      trait: () => $t(L.WeaponWithoutAbility),
       filter: (b: Building) => !Config.Buildings[b].ability,
       amount: 3,
       multipliers: {
@@ -79,7 +79,7 @@ export const _Catalyst = {
       },
    },
    A9: {
-      trait: () => t(L.WeaponWithoutAbility),
+      trait: () => $t(L.WeaponWithoutAbility),
       filter: (b: Building) => !Config.Buildings[b].ability,
       amount: 3,
       multipliers: {
@@ -87,7 +87,7 @@ export const _Catalyst = {
       },
    },
    B1: {
-      trait: () => t(L.XClassWeapon, t(L.TechScout)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechScout)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Scout",
       amount: 6,
       multipliers: {
@@ -96,7 +96,7 @@ export const _Catalyst = {
       },
    },
    B2: {
-      trait: () => t(L.XClassWeapon, t(L.TechScout)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechScout)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Scout",
       amount: 6,
       multipliers: {
@@ -104,7 +104,7 @@ export const _Catalyst = {
       },
    },
    B3: {
-      trait: () => t(L.XClassWeapon, t(L.TechScout)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechScout)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Scout",
       amount: 6,
       multipliers: {
@@ -112,7 +112,7 @@ export const _Catalyst = {
       },
    },
    B4: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 6,
       multipliers: {
@@ -120,7 +120,7 @@ export const _Catalyst = {
       },
    },
    B5: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 6,
       multipliers: {
@@ -128,7 +128,7 @@ export const _Catalyst = {
       },
    },
    B6: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 6,
       multipliers: {
@@ -137,7 +137,7 @@ export const _Catalyst = {
       },
    },
    B7: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 6,
       multipliers: {
@@ -146,7 +146,7 @@ export const _Catalyst = {
       },
    },
    B8: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 6,
       multipliers: {
@@ -154,7 +154,7 @@ export const _Catalyst = {
       },
    },
    B9: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 6,
       multipliers: {
@@ -162,7 +162,7 @@ export const _Catalyst = {
       },
    },
    B10: {
-      trait: () => t(L.RC),
+      trait: () => $t(L.RC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.RC,
       amount: 3,
       multipliers: {
@@ -170,7 +170,7 @@ export const _Catalyst = {
       },
    },
    B11: {
-      trait: () => t(L.RC),
+      trait: () => $t(L.RC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.RC,
       amount: 3,
       multipliers: {
@@ -178,7 +178,7 @@ export const _Catalyst = {
       },
    },
    C1: {
-      trait: () => t(L.XClassWeapon, t(L.TechCorvette)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechCorvette)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Corvette",
       amount: 6,
       multipliers: {
@@ -187,7 +187,7 @@ export const _Catalyst = {
       },
    },
    C2: {
-      trait: () => t(L.XClassWeapon, t(L.TechCorvette)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechCorvette)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Corvette",
       amount: 6,
       multipliers: {
@@ -195,7 +195,7 @@ export const _Catalyst = {
       },
    },
    C3: {
-      trait: () => t(L.XClassWeapon, t(L.TechCorvette)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechCorvette)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Corvette",
       amount: 6,
       multipliers: {
@@ -203,7 +203,7 @@ export const _Catalyst = {
       },
    },
    C4: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 9,
       multipliers: {
@@ -211,7 +211,7 @@ export const _Catalyst = {
       },
    },
    C5: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 9,
       multipliers: {
@@ -219,7 +219,7 @@ export const _Catalyst = {
       },
    },
    C6: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 9,
       multipliers: {
@@ -228,7 +228,7 @@ export const _Catalyst = {
       },
    },
    C7: {
-      trait: () => t(L.MS),
+      trait: () => $t(L.MS),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.MS,
       amount: 9,
       multipliers: {
@@ -237,7 +237,7 @@ export const _Catalyst = {
       },
    },
    C8: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 9,
       multipliers: {
@@ -245,7 +245,7 @@ export const _Catalyst = {
       },
    },
    C9: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 9,
       multipliers: {
@@ -253,7 +253,7 @@ export const _Catalyst = {
       },
    },
    C10: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 9,
       multipliers: {
@@ -262,7 +262,7 @@ export const _Catalyst = {
       },
    },
    C11: {
-      trait: () => t(L.AC),
+      trait: () => $t(L.AC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.AC,
       amount: 9,
       multipliers: {
@@ -271,7 +271,7 @@ export const _Catalyst = {
       },
    },
    C12: {
-      trait: () => t(L.LA),
+      trait: () => $t(L.LA),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.LA,
       amount: 3,
       multipliers: {
@@ -279,7 +279,7 @@ export const _Catalyst = {
       },
    },
    C13: {
-      trait: () => t(L.LA),
+      trait: () => $t(L.LA),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.LA,
       amount: 3,
       multipliers: {
@@ -287,7 +287,7 @@ export const _Catalyst = {
       },
    },
    D1: {
-      trait: () => t(L.XClassWeapon, t(L.TechFrigate)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechFrigate)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Frigate",
       amount: 6,
       multipliers: {
@@ -296,7 +296,7 @@ export const _Catalyst = {
       },
    },
    D2: {
-      trait: () => t(L.XClassWeapon, t(L.TechFrigate)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechFrigate)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Frigate",
       amount: 6,
       multipliers: {
@@ -304,7 +304,7 @@ export const _Catalyst = {
       },
    },
    D3: {
-      trait: () => t(L.XClassWeapon, t(L.TechFrigate)),
+      trait: () => $t(L.$1ClassWeapon, $t(L.TechFrigate)),
       filter: (b: Building) => Config.BuildingToShipClass[b] === "Frigate",
       amount: 6,
       multipliers: {
@@ -312,7 +312,7 @@ export const _Catalyst = {
       },
    },
    D4: {
-      trait: () => t(L.RC),
+      trait: () => $t(L.RC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.RC,
       amount: 6,
       multipliers: {
@@ -321,7 +321,7 @@ export const _Catalyst = {
       },
    },
    D5: {
-      trait: () => t(L.RC),
+      trait: () => $t(L.RC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.RC,
       amount: 6,
       multipliers: {
@@ -329,7 +329,7 @@ export const _Catalyst = {
       },
    },
    D6: {
-      trait: () => t(L.RC),
+      trait: () => $t(L.RC),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.RC,
       amount: 6,
       multipliers: {
@@ -337,7 +337,7 @@ export const _Catalyst = {
       },
    },
    D7: {
-      trait: () => t(L.FD),
+      trait: () => $t(L.FD),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.FD,
       amount: 3,
       multipliers: {
@@ -345,7 +345,7 @@ export const _Catalyst = {
       },
    },
    D8: {
-      trait: () => t(L.FD),
+      trait: () => $t(L.FD),
       filter: (b: Building) => Config.Buildings[b].type === BuildingType.FD,
       amount: 3,
       multipliers: {
@@ -359,19 +359,19 @@ export const Catalyst: Record<Catalyst, ICatalystDefinition> = _Catalyst;
 
 export const CatalystCat = {
    C1: {
-      name: () => t(L.CatalystCatX, numberToRoman(1)!),
+      name: () => $t(L.CatalystCat$1, numberToRoman(1)!),
       candidates: ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9"],
    },
    C2: {
-      name: () => t(L.CatalystCatX, numberToRoman(2)!),
+      name: () => $t(L.CatalystCat$1, numberToRoman(2)!),
       candidates: ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9"],
    },
    C3: {
-      name: () => t(L.CatalystCatX, numberToRoman(3)!),
+      name: () => $t(L.CatalystCat$1, numberToRoman(3)!),
       candidates: ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13"],
    },
    C4: {
-      name: () => t(L.CatalystCatX, numberToRoman(4)!),
+      name: () => $t(L.CatalystCat$1, numberToRoman(4)!),
       candidates: ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"],
    },
 } as const satisfies Record<string, { name: () => string; candidates: Catalyst[] }>;

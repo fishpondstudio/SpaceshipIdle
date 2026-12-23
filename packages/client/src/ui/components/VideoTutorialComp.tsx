@@ -7,7 +7,7 @@ import { TutorialVideos } from "../../game/Tutorial";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
 import { FloatingTip } from "./FloatingTip";
-import { RenderHTML } from "./RenderHTMLComp";
+import { html } from "./RenderHTMLComp";
 
 export function VideoTutorialComp({
    tutorial,
@@ -32,7 +32,7 @@ export function VideoTutorialComp({
       >
          <div className={cls("video-tutorial", className)} style={style}>
             <video src={video} autoPlay loop muted />
-            <RenderHTML html={desc()} />
+            {html(desc())}
             <CloseButton
                size="sm"
                onClick={() => {

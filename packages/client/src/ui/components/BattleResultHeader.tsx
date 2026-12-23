@@ -1,5 +1,5 @@
 import { getGradient, useMantineTheme } from "@mantine/core";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 
 export function DefeatedHeaderComp(): React.ReactNode {
    const theme = useMantineTheme();
@@ -15,7 +15,7 @@ export function DefeatedHeaderComp(): React.ReactNode {
          <div className="mi" style={{ fontSize: 128 }}>
             swords
          </div>
-         <div style={{ fontSize: 24 }}>{t(L.Defeated)}</div>
+         <div style={{ fontSize: 24 }}>{$t(L.Defeated)}</div>
       </div>
    );
 }
@@ -53,7 +53,7 @@ export function PrestigeHeaderComp(): React.ReactNode {
          <div className="mi" style={{ fontSize: 128 }}>
             model_training
          </div>
-         <div style={{ fontSize: 24 }}>{t(L.Prestige)}</div>
+         <div style={{ fontSize: 24 }}>{$t(L.Prestige)}</div>
       </div>
    );
 }

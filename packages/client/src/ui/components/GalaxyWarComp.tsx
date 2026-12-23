@@ -13,7 +13,7 @@ import { canSpendResource } from "../../game/logic/ResourceLogic";
 import { getShipClass } from "../../game/logic/TechLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { showModal } from "../../utils/ToggleModal";
 import { PreBattleModal } from "../PreBattleModal";
 import { playClick } from "../Sound";
@@ -30,13 +30,13 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
       const victoryType = getVictoryType(planet.battleResult.battleScore);
       return (
          <div className="panel">
-            <div className="title">Battle Result</div>
+            <div className="title">{$t(L.BattleResult)}</div>
             <div className="h5" />
             <div className={cls(victoryType === "Defeated" ? "text-red" : "text-green")}>
                {BattleVictoryTypeLabel[victoryType]()} ({planet.battleResult.battleScore}%)
             </div>
             <div className="divider my10 mx-10" />
-            <div className="title">War Reparation</div>
+            <div className="title">{$t(L.WarReparation)}</div>
             <div className="h5" />
             {mMapOf(planet.battleResult.addons, (addon, count) => {
                return (
@@ -66,7 +66,7 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
 
    let cannotDeclareWarReason = "";
    if (planet.friendshipTimeLeft > 0) {
-      cannotDeclareWarReason = "You cannot declare war because you currently have a friendship with them";
+      cannotDeclareWarReason = $t(L.WarInvalidDueToFriendship);
    }
 
    const consequences = getWarConsequences(G.save.state, planet);
@@ -74,12 +74,12 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
    return (
       <>
          <div className="panel">
-            <div className="title">Cost</div>
+            <div className="title">{$t(L.Cost)}</div>
             <div className="h5" />
             <FloatingTip label={<DeclareWarCostComp planet={planet} />}>
                <div>
                   <div>
-                     {warmonger} <TextureComp name="Others/Trophy16" className="inline-middle" /> {t(L.VictoryPoint)}
+                     {warmonger} <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
                   </div>
                   {consequences.map((penalty) => {
                      if (penalty.value === 0) return null;
@@ -92,10 +92,10 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
                </div>
             </FloatingTip>
             <div className="divider my10 mx-10" />
-            <div className="title">Negotiable Rewards</div>
+            <div className="title">{$t(L.NegotiableRewards)}</div>
             <div className="h5" />
             <div>
-               <TextureComp name="Others/Trophy16" className="inline-middle" /> {t(L.VictoryPoint)}
+               <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
             </div>
             {rewards.map((addon) => {
                return (
@@ -105,13 +105,11 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
                );
             })}
             <div>
-               <TextureComp name="Others/XP" className="inline-middle" /> {t(L.XP)}
+               <TextureComp name="Others/XP" className="inline-middle" /> {$t(L.XP)}
             </div>
          </div>
          <div className="h5" />
-         <div className="text-xs text-dimmed">
-            War reparation is negotiated when signing the peace treaty and depends on battle outcome
-         </div>
+         <div className="text-xs text-dimmed">{$t(L.WarReparationDesc)}</div>
          <div className="h5" />
          <button
             disabled={!!cannotDeclareWarReason || !canSpendResource("VictoryPoint", warmonger, G.save.state.resources)}
@@ -152,7 +150,7 @@ export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
             >
                <div className="row g5">
                   <div className="mi sm">swords</div>
-                  <div>Declare War</div>
+                  <div>{$t(L.DeclareWar)}</div>
                </div>
             </FloatingTip>
          </button>

@@ -7,7 +7,7 @@ import { GameStateUpdated } from "../game/GameState";
 import { calculateAABB, getFullShipBlueprint } from "../game/logic/ShipLogic";
 import { getBuildingsWithinShipClass } from "../game/logic/TechLogic";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { playClick } from "./Sound";
@@ -40,7 +40,7 @@ export function ShipBlueprintModal() {
             checkIconPosition="right"
             allowDeselect={false}
             data={Object.entries(Blueprints).map(([key, def]) => ({
-               label: t(L.SpaceshipPrefix, def.name()),
+               label: $t(L.SpaceshipPrefix$1, def.name()),
                value: key,
             }))}
             value={blueprint}
@@ -49,9 +49,9 @@ export function ShipBlueprintModal() {
          {desc ? (
             <div className="panel m10 py5">
                <div className="h5" />
-               <div className="title my5">{t(L.UniqueBonus)}</div>
+               <div className="title my5">{$t(L.UniqueBonus)}</div>
                <div className="h5" />
-               {html(desc(), "render-html")}
+               {html(desc(), { className: "render-html" })}
             </div>
          ) : null}
          <div className="divider" />
@@ -113,7 +113,7 @@ export function ShipBlueprintComp({
       return (
          <div className="col g5 text-dimmed" style={{ width, height }}>
             <TextureComp name="Others/Drill" width={24 * 3} />
-            <div>{t(L.UnderDevelopment)}</div>
+            <div>{$t(L.UnderDevelopment)}</div>
             <div className="h20" />
          </div>
       );

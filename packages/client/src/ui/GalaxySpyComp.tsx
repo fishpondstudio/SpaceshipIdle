@@ -12,9 +12,9 @@ import { getShipClass } from "../game/logic/TechLogic";
 import { ShipImageComp } from "../game/ShipImageComp";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
-import { RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { ResourceListComp } from "./components/ResourceListComp";
 import { TextureComp } from "./components/TextureComp";
 import { playClick, playError } from "./Sound";
@@ -48,7 +48,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
                            <div className="mi">security</div>
                         </td>
                         <td>
-                           <div className="ml5">{t(L.MatchmakingDefense)}</div>
+                           <div className="ml5 nowrap">{$t(L.MatchmakingDefense)}</div>
                         </td>
                         <td className="w100"></td>
                         <td className="text-right">{formatNumber(enemyHp)}</td>
@@ -63,7 +63,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
                            <div className="mi">swords</div>
                         </td>
                         <td>
-                           <div className="ml5">{t(L.MatchmakingAttack)}</div>
+                           <div className="ml5 nowrap">{$t(L.MatchmakingAttack)}</div>
                         </td>
                         <td className="w100"></td>
                         <td className="text-right">{formatNumber(enemyDps)}</td>
@@ -78,7 +78,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
                            <div className="mi">cards_star</div>
                         </td>
                         <td>
-                           <div className="ml5">{t(L.MatchmakingScore)}</div>
+                           <div className="ml5 nowrap">{$t(L.MatchmakingScore)}</div>
                         </td>
                         <td className="w100"></td>
                         <td className="text-right">{formatNumber(enemyScore)}</td>
@@ -96,8 +96,9 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
    return (
       <>
          <div className="panel">
-            <div className="title">Cost</div>
-            <div className="h5" />1 <TextureComp name="Others/Trophy16" className="inline-middle" /> Victory Point
+            <div className="title">{$t(L.Cost)}</div>
+            <div className="h5" />1 <TextureComp name="Others/Trophy16" className="inline-middle" />{" "}
+            {$t(L.VictoryPoint)}
          </div>
          <div className="h10" />
          <button
@@ -116,7 +117,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
             <FloatingTip
                label={
                   <>
-                     <div>{t(L.GatherIntelligenceTooltip)}</div>
+                     <div>{$t(L.GatherIntelligenceTooltip)}</div>
                      <div className="h5" />
                      <div className="flex-table mx-10">
                         <ResourceListComp res={{ VictoryPoint: -1 }} />
@@ -126,7 +127,7 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
             >
                <div className="row">
                   <div className="mi sm">visibility</div>
-                  <div>{t(L.GatherIntelligence)}</div>
+                  <div>{$t(L.GatherIntelligence)}</div>
                </div>
             </FloatingTip>
          </button>
@@ -136,15 +137,13 @@ export function GalaxySpyComp({ planet }: { planet: Planet }): React.ReactNode {
 
 function StatDiffComp({ yours, theirs }: { yours: number; theirs: number }): React.ReactNode {
    const diff = theirs - yours;
-   return (
-      <RenderHTML
-         html={t(
-            L.StatCompDescHTML,
-            formatNumber(theirs),
-            formatNumber(yours),
-            formatDelta(diff),
-            mathSign(diff) + formatPercent(diff / yours),
-         )}
-      />
+   return html(
+      $t(
+         L.StatCompDescHTML$1$2$3$4,
+         formatNumber(theirs),
+         formatNumber(yours),
+         formatDelta(diff),
+         mathSign(diff) + formatPercent(diff / yours),
+      ),
    );
 }

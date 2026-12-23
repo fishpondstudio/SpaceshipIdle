@@ -13,10 +13,10 @@ import {
 } from "../game/logic/CatalystLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
-import { RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
 import { playClick, playError } from "./Sound";
@@ -24,7 +24,7 @@ import { playClick, playError } from "./Sound";
 export function CatalystPage(): React.ReactNode {
    refreshOnTypedEvent(GameStateUpdated);
    return (
-      <SidebarComp title={t(L.TabCatalyst)}>
+      <SidebarComp title={$t(L.TabCatalyst)}>
          <div className="h10" />
          {CatalystCatList.map((cat, idx) => {
             const previousCat = getPreviousCatalystCat(cat);
@@ -59,7 +59,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
    if (selected === catalyst) {
       if (G.runtime.leftStat.isCatalystActivated(catalyst)) {
          header = (
-            <FloatingTip label={t(L.CatalystActivated)}>
+            <FloatingTip label={$t(L.CatalystActivated)}>
                <div>
                   <div className="row g5">
                      <div className="mi sm text-green">check_circle</div>
@@ -71,7 +71,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
          );
       } else {
          header = (
-            <FloatingTip label={t(L.CatalystNotActivated)}>
+            <FloatingTip label={$t(L.CatalystNotActivated)}>
                <div>
                   <div className="row g5">
                      <div className="mi sm text-red">do_not_disturb_on</div>
@@ -85,7 +85,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
    } else {
       if (canChooseCatalystCat(cat, G.runtime)) {
          header = (
-            <FloatingTip label={<RenderHTML html={t(L.SelectCatalystTooltipHTML)} />}>
+            <FloatingTip label={html($t(L.SelectCatalystTooltipHTML))}>
                <div
                   className="pointer"
                   onClick={() => {
@@ -108,7 +108,7 @@ function CatalystItem({ catalyst, cat }: { catalyst: Catalyst; cat: CatalystCat 
          );
       } else {
          header = (
-            <FloatingTip label={t(L.YouHaveToActivateThePreviousCatalystFirst)}>
+            <FloatingTip label={$t(L.YouHaveToActivateThePreviousCatalystFirst)}>
                <div className="pointer">
                   <div className="row g5">
                      <div className="mi sm">lock</div>

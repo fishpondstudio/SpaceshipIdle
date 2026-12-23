@@ -16,7 +16,7 @@ import { addResource, getStat } from "../game/logic/ResourceLogic";
 import { Runtime } from "../game/logic/Runtime";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { AddonComp } from "./components/AddonComp";
 import { DefeatedHeaderComp, VictoryHeaderComp } from "./components/BattleResultHeader";
@@ -87,9 +87,9 @@ export function PeaceTreatyModal({
          )}
          <div className="row text-lg">
             <TextureComp name="Others/Spaceship24" width={48} />
-            <div>{t(L.SpaceshipPrefix, G.save.state.name)}</div>
+            <div>{$t(L.SpaceshipPrefix$1, G.save.state.name)}</div>
             <div className="f1" />
-            <div>{t(L.SpaceshipPrefix, name)}</div>
+            <div>{$t(L.SpaceshipPrefix$1, name)}</div>
             <TextureComp name={texture} width={48} />
          </div>
          <div className="h10" />
@@ -111,7 +111,7 @@ export function PeaceTreatyModal({
             <div className="f1 panel stretch">
                <div className="row">
                   <div className="f1">
-                     <TextureComp name="Others/Trophy16" className="inline-middle" /> {t(L.VictoryPoint)}
+                     <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
                   </div>
                   <NumberSelect
                      value={battleResult.current.resources.get("VictoryPoint") ?? 0}
@@ -145,7 +145,7 @@ export function PeaceTreatyModal({
                })}
                <div className="row">
                   <div className="f1">
-                     <TextureComp name="Others/XP" className="inline-middle" /> {t(L.XP)}
+                     <TextureComp name="Others/XP" className="inline-middle" /> {$t(L.XP)}
                   </div>
                   <div>{formatNumber(battleResult.current.resources.get("XP") ?? 0)}</div>
                </div>
@@ -216,11 +216,14 @@ export function PeaceTreatyModal({
                w={350}
                label={
                   <>
-                     <div>
-                        You have <b>{peaceTreatyScore}</b> peace treaty score and the war reparation cannot exceed this.
-                        Your first Victory Point and Add-on are free. Your remaining <b>{leftOver}</b> peace treaty
-                        score is converted to <b>{formatNumber(battleResult.current.resources.get("XP") ?? 0)}</b> XP
-                     </div>
+                     {html(
+                        $t(
+                           L.PeaceTreatyScoreDescHTML$1$2$3,
+                           peaceTreatyScore,
+                           leftOver,
+                           formatNumber(battleResult.current.resources.get("XP") ?? 0),
+                        ),
+                     )}
                      <div className="h5" />
                      <div className="flex-table mx-10">
                         {rewardBreakdown.map((b) => (
@@ -235,7 +238,7 @@ export function PeaceTreatyModal({
             >
                <div className="row g5">
                   <div className="mi">signature</div>
-                  <div>Sign Peace Treaty</div>
+                  <div>{$t(L.SignPeaceTreaty)}</div>
                </div>
             </FloatingTip>
          </button>

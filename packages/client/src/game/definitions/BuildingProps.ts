@@ -1,5 +1,5 @@
 import type { ValueOf } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import type { ElementSymbol } from "../PeriodicTable";
 import type { Ability } from "./Ability";
 import type { BuildingType } from "./BuildingType";
@@ -33,9 +33,9 @@ export interface IBuildingProp {
 }
 
 export const DamageTypeLabel: Record<DamageType, () => string> = {
-   [DamageType.Kinetic]: () => t(L.Kinetic),
-   [DamageType.Explosive]: () => t(L.Explosive),
-   [DamageType.Energy]: () => t(L.Energy),
+   [DamageType.Kinetic]: () => $t(L.Kinetic),
+   [DamageType.Explosive]: () => $t(L.Explosive),
+   [DamageType.Energy]: () => $t(L.Energy),
 };
 
 export type Property = [number, number];

@@ -26,11 +26,11 @@ import { calcSpaceshipXP, getStat, resourceOf } from "../game/logic/ResourceLogi
 import { getShipBlueprint } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { FloatingTip } from "./components/FloatingTip";
 import { HamburgerMenuComp } from "./components/HamburgerMenuComp";
-import { html, RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { MatchmakingModal } from "./MatchmakingModal";
 import { VictoryPointPerHourRowComp } from "./VictoryPointPerHourRowComp";
@@ -82,7 +82,7 @@ export function ShipInfoPanel(): React.ReactNode {
             label={
                <div className="flex-table mx-10">
                   <div className="row">
-                     <div className="f1">{t(L.MatchmakingQualified)}</div>
+                     <div className="f1">{$t(L.MatchmakingQualified)}</div>
                      <div>
                         {highlight ? (
                            <div className="mi sm text-green">check_circle</div>
@@ -92,32 +92,32 @@ export function ShipInfoPanel(): React.ReactNode {
                      </div>
                   </div>
                   <div className="row">
-                     <div className="f1">{t(L.VictoryPoint)}</div>
+                     <div className="f1">{$t(L.VictoryPoint)}</div>
                      <div>
                         <TextureComp name="Others/Trophy16" className="inline-middle" /> {formatNumber(vp.current)}
                      </div>
                   </div>
                   <div className="row fstart">
                      <div className="f1">
-                        <div>{t(L.VictoryRate)}</div>
+                        <div>{$t(L.VictoryRate)}</div>
                         <div className="text-space text-xs">
-                           - {t(L.TotalVictory)}: {formatNumber(victory)}
+                           - {$t(L.TotalVictory)}: {formatNumber(victory)}
                         </div>
                         <div className="text-space text-xs">
-                           - {t(L.TotalDefeat)}: {formatNumber(defeat)}
+                           - {$t(L.TotalDefeat)}: {formatNumber(defeat)}
                         </div>
                      </div>
                      <div>{formatPercent(divide(victory, victory + defeat))}</div>
                   </div>
                   <div className="row">
-                     <div className="f1">{t(L.WinningStreak)}</div>
+                     <div className="f1">{$t(L.WinningStreak)}</div>
                      <div>{formatNumber(getStat("WinningStreak", G.save.state.stats))}</div>
                   </div>
                   <div className="row fstart">
                      <WarmongerPenaltyRowComp />
                   </div>
                   <div className="row">
-                     <div className="f1">{t(L.BackstabberPenalty)}</div>
+                     <div className="f1">{$t(L.BackstabberPenalty)}</div>
                      <div>{getStat("Backstabber", G.save.state.stats)}</div>
                   </div>
                   <VictoryPointPerHourRowComp />
@@ -149,16 +149,14 @@ export function ShipInfoPanel(): React.ReactNode {
          </FloatingTip>
          <div className="divider vertical" />
          <FloatingTip
-            label={
-               <RenderHTML
-                  html={t(
-                     L.HPTooltipHTML,
-                     formatNumber(G.runtime.leftStat.maxHp),
-                     formatNumber(G.save.state.tiles.size),
-                     formatNumber(getShipBlueprint(G.save.state).length),
-                  )}
-               />
-            }
+            label={html(
+               $t(
+                  L.HPTooltipHTML$1$2$3,
+                  formatNumber(G.runtime.leftStat.maxHp),
+                  formatNumber(G.save.state.tiles.size),
+                  formatNumber(getShipBlueprint(G.save.state).length),
+               ),
+            )}
          >
             <div className="block" style={{ width: 90 }}>
                <TextureComp name="Others/HP24" />
@@ -171,9 +169,7 @@ export function ShipInfoPanel(): React.ReactNode {
             </div>
          </FloatingTip>
          <div className="divider vertical" />
-         <FloatingTip
-            label={<RenderHTML html={t(L.RawActualDPSHTML, formatNumber(actualDPS), formatNumber(rawDPS))} />}
-         >
+         <FloatingTip label={html($t(L.RawActualDPSHTML$1$2, formatNumber(actualDPS), formatNumber(rawDPS)))}>
             <div className="block" style={{ width: 90 }}>
                <TextureComp name="Others/Damage24" />
                <div className="f1 text-right">
@@ -187,15 +183,15 @@ export function ShipInfoPanel(): React.ReactNode {
             w={300}
             label={
                <>
-                  {html(t(L.XPTooltipHTMLV2, formatNumber(currentXP)))}
+                  {html($t(L.XPTooltipHTMLV2$1, formatNumber(currentXP)))}
                   <div className="flex-table mx-10 mt5">
                      <div className="row">
-                        <div className="f1">{t(L.XpSFromWeapons)}</div>
+                        <div className="f1">{$t(L.XpSFromWeapons)}</div>
                         <div>{formatDelta(xpPecSec)}</div>
                      </div>
                      <div className="row fstart">
                         <div className="f1">
-                           <div>{t(L.ExtraXpS)}</div>
+                           <div>{$t(L.ExtraXpS)}</div>
                            {G.runtime.leftStat.extraXPPerSecond.detail.map((m) => {
                               if (m.value === 0) return null;
                               return (
@@ -208,7 +204,7 @@ export function ShipInfoPanel(): React.ReactNode {
                         <div className="text-green">+{formatPercent(G.runtime.leftStat.extraXPPerSecond.value)}</div>
                      </div>
                      <div className="row">
-                        <div className="f1">{t(L.TotalXpS)}</div>
+                        <div className="f1">{$t(L.TotalXpS)}</div>
                         <div>{formatDelta(xpDelta)}</div>
                      </div>
                   </div>
@@ -312,19 +308,19 @@ function ElementTooltip(): React.ReactNode {
       <>
          <div className="flex-table mx-10">
             <div className="row">
-               <div className="f1">{t(L.CurrentTotalQuantum)}</div>
+               <div className="f1">{$t(L.CurrentTotalQuantum)}</div>
                <div>{formatNumber(totalQuantum)}</div>
             </div>
             <div className="row">
-               <div className="f1">{t(L.QuantumRequiredForNextElement)}</div>
+               <div className="f1">{$t(L.QuantumRequiredForNextElement)}</div>
                <div className="text-right">{formatNumber(nextElementQuantum)}</div>
             </div>
             <div className="row">
-               <div className="f1">{t(L.ProgressTowardsNextElement)}</div>
+               <div className="f1">{$t(L.ProgressTowardsNextElement)}</div>
                <div>{formatPercent((totalXP - prevElementXP) / (nextElementXP - prevElementXP))}</div>
             </div>
             <div className="row">
-               <div className="f1">{t(L.TimeUntilNextElement)}</div>
+               <div className="f1">{$t(L.TimeUntilNextElement)}</div>
                <div>{formatHMS((1000 * (nextElementXP - totalXP)) / xpDelta)}</div>
             </div>
          </div>
@@ -332,9 +328,9 @@ function ElementTooltip(): React.ReactNode {
          <table className="w100">
             <thead>
                <tr>
-                  <th className="text-left">{t(L.ElementThisRun)}</th>
-                  <th className="text-right">{t(L.HP)}</th>
-                  <th className="text-right">{t(L.DMG)}</th>
+                  <th className="text-left">{$t(L.ElementThisRun)}</th>
+                  <th className="text-right">{$t(L.HP)}</th>
+                  <th className="text-right">{$t(L.DMG)}</th>
                </tr>
             </thead>
             <tbody>
@@ -345,7 +341,7 @@ function ElementTooltip(): React.ReactNode {
                         <tr key={element}>
                            <td colSpan={2}>
                               <div className="row g5">
-                                 <div>{t(element)}</div>
+                                 <div>{element}</div>
                                  <div className="text-space text-xs">({getElementDesc(element, 1)})</div>
                                  <div className="f1" />
                               </div>
@@ -359,7 +355,7 @@ function ElementTooltip(): React.ReactNode {
                         <tr key={element}>
                            <td>
                               <div className="row g5">
-                                 <div>{t(element)}</div>
+                                 <div>{element}</div>
                                  <div className="text-space text-xs">({getBuildingName(effect)})</div>
                                  <div className="f1" />
                               </div>
@@ -376,9 +372,9 @@ function ElementTooltip(): React.ReactNode {
          <table className="w100">
             <thead>
                <tr>
-                  <th className="text-left">{t(L.PermanentElement)}</th>
-                  <th className="text-right">{t(L.HP)}</th>
-                  <th className="text-right">{t(L.DMG)}</th>
+                  <th className="text-left">{$t(L.PermanentElement)}</th>
+                  <th className="text-right">{$t(L.HP)}</th>
+                  <th className="text-right">{$t(L.DMG)}</th>
                </tr>
             </thead>
             <tbody>
@@ -389,7 +385,7 @@ function ElementTooltip(): React.ReactNode {
                         <tr key={element}>
                            <td colSpan={2}>
                               <div className="row g5">
-                                 <div>{t(element)}</div>
+                                 <div>{element}</div>
                                  <div className="text-space text-xs">({getElementDesc(element, 1)})</div>
                                  <div className="f1" />
                               </div>
@@ -402,7 +398,7 @@ function ElementTooltip(): React.ReactNode {
                      return (
                         <tr key={element}>
                            <td className="row g5">
-                              <div>{t(element)}</div>
+                              <div>{element}</div>
                               <div className="text-space text-xs">({getBuildingName(effect)})</div>
                               <div className="f1" />
                            </td>
@@ -430,7 +426,7 @@ function QuantumTooltip(): React.ReactNode {
    return (
       <>
          <div className="row">
-            <div className="f1">Used/Total Quantum</div>
+            <div className="f1">{$t(L.UsedTotalQuantum)}</div>
             <div>
                {formatNumber(usedQuantum)}/{formatNumber(totalQuantum)}
             </div>
@@ -438,19 +434,19 @@ function QuantumTooltip(): React.ReactNode {
          <div className="divider mx-10 mt5"></div>
          <div className="flex-table mx-10">
             <div className="row">
-               <div className="f1">{t(L.CurrentTotalXp)}</div>
+               <div className="f1">{$t(L.CurrentTotalXp)}</div>
                <div>{formatNumber(totalXP)}</div>
             </div>
             <div className="row alt">
-               <div className="f1">XP Required for Next Quantum</div>
+               <div className="f1">{$t(L.XPRequiredForNextQuantum)}</div>
                <div>{formatNumber(nextQuantumXP)}</div>
             </div>
             <div className="row">
-               <div className="f1">Progress Towards Next Quantum</div>
+               <div className="f1">{$t(L.ProgressTowardsNextQuantum)}</div>
                <div>{formatPercent(progressTowardsNextQuantum)}</div>
             </div>
             <div className="row alt">
-               <div className="f1">Time Until Next Quantum</div>
+               <div className="f1">{$t(L.TimeUntilNextQuantum)}</div>
                <div>{formatHMS(timeUntilNextQuantum)}</div>
             </div>
          </div>

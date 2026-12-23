@@ -10,7 +10,7 @@ import { getBuildingName, getDamagePerFire, getHP, getUnlockableBuildings } from
 import { DefaultMultipliers } from "../game/logic/IMultiplier";
 import { getTechForBuilding, getTechName, getTechShipClass } from "../game/logic/TechLogic";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { TextureComp } from "./components/TextureComp";
@@ -30,11 +30,11 @@ export function WeaponListModal(): React.ReactNode {
          <div className="panel m10 row p0">
             <div />
             <div className="mi">sort</div>
-            <div className="f1">{t(L.SortAndGroupBy)}</div>
+            <div className="f1">{$t(L.SortAndGroupBy)}</div>
             <SegmentedControl
                data={[
-                  { label: t(L.WeaponTech), value: "tech" },
-                  { label: t(L.WeaponType), value: "type" },
+                  { label: $t(L.WeaponTech), value: "tech" },
+                  { label: $t(L.WeaponType), value: "type" },
                ]}
                onChange={(value) => setSortBy(value as SortBy)}
                value={sortBy}
@@ -46,14 +46,14 @@ export function WeaponListModal(): React.ReactNode {
                   <tr>
                      <th></th>
                      <th></th>
-                     <th className="text-right">{t(L.HP)}</th>
-                     <th className="text-right">{t(L.ArmorShort)}</th>
-                     <th className="text-right">{t(L.ShieldShort)}</th>
-                     <th className="text-right">{t(L.DeflectionShort)}</th>
-                     <th className="text-right">{t(L.EvasionShort)}</th>
-                     <th className="text-right">{t(L.DamageAndCooldownShort)}</th>
-                     <th className="text-right">{t(L.ProjectilePerFireAndSpeedShort)}</th>
-                     <th className="text-left">{t(L.Ability)}</th>
+                     <th className="text-right">{$t(L.HP)}</th>
+                     <th className="text-right">{$t(L.ArmorShort)}</th>
+                     <th className="text-right">{$t(L.ShieldShort)}</th>
+                     <th className="text-right">{$t(L.DeflectionShort)}</th>
+                     <th className="text-right">{$t(L.EvasionShort)}</th>
+                     <th className="text-right">{$t(L.DamageAndCooldownShort)}</th>
+                     <th className="text-right">{$t(L.ProjectilePerFireAndSpeedShort)}</th>
+                     <th className="text-left">{$t(L.Ability)}</th>
                   </tr>
                </thead>
                <tbody>
@@ -102,7 +102,7 @@ export function WeaponListModal(): React.ReactNode {
                               <div>
                                  {formatNumber((dmgPerFire * def.damagePct) / def.projectiles)}
                                  {" / "}
-                                 {t(L.AbilityDurationSeconds, def.fireCooldown)}
+                                 {$t(L.AbilityDurationSeconds$1, def.fireCooldown)}
                               </div>
                               <div className="text-xs text-space">{DamageTypeLabel[def.damageType]()}</div>
                            </td>
@@ -117,8 +117,8 @@ export function WeaponListModal(): React.ReactNode {
                                     <div className="f1">
                                        <div className="text-xs">{StatusEffects[def.ability.effect].name()}</div>
                                        <div className="text-xs text-space">
-                                          {t(
-                                             L.AbilityDurationSeconds,
+                                          {$t(
+                                             L.AbilityDurationSeconds$1,
                                              def.ability.duration(building, 1, DefaultMultipliers),
                                           )}
                                           {" / "}

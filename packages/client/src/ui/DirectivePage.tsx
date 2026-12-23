@@ -8,9 +8,9 @@ import { getDirectives, hasUnlockedDirective } from "../game/logic/DirectiveLogi
 import { getStat } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
-import { html, RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
 import { playBling, playUpgrade } from "./Sound";
@@ -23,7 +23,7 @@ export function DirectivePage(): React.ReactNode {
          title={
             <div className="row g5">
                <TextureComp name="Others/Directive24" />
-               <div className="f1">Directives</div>
+               <div className="f1">{$t(L.Directives)}</div>
             </div>
          }
       >
@@ -36,11 +36,11 @@ export function DirectivePage(): React.ReactNode {
                return (
                   <div key={shipClass} className="panel m10">
                      <div className="row">
-                        <div className="f1">{t(L.XClassDirective, def.name())}</div>
+                        <div className="f1">{$t(L.$1ClassDirective, def.name())}</div>
                      </div>
                      <div className="text-sm mt5">
                         <TextureComp name={"Others/Directive"} className="inline-middle" />{" "}
-                        <RenderHTML element="span" html={Bonus[selected].desc(G.runtime)} className="render-html" />
+                        {html(Bonus[selected].desc(G.runtime), { element: "span", className: "render-html" })}
                      </div>
                   </div>
                );
@@ -52,11 +52,11 @@ export function DirectivePage(): React.ReactNode {
                <FloatingTip
                   disabled={unlocked}
                   key={shipClass}
-                  label={html(t(L.UnlockDirectiveDescHTML, def.name()), "render-html")}
+                  label={html($t(L.UnlockDirectiveDescHTML$1, def.name()), { className: "render-html" })}
                >
                   <div className={cls("panel m10 p0", unlocked ? null : "text-dimmed")}>
                      <div className="row m10">
-                        <div className="f1">{t(L.XClassDirective, def.name())}</div>
+                        <div className="f1">{$t(L.$1ClassDirective, def.name())}</div>
                         {unlocked ? null : <div className="mi">lock</div>}
                      </div>
                      <div className="text-sm mt5">
@@ -66,12 +66,7 @@ export function DirectivePage(): React.ReactNode {
                               <div className="row my5 mx10">
                                  <div>
                                     <TextureComp name={"Others/Directive"} className="inline-middle" />{" "}
-                                    <RenderHTML
-                                       element="span"
-                                       key={bonus}
-                                       html={Bonus[bonus].desc(G.runtime)}
-                                       className="render-html"
-                                    />
+                                    {html(Bonus[bonus].desc(G.runtime), { element: "span", className: "render-html" })}
                                  </div>
                                  <div className="f1" />
                                  <button
@@ -88,7 +83,7 @@ export function DirectivePage(): React.ReactNode {
                                        GameStateUpdated.emit();
                                     }}
                                  >
-                                    {t(L.Issue)}
+                                    {$t(L.Issue)}
                                  </button>
                               </div>
                            </React.Fragment>
@@ -114,7 +109,7 @@ function VictoryPointPerHourComp(): React.ReactNode {
                <Progress value={(100 * getStat("VictoryPointTimer", G.save.state.stats) * SECOND) / HOUR} />
                <div className="row text-sm mt5">
                   <div className="f1">
-                     +{formatNumber(vpPerHour)} {t(L.VictoryPoint)}
+                     +{formatNumber(vpPerHour)} {$t(L.VictoryPoint)}
                   </div>
                   <div className="text-space">{formatHMS(timeLeft)}</div>
                </div>

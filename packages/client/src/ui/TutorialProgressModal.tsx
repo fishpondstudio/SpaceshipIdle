@@ -2,10 +2,10 @@ import { clearFlag, cls, formatNumber } from "@project/shared/src/utils/Helper";
 import { GameStateFlags, GameStateUpdated } from "../game/GameState";
 import { Tutorial } from "../game/Tutorial";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { FloatingTip } from "./components/FloatingTip";
-import { html, RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { RequestHighlighter } from "./Highlighter";
 import { playClick } from "./Sound";
 
@@ -38,10 +38,10 @@ export function TutorialProgressModal(): React.ReactNode {
                         <div className="mi fstart">circle</div>
                      )}
                      <div className="f1">
-                        <FloatingTip label={<RenderHTML html={step.desc()} />}>
+                        <FloatingTip label={html(step.desc())}>
                            <div className={cls(active ? "text-space" : null)}>{step.name()}</div>
                         </FloatingTip>
-                        {active ? html(step.desc(), "text-sm text-dimmed") : null}
+                        {active ? html(step.desc(), { className: "text-sm text-dimmed" }) : null}
                      </div>
                      {!unfinished || active ? (
                         <div className={cls(progress >= total ? "text-dimmed" : null)}>
@@ -64,7 +64,7 @@ export function TutorialProgressModal(): React.ReactNode {
                   GameStateUpdated.emit();
                }}
             >
-               {t(L.SkipTutorial)}
+               {$t(L.SkipTutorial)}
             </button>
          </div>
       </div>

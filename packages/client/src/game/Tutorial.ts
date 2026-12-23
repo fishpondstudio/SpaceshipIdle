@@ -4,7 +4,7 @@ import TutorialMove from "../assets/videos/TutorialMove.mp4?url";
 import TutorialMultiselect from "../assets/videos/TutorialMultiselect.mp4?url";
 import TutorialRecycle from "../assets/videos/TutorialRecycle.mp4?url";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import {
    CatalystTabElementId,
    ElementTabElementId,
@@ -27,15 +27,15 @@ export interface ITutorial {
 
 export const Tutorial: ITutorial[] = [
    {
-      name: () => t(L.TutorialBuildXModules, 6),
-      desc: () => t(L.TutorialBuild6ModulesDescHTML),
+      name: () => $t(L.TutorialBuild$1Modules, 6),
+      desc: () => $t(L.TutorialBuild6ModulesDescHTML),
       progress: (gs) => {
          return [gs.tiles.size, 6];
       },
    },
    {
-      name: () => t(L.TutorialUpgradeXLevels, 20),
-      desc: () => t(L.TutorialUpgradeXLevelsDescHTML),
+      name: () => $t(L.TutorialUpgrade$1Levels, 20),
+      desc: () => $t(L.TutorialUpgradeXLevelsDescHTML),
       progress: (gs) => {
          let result = 0;
          for (const [tile, data] of gs.tiles) {
@@ -45,24 +45,24 @@ export const Tutorial: ITutorial[] = [
       },
    },
    {
-      name: () => t(L.TutorialResearchXTech, 4),
-      desc: () => t(L.TutorialResearch8TechDescHTML),
+      name: () => $t(L.TutorialResearch$1Tech, 4),
+      desc: () => $t(L.TutorialResearch8TechDescHTML),
       progress: (gs) => {
          return [gs.unlockedTech.size, 4];
       },
       elementId: ResearchTabElementId,
    },
    {
-      name: () => t(L.TutorialPickCatalyst, t(L.CatalystCatX, numberToRoman(1)!)),
-      desc: () => t(L.TutorialPickCatalystDescHTML),
+      name: () => $t(L.TutorialPickCatalyst$1, $t(L.CatalystCat$1, numberToRoman(1)!)),
+      desc: () => $t(L.TutorialPickCatalystDescHTML),
       progress: (gs) => {
          return [gs.selectedCatalysts.size, 1];
       },
       elementId: CatalystTabElementId,
    },
    {
-      name: () => t(L.TutorialActivateCatalyst, t(L.CatalystCatX, numberToRoman(1)!)),
-      desc: () => t(L.TutorialActivateCatalystDescHTML),
+      name: () => $t(L.TutorialActivateCatalyst$1, $t(L.CatalystCat$1, numberToRoman(1)!)),
+      desc: () => $t(L.TutorialActivateCatalystDescHTML),
       progress: (gs, rt) => {
          return [
             mReduceOf(gs.selectedCatalysts, (prev, k, v) => prev + (rt.leftStat.isCatalystActivated(v) ? 1 : 0), 0),
@@ -71,38 +71,38 @@ export const Tutorial: ITutorial[] = [
       },
    },
    {
-      name: () => t(L.TutorialDiscoverXElement, 1),
-      desc: () => t(L.TutorialDiscover1ElementDescHTML),
+      name: () => $t(L.TutorialDiscover$1Element, 1),
+      desc: () => $t(L.TutorialDiscover1ElementDescHTML),
       progress: (gs) => {
          return [getStat("Element", gs.stats), 1];
       },
    },
    {
-      name: () => t(L.TutorialAssignElement, 1),
-      desc: () => t(L.TutorialAssignElementDescHTML),
+      name: () => $t(L.TutorialAssignElement$1, 1),
+      desc: () => $t(L.TutorialAssignElementDescHTML),
       progress: (gs) => {
          return [mReduceOf(gs.elements, (prev, k, v) => prev + (k === "H" ? v.amount : v.hp + v.damage), 0), 1];
       },
       elementId: ElementTabElementId,
    },
    {
-      name: () => t(L.TutorialUseTimeWarp),
-      desc: () => t(L.TutorialUseTimeWarpDescHTML),
+      name: () => $t(L.TutorialUseTimeWarp),
+      desc: () => $t(L.TutorialUseTimeWarpDescHTML),
       progress: (gs) => {
          return [hasFlag(gs.flags, GameStateFlags.UsedWarp) ? 1 : 0, 1];
       },
       elementId: WarpElementId,
    },
    {
-      name: () => t(L.TutorialBuildXModules, 20),
-      desc: () => t(L.TutorialBuild20ModulesDescHTML),
+      name: () => $t(L.TutorialBuild$1Modules, 20),
+      desc: () => $t(L.TutorialBuild20ModulesDescHTML),
       progress: (gs) => {
          return [gs.tiles.size, 20];
       },
    },
    {
-      name: () => t(L.TutorialBattleWithSpacePirate),
-      desc: () => t(L.TutorialBattleWithSpacePirateDescHTML),
+      name: () => $t(L.TutorialBattleWithSpacePirate),
+      desc: () => $t(L.TutorialBattleWithSpacePirateDescHTML),
       progress: (gs, rt) => {
          const galaxy = rt.leftSave.data.galaxy;
          for (const starSystem of galaxy.starSystems) {
@@ -117,8 +117,8 @@ export const Tutorial: ITutorial[] = [
       elementId: GalaxyTabElementId,
    },
    {
-      name: () => t(L.TutorialNegotiateWarReparation),
-      desc: () => t(L.TutorialNegotiateWarReparationDescHTML),
+      name: () => $t(L.TutorialNegotiateWarReparation),
+      desc: () => $t(L.TutorialNegotiateWarReparationDescHTML),
       progress: (gs, rt) => {
          for (const [addon, data] of gs.addons) {
             if (data.amount > 0) {
@@ -132,8 +132,8 @@ export const Tutorial: ITutorial[] = [
       },
    },
    {
-      name: () => t(L.TutorialEquipAddon),
-      desc: () => t(L.TutorialEquipAddonDescHTML),
+      name: () => $t(L.TutorialEquipAddon),
+      desc: () => $t(L.TutorialEquipAddonDescHTML),
       progress: (gs, rt) => {
          for (const [addon, data] of gs.addons) {
             if (data.tile) {
@@ -144,8 +144,8 @@ export const Tutorial: ITutorial[] = [
       },
    },
    {
-      name: () => t(L.TutorialDeclareFriendship),
-      desc: () => t(L.TutorialDeclareFriendshipDescHTML),
+      name: () => $t(L.DeclareFriendship),
+      desc: () => $t(L.TutorialDeclareFriendshipDescHTML),
       progress: (gs, rt) => {
          const galaxy = rt.leftSave.data.galaxy;
          for (const starSystem of galaxy.starSystems) {
@@ -159,8 +159,8 @@ export const Tutorial: ITutorial[] = [
       },
    },
    {
-      name: () => t(L.TutorialIssueSkiffClassDirective),
-      desc: () => t(L.TutorialIssueSkiffClassDirectiveDescHTML),
+      name: () => $t(L.TutorialIssueSkiffClassDirective),
+      desc: () => $t(L.TutorialIssueSkiffClassDirectiveDescHTML),
       progress: (gs, rt) => {
          if (gs.selectedDirectives.has("Skiff")) {
             return [1, 1];
@@ -169,8 +169,8 @@ export const Tutorial: ITutorial[] = [
       },
    },
    {
-      name: () => t(L.TutorialPrestigeAndUpgradePermanentElement),
-      desc: () => t(L.TutorialPrestigeAndUpgradePermanentElementDescHTML),
+      name: () => $t(L.TutorialPrestigeAndUpgradePermanentElement),
+      desc: () => $t(L.TutorialPrestigeAndUpgradePermanentElementDescHTML),
       progress: (gs, rt) => {
          return [0, 1];
       },

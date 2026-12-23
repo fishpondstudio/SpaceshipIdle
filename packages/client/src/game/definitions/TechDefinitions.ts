@@ -1,5 +1,5 @@
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import type { Multipliers } from "../logic/IMultiplier";
 import type { Building } from "./Buildings";
 
@@ -20,37 +20,37 @@ export interface ITechDefinition {
 export class TechDefinitions {
    A1: ITechDefinition = {
       position: { x: 0, y: 0 },
-      name: () => t(L.TechLightArtillery),
+      name: () => $t(L.TechLightArtillery),
       requires: [],
       unlockBuildings: ["AC30"],
    };
    A2: ITechDefinition = {
       position: { x: 0, y: 1 },
-      name: () => t(L.TechMissile),
+      name: () => $t(L.TechMissile),
       requires: [],
       unlockBuildings: ["MS1"],
    };
    A3: ITechDefinition = {
       position: { x: 1, y: 0 },
       requires: ["A1"],
-      name: () => t(L.TechArmoredArtillery),
+      name: () => $t(L.TechArmoredArtillery),
       unlockBuildings: ["AC30A"],
    };
    A4: ITechDefinition = {
       position: { x: 1, y: 1 },
       requires: ["A1"],
-      name: () => t(L.TechShieldedArtillery),
+      name: () => $t(L.TechShieldedArtillery),
       unlockBuildings: ["AC30B"],
    };
    A5: ITechDefinition = {
       position: { x: 1, y: 2 },
-      name: () => t(L.TechSystemRecovery),
+      name: () => $t(L.TechSystemRecovery),
       requires: ["A2"],
       unlockBuildings: ["MS1A"],
    };
    A6: ITechDefinition = {
       position: { x: 1, y: 3 },
-      name: () => t(L.TechReinforcedDefense),
+      name: () => $t(L.TechReinforcedDefense),
       requires: ["A2"],
       unlockBuildings: ["MS1B"],
    };
@@ -58,186 +58,186 @@ export class TechDefinitions {
    A7: ITechDefinition = {
       position: { x: 2, y: 0 },
       requires: ["A3", "A4"],
-      name: () => t(L.TechRapidFire),
+      name: () => $t(L.TechRapidFire),
       unlockBuildings: ["AC30x3"],
    };
    // A8: ITechDefinition = {
    //    position: { x: 2, y: 1 },
-   //    name: () => t(L.TechArmorPiercing),
+   //    name: () => $t(L.TechArmorPiercing),
    //    requires: ["A4"],
    //    unlockBuildings: [],
    // };
    // A9: ITechDefinition = {
    //    position: { x: 2, y: 2 },
-   //    name: () => t(L.CriticalStrike),
+   //    name: () => $t(L.CriticalStrike),
    //    requires: ["A5"],
    //    unlockBuildings: [],
    // };
    A10: ITechDefinition = {
       position: { x: 2, y: 1 },
-      name: () => t(L.CriticalStrike),
+      name: () => $t(L.CriticalStrike),
       requires: ["A5", "A6"],
       unlockBuildings: ["MS1C"],
    };
    B1: ITechDefinition = {
       position: { x: 3, y: 0 },
-      name: () => t(L.TechMediumArtillery),
+      name: () => $t(L.TechMediumArtillery),
       requires: ["A7"],
       unlockBuildings: ["AC76"],
    };
    B2: ITechDefinition = {
       position: { x: 3, y: 1 },
       requires: ["A7", "A10"],
-      name: () => t(L.TechRailCannon),
+      name: () => $t(L.TechRailCannon),
       unlockBuildings: ["RC50"],
    };
 
    B3: ITechDefinition = {
       position: { x: 3, y: 2 },
       requires: ["A10"],
-      name: () => t(L.TechDamageControl),
+      name: () => $t(L.TechDamageControl),
       unlockBuildings: ["MS2"],
    };
    // B4: ITechDefinition = {
    //    position: { x: 3, y: 3 },
-   //    name: () => t(L.TechLightArtillery),
+   //    name: () => $t(L.TechLightArtillery),
    //    requires: [],
-   //    unlockUpgrades: [{ name: () => t(L.Size6x6), desc: () => t(L.Size6x6Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size6x6), desc: () => $t(L.Size6x6Desc) }],
    // };
 
    // B5: ITechDefinition = {
    //    position: { x: 4, y: 0 },
-   //    name: () => t(L.TechShieldCorrosion),
+   //    name: () => $t(L.TechShieldCorrosion),
    //    requires: ["B1"],
    //    unlockBuildings: ["AC76x2"],
    // };
    B6: ITechDefinition = {
       position: { x: 4, y: 0 },
       requires: ["B1"],
-      name: () => t(L.TechTwinMount),
+      name: () => $t(L.TechTwinMount),
       unlockBuildings: ["AC76x2"],
    };
    B7: ITechDefinition = {
       position: { x: 4, y: 1 },
       requires: ["B2"],
-      name: () => t(L.TechArmorPiercing),
+      name: () => $t(L.TechArmorPiercing),
       unlockBuildings: ["RC50A"],
    };
    B8: ITechDefinition = {
       position: { x: 4, y: 2 },
       requires: ["B3"],
-      name: () => t(L.TechEchoShield),
+      name: () => $t(L.TechEchoShield),
       unlockBuildings: ["MS2A"],
    };
    B9: ITechDefinition = {
       position: { x: 5, y: 0 },
       requires: ["B6"],
-      name: () => t(L.TechDeflectionDisruption),
+      name: () => $t(L.TechDeflectionDisruption),
       unlockBuildings: ["AC76A"],
    };
    B10: ITechDefinition = {
       position: { x: 5, y: 1 },
-      name: () => t(L.TechShieldBreaking),
+      name: () => $t(L.TechShieldBreaking),
       requires: ["B6", "B7"],
       unlockBuildings: ["RC50B"],
    };
    B11: ITechDefinition = {
       position: { x: 5, y: 2 },
       requires: ["B7", "B8"],
-      name: () => t(L.TechDebuffPurifier),
+      name: () => $t(L.TechDebuffPurifier),
       unlockBuildings: ["MS2B"],
    };
    // B12: ITechDefinition = {
    //    position: { x: 5, y: 3 },
-   //    name: () => t(L.TechLightArtillery),
+   //    name: () => $t(L.TechLightArtillery),
    //    requires: [],
-   //    unlockUpgrades: [{ name: () => t(L.Size6x6), desc: () => t(L.Size6x6Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size6x6), desc: () => $t(L.Size6x6Desc) }],
    // };
    C1: ITechDefinition = {
       position: { x: 6, y: 0 },
-      name: () => t(L.TechHeavyArtillery),
+      name: () => $t(L.TechHeavyArtillery),
       requires: ["B9"],
       unlockBuildings: ["AC130"],
    };
    C2: ITechDefinition = {
       position: { x: 6, y: 1 },
-      name: () => t(L.MediumRailCannon),
+      name: () => $t(L.MediumRailCannon),
       requires: ["B9", "B10"],
       unlockBuildings: ["RC100"],
    };
    C3: ITechDefinition = {
       position: { x: 6, y: 2 },
       requires: ["B10", "B11"],
-      name: () => t(L.TechLaserArray),
+      name: () => $t(L.TechLaserArray),
       unlockBuildings: ["LA1"],
    };
    C4: ITechDefinition = {
       position: { x: 6, y: 3 },
       requires: ["B11"],
-      name: () => t(L.TechBuffNullifier),
+      name: () => $t(L.TechBuffNullifier),
       unlockBuildings: ["MS3"],
    };
 
    C5: ITechDefinition = {
       position: { x: 7, y: 0 },
-      name: () => t(L.TechDefenseOverload),
+      name: () => $t(L.TechDefenseOverload),
       requires: ["C1"],
       unlockBuildings: ["AC130A"],
    };
    C6: ITechDefinition = {
       position: { x: 7, y: 1 },
-      name: () => t(L.TechReactiveRegen),
+      name: () => $t(L.TechReactiveRegen),
       requires: ["C2"],
       unlockBuildings: ["RC100A"],
    };
    C7: ITechDefinition = {
       position: { x: 7, y: 2 },
-      name: () => t(L.TechSlowBurn),
+      name: () => $t(L.TechSlowBurn),
       requires: ["C3", "C4"],
       unlockBuildings: ["LA1A"],
    };
    C8: ITechDefinition = {
       position: { x: 7, y: 3 },
-      name: () => t(L.TechDamageReclaim),
+      name: () => $t(L.TechDamageReclaim),
       requires: ["C4"],
       unlockBuildings: ["MS3A"],
    };
    C9: ITechDefinition = {
       position: { x: 8, y: 0 },
-      name: () => t(L.TechDefenseCluster),
+      name: () => $t(L.TechDefenseCluster),
       requires: ["C5"],
       unlockBuildings: ["AC130B"],
    };
    C10: ITechDefinition = {
       position: { x: 8, y: 1 },
-      name: () => t(L.TechDefenseInfiltrate),
+      name: () => $t(L.TechDefenseInfiltrate),
       requires: ["C6", "C7"],
       unlockBuildings: ["LA1B"],
    };
    C11: ITechDefinition = {
       position: { x: 8, y: 2 },
-      name: () => t(L.TechEMPMissile),
+      name: () => $t(L.TechEMPMissile),
       requires: ["C8"],
       unlockBuildings: ["MS3B"],
    };
 
    D1: ITechDefinition = {
       position: { x: 9, y: 0 },
-      name: () => t(L.TechHeavyRailCannon),
+      name: () => $t(L.TechHeavyRailCannon),
       requires: ["C9"],
       unlockBuildings: ["RC150"],
    };
 
    D2: ITechDefinition = {
       position: { x: 9, y: 1 },
-      name: () => t(L.TechLaserArrayII),
+      name: () => $t(L.TechLaserArrayII),
       requires: ["C9", "C10"],
       unlockBuildings: ["LA2"],
    };
 
    D3: ITechDefinition = {
       position: { x: 9, y: 2 },
-      name: () => t(L.TechFPVDrone),
+      name: () => $t(L.TechFPVDrone),
       requires: ["C10", "C11"],
       unlockBuildings: ["FD1"],
    };
@@ -250,21 +250,21 @@ export class TechDefinitions {
 
    D5: ITechDefinition = {
       position: { x: 10, y: 0 },
-      name: () => t(L.TechProactiveRegen),
+      name: () => $t(L.TechProactiveRegen),
       requires: ["D1"],
       unlockBuildings: ["RC150A"],
    };
 
    D6: ITechDefinition = {
       position: { x: 10, y: 1 },
-      name: () => t(L.TechLaserCorruptor),
+      name: () => $t(L.TechLaserCorruptor),
       requires: ["D1", "D2"],
       unlockBuildings: ["LA2A"],
    };
 
    D7: ITechDefinition = {
       position: { x: 10, y: 2 },
-      name: () => t(L.TechExplosiveDrone),
+      name: () => $t(L.TechExplosiveDrone),
       requires: ["D2", "D3"],
       unlockBuildings: ["FD1A"],
    };
@@ -272,34 +272,34 @@ export class TechDefinitions {
    D8: ITechDefinition = {
       position: { x: 10, y: 3 },
       requires: ["D3"],
-      name: () => t(L.TechKineticImmune),
+      name: () => $t(L.TechKineticImmune),
       unlockBuildings: ["MS4"],
    };
 
    D9: ITechDefinition = {
       position: { x: 11, y: 0 },
       requires: ["D5"],
-      name: () => t(L.TechFailsafeRegen),
+      name: () => $t(L.TechFailsafeRegen),
       unlockBuildings: ["RC150B"],
    };
 
    D10: ITechDefinition = {
       position: { x: 11, y: 1 },
-      name: () => t(L.TechPrecisionLaser),
+      name: () => $t(L.TechPrecisionLaser),
       requires: ["D6"],
       unlockBuildings: ["LA2B"],
    };
 
    D11: ITechDefinition = {
       position: { x: 11, y: 2 },
-      name: () => t(L.TechEMPDrone),
+      name: () => $t(L.TechEMPDrone),
       requires: ["D7"],
       unlockBuildings: ["FD1B"],
    };
 
    D12: ITechDefinition = {
       position: { x: 11, y: 3 },
-      name: () => t(L.NullifierDrone),
+      name: () => $t(L.NullifierDrone),
       requires: ["D7", "D8"],
       unlockBuildings: ["FD1C"],
    };
@@ -378,39 +378,39 @@ export class TechDefinitions {
 
    // ////////// R1 //////////
    // B1: ITechDefinition = {
-   //    name: () => t(L.TechHydrogen),
+   //    name: () => $t(L.TechHydrogen),
    //    ring: 1,
    //    requires: ["A1"],
    //    unlockBuildings: ["HCollector"],
    // };
    // B2: ITechDefinition = {
-   //    name: () => t(L.TechTitanium),
+   //    name: () => $t(L.TechTitanium),
    //    ring: 1,
    //    requires: ["A1"],
    //    unlockBuildings: ["TiCollector"],
    // };
    // B3: ITechDefinition = {
-   //    name: () => t(L.TechSilicon),
+   //    name: () => $t(L.TechSilicon),
    //    ring: 1,
    //    requires: ["A1"],
    //    unlockBuildings: ["SiCollector"],
    // };
    // B4: ITechDefinition = {
-   //    name: () => t(L.TechPhotovoltaics),
+   //    name: () => $t(L.TechPhotovoltaics),
    //    ring: 1,
    //    requires: ["A1"],
    //    unlockBuildings: ["SolarPower"],
    // };
    // ////////// R2 //////////
    // C1: ITechDefinition = {
-   //    name: () => t(L.TechThermalPower),
+   //    name: () => $t(L.TechThermalPower),
    //    ring: 2,
    //    requires: ["B1"],
    //    unlockBuildings: ["H2Reactor"],
    //    multiplier: { HCollector: { production: 1, xp: 1, hp: 1 } },
    // };
    // C2: ITechDefinition = {
-   //    name: () => t(L.TechRocketry),
+   //    name: () => $t(L.TechRocketry),
    //    ring: 2,
    //    requires: ["B1", "B2"],
    //    unlockBuildings: ["RocketFab"],
@@ -420,7 +420,7 @@ export class TechDefinitions {
    //    },
    // };
    // C3: ITechDefinition = {
-   //    name: () => t(L.TechLightArtillery),
+   //    name: () => $t(L.TechLightArtillery),
    //    ring: 2,
    //    requires: ["B3", "B2"],
    //    unlockBuildings: ["AC30"],
@@ -430,20 +430,20 @@ export class TechDefinitions {
    //    },
    // };
    // C4: ITechDefinition = {
-   //    name: () => t(L.TechSemiconductor),
+   //    name: () => $t(L.TechSemiconductor),
    //    ring: 2,
    //    requires: ["B3"],
    //    unlockBuildings: ["CircuitFab"],
    //    multiplier: { SiCollector: { production: 1, xp: 1, hp: 1 } },
    // };
    // C5: ITechDefinition = {
-   //    name: () => t(L.TechScout),
+   //    name: () => $t(L.TechScout),
    //    ring: 2,
    //    requires: ["B3", "B4"],
-   //    unlockUpgrades: [{ name: () => t(L.Size8x8), desc: () => t(L.Size8x8Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size8x8), desc: () => $t(L.Size8x8Desc) }],
    // };
    // C6: ITechDefinition = {
-   //    name: () => t(L.TechRadiation),
+   //    name: () => $t(L.TechRadiation),
    //    ring: 2,
    //    requires: ["B4", "B1"],
    //    unlockBuildings: ["UCollector"],
@@ -452,35 +452,35 @@ export class TechDefinitions {
 
    // ////////// R3 //////////
    // D1: ITechDefinition = {
-   //    name: () => t(L.TechSystemRecovery),
+   //    name: () => $t(L.TechSystemRecovery),
    //    ring: 3,
    //    requires: ["D2"],
    //    unlockBuildings: ["MS1A"],
    //    multiplier: { MS1: { production: 1, xp: 1 } },
    // };
    // D2: ITechDefinition = {
-   //    name: () => t(L.TechMissile),
+   //    name: () => $t(L.TechMissile),
    //    ring: 3,
    //    requires: ["C2"],
    //    unlockBuildings: ["MS1"],
    //    multiplier: { RocketFab: { production: 1, xp: 1, hp: 1 } },
    // };
    // D3: ITechDefinition = {
-   //    name: () => t(L.TechMediumArtillery),
+   //    name: () => $t(L.TechMediumArtillery),
    //    ring: 3,
    //    requires: ["C3"],
    //    unlockBuildings: ["AC76"],
    //    multiplier: { AC30: { production: 1, xp: 1 } },
    // };
    // D4: ITechDefinition = {
-   //    name: () => t(L.TechRapidFire),
+   //    name: () => $t(L.TechRapidFire),
    //    ring: 3,
    //    requires: ["C3"],
    //    unlockBuildings: ["AC30x3"],
    //    multiplier: { AC30: { production: 1, xp: 1 }, TiCollector: { hp: 1 } },
    // };
    // D5: ITechDefinition = {
-   //    name: () => t(L.TechFortifiedArtillery),
+   //    name: () => $t(L.TechFortifiedArtillery),
    //    ring: 3,
    //    requires: ["D4", "C4"],
    //    unlockBuildings: ["AC30A"],
@@ -491,13 +491,13 @@ export class TechDefinitions {
    //    },
    // };
    // D6: ITechDefinition = {
-   //    name: () => t(L.TechCorvette),
+   //    name: () => $t(L.TechCorvette),
    //    ring: 3,
    //    requires: ["C5", "C4"],
-   //    unlockUpgrades: [{ name: () => t(L.Size10x10), desc: () => t(L.Size10x10Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size10x10), desc: () => $t(L.Size10x10Desc) }],
    // };
    // D7: ITechDefinition = {
-   //    name: () => t(L.TechDeuterium),
+   //    name: () => $t(L.TechDeuterium),
    //    ring: 3,
    //    requires: ["C6"],
    //    unlockBuildings: ["D2Fab"],
@@ -507,7 +507,7 @@ export class TechDefinitions {
    //    },
    // };
    // D8: ITechDefinition = {
-   //    name: () => t(L.TechNuclearFission),
+   //    name: () => $t(L.TechNuclearFission),
    //    ring: 3,
    //    requires: ["C6", "C1"],
    //    unlockBuildings: ["UReactor"],
@@ -522,21 +522,21 @@ export class TechDefinitions {
    // E1: ITechDefinition = {
    //    ring: 4,
    //    requires: ["D1"],
-   //    name: () => t(L.TechReinforcedDefense),
+   //    name: () => $t(L.TechReinforcedDefense),
    //    unlockBuildings: ["MS1B"],
    //    multiplier: { MS1A: { production: 1, xp: 1 } },
    // };
    // E2: ITechDefinition = {
    //    ring: 4,
    //    requires: ["D2"],
-   //    name: () => t(L.CriticalStrike),
+   //    name: () => $t(L.CriticalStrike),
    //    unlockBuildings: ["MS2", "DMG1Booster"],
    //    multiplier: { MS1: { production: 1, xp: 1 }, RocketFab: { hp: 1 } },
    // };
    // E3: ITechDefinition = {
    //    ring: 4,
    //    requires: ["D2", "D3"],
-   //    name: () => t(L.TechRocketArtillery),
+   //    name: () => $t(L.TechRocketArtillery),
    //    unlockBuildings: ["AC76A"],
    //    multiplier: {
    //       AC76: { production: 1, xp: 1 },
@@ -546,12 +546,12 @@ export class TechDefinitions {
    // E4: ITechDefinition = {
    //    ring: 4,
    //    requires: ["D4"],
-   //    name: () => t(L.TechShieldedArtillery),
+   //    name: () => $t(L.TechShieldedArtillery),
    //    unlockBuildings: ["AC30B"],
    //    multiplier: { AC30x3: { production: 1, xp: 1 } },
    // };
    // E5: ITechDefinition = {
-   //    name: () => t(L.TechHeavyArtillery),
+   //    name: () => $t(L.TechHeavyArtillery),
    //    ring: 4,
    //    requires: ["D4"],
    //    unlockBuildings: ["AC130", "HP1Booster"],
@@ -563,7 +563,7 @@ export class TechDefinitions {
    // E6: ITechDefinition = {
    //    ring: 4,
    //    requires: ["D5"],
-   //    name: () => t(L.TechRailCannon),
+   //    name: () => $t(L.TechRailCannon),
    //    unlockBuildings: ["RC50"],
    //    multiplier: {
    //       AC30A: { production: 1, xp: 1 },
@@ -573,7 +573,7 @@ export class TechDefinitions {
    // E7: ITechDefinition = {
    //    ring: 4,
    //    requires: ["E6"],
-   //    name: () => t(L.TechOffenseDisruptor),
+   //    name: () => $t(L.TechOffenseDisruptor),
    //    unlockBuildings: ["RC100", "PM1Booster"],
    //    multiplier: {
    //       RC50: { production: 1, xp: 1 },
@@ -582,13 +582,13 @@ export class TechDefinitions {
    //    },
    // };
    // E8: ITechDefinition = {
-   //    name: () => t(L.TechFrigate),
+   //    name: () => $t(L.TechFrigate),
    //    ring: 4,
    //    requires: ["D6"],
-   //    unlockUpgrades: [{ name: () => t(L.Size12x12), desc: () => t(L.Size12x12Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size12x12), desc: () => $t(L.Size12x12Desc) }],
    // };
    // E9: ITechDefinition = {
-   //    name: () => t(L.TechNuclearFusion),
+   //    name: () => $t(L.TechNuclearFusion),
    //    ring: 4,
    //    requires: ["D8", "D7"],
    //    unlockBuildings: ["D2Reactor"],
@@ -600,7 +600,7 @@ export class TechDefinitions {
    // };
    // E10: ITechDefinition = {
    //    ring: 4,
-   //    name: () => t(L.TechLaserArray),
+   //    name: () => $t(L.TechLaserArray),
    //    requires: ["D8", "D1"],
    //    unlockBuildings: ["LA1", "EVA1Booster"],
    //    multiplier: {
@@ -615,7 +615,7 @@ export class TechDefinitions {
    // ////////// R5 //////////
    // F1: ITechDefinition = {
    //    ring: 5,
-   //    name: () => t(L.TechEchoShield),
+   //    name: () => $t(L.TechEchoShield),
    //    unlockBuildings: ["MS2C"],
    //    requires: ["E1", "F2"],
    //    multiplier: {
@@ -626,12 +626,12 @@ export class TechDefinitions {
    // F2: ITechDefinition = {
    //    ring: 5,
    //    requires: ["E2"],
-   //    name: () => t(L.TechDamageControl),
+   //    name: () => $t(L.TechDamageControl),
    //    unlockBuildings: ["MS2B"],
    //    multiplier: { MS2: { production: 1, xp: 1 }, RocketFab: { hp: 1 } },
    // };
    // F3: ITechDefinition = {
-   //    name: () => t(L.TechDamageReclaim),
+   //    name: () => $t(L.TechDamageReclaim),
    //    ring: 5,
    //    requires: ["E2", "E3"],
    //    unlockBuildings: ["MS2A"],
@@ -643,19 +643,19 @@ export class TechDefinitions {
    // F4: ITechDefinition = {
    //    ring: 5,
    //    requires: ["E3"],
-   //    name: () => t(L.TechArmorPiercing),
+   //    name: () => $t(L.TechArmorPiercing),
    //    unlockBuildings: ["AC76x2"],
    //    multiplier: { AC76A: { production: 1, xp: 1 } },
    // };
    // F5: ITechDefinition = {
    //    ring: 5,
-   //    name: () => t(L.TechDefenseBreaker),
+   //    name: () => $t(L.TechDefenseBreaker),
    //    requires: ["E5"],
    //    unlockBuildings: ["AC130B"],
    //    multiplier: { AC130: { production: 1, xp: 1 } },
    // };
    // F6: ITechDefinition = {
-   //    name: () => t(L.TechHeavyExplosives),
+   //    name: () => $t(L.TechHeavyExplosives),
    //    ring: 5,
    //    requires: ["E5"],
    //    unlockBuildings: ["AC130A"],
@@ -664,34 +664,34 @@ export class TechDefinitions {
    // F7: ITechDefinition = {
    //    ring: 5,
    //    requires: ["E6"],
-   //    name: () => t(L.TechEvasionMatrix),
+   //    name: () => $t(L.TechEvasionMatrix),
    //    unlockBuildings: ["RC50A"],
    //    multiplier: { RC50: { production: 1, xp: 1 }, SiCollector: { hp: 1 }, CircuitFab: { hp: 1 } },
    // };
    // F8: ITechDefinition = {
    //    ring: 5,
    //    requires: ["E7"],
-   //    name: () => t(L.TechReactiveRegen),
+   //    name: () => $t(L.TechReactiveRegen),
    //    unlockBuildings: ["RC100A"],
    //    multiplier: { RC100: { production: 1, xp: 1 } },
    // };
    // F9: ITechDefinition = {
    //    ring: 5,
    //    requires: ["E7"],
-   //    name: () => t(L.TechProactiveRegen),
+   //    name: () => $t(L.TechProactiveRegen),
    //    unlockBuildings: ["RC100B"],
    //    multiplier: { RC100: { production: 1, xp: 1 } },
    // };
    // F10: ITechDefinition = {
-   //    name: () => t(L.TechDestroyer),
+   //    name: () => $t(L.TechDestroyer),
    //    ring: 5,
    //    requires: ["E8"],
-   //    unlockUpgrades: [{ name: () => t(L.Size14x14), desc: () => t(L.Size14x14Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size14x14), desc: () => $t(L.Size14x14Desc) }],
    // };
    // F11: ITechDefinition = {
    //    ring: 5,
    //    requires: ["E9"],
-   //    name: () => t(L.TechAntimatter),
+   //    name: () => $t(L.TechAntimatter),
    //    unlockBuildings: ["AntimatterFab"],
    //    multiplier: {
    //       D2Fab: { production: 1, xp: 1, hp: 1 },
@@ -703,7 +703,7 @@ export class TechDefinitions {
    // F12: ITechDefinition = {
    //    ring: 5,
    //    requires: ["E10"],
-   //    name: () => t(L.TechLaserExplosive),
+   //    name: () => $t(L.TechLaserExplosive),
    //    unlockBuildings: ["LA1A"],
    //    multiplier: {
    //       LA1: { production: 1, xp: 1 },
@@ -716,7 +716,7 @@ export class TechDefinitions {
    // ////////// R6 //////////
    // G1: ITechDefinition = {
    //    ring: 6,
-   //    name: () => t(L.TechLaserDisruptor),
+   //    name: () => $t(L.TechLaserDisruptor),
    //    requires: ["G14", "F1"],
    //    unlockBuildings: ["LA2A"],
    //    multiplier: {
@@ -727,13 +727,13 @@ export class TechDefinitions {
    // G2: ITechDefinition = {
    //    ring: 6,
    //    requires: ["F2"],
-   //    name: () => t(L.TechFPVDrone),
+   //    name: () => $t(L.TechFPVDrone),
    //    unlockBuildings: ["FD1"],
    //    multiplier: { MS2B: { production: 1, xp: 1 }, RocketFab: { hp: 1 } },
    // };
    // G3: ITechDefinition = {
    //    ring: 6,
-   //    name: () => t(L.TechProductionDisruption),
+   //    name: () => $t(L.TechProductionDisruption),
    //    requires: ["F2", "F3"],
    //    unlockBuildings: ["MS3"],
    //    multiplier: {
@@ -744,13 +744,13 @@ export class TechDefinitions {
    // G4: ITechDefinition = {
    //    ring: 6,
    //    requires: ["F3"],
-   //    name: () => t(L.TechDebuffDispel),
+   //    name: () => $t(L.TechDebuffDispel),
    //    unlockBuildings: ["MS2D"],
    //    multiplier: { MS2A: { production: 1, xp: 1 } },
    // };
    // G5: ITechDefinition = {
    //    ring: 6,
-   //    name: () => t(L.TechBuffDispel),
+   //    name: () => $t(L.TechBuffDispel),
    //    requires: ["E4", "F4"],
    //    unlockBuildings: ["AC76B"],
    //    multiplier: {
@@ -760,7 +760,7 @@ export class TechDefinitions {
    // };
    // G6: ITechDefinition = {
    //    ring: 6,
-   //    name: () => t(L.TechDefenseCluster),
+   //    name: () => $t(L.TechDefenseCluster),
    //    requires: ["F5"],
    //    unlockBuildings: ["AC130C"],
    //    multiplier: {
@@ -770,7 +770,7 @@ export class TechDefinitions {
    // };
    // G7: ITechDefinition = {
    //    ring: 6,
-   //    name: () => t(L.TechPlasmaCannon),
+   //    name: () => $t(L.TechPlasmaCannon),
    //    requires: ["F6"],
    //    unlockBuildings: ["PC1"],
    //    multiplier: {
@@ -782,14 +782,14 @@ export class TechDefinitions {
    // G8: ITechDefinition = {
    //    ring: 6,
    //    requires: ["F7"],
-   //    name: () => t(L.TechPrecisionStrike),
+   //    name: () => $t(L.TechPrecisionStrike),
    //    unlockBuildings: ["RC50B"],
    //    multiplier: { RC50A: { production: 1, xp: 1 }, SiCollector: { hp: 1 }, CircuitFab: { hp: 1 } },
    // };
    // G9: ITechDefinition = {
    //    ring: 6,
    //    requires: ["F7", "F8"],
-   //    name: () => t(L.TechLastStandRegen),
+   //    name: () => $t(L.TechLastStandRegen),
    //    unlockBuildings: ["RC100D"],
    //    multiplier: {
    //       RC100A: { production: 1, xp: 1 },
@@ -798,7 +798,7 @@ export class TechDefinitions {
    // };
    // G10: ITechDefinition = {
    //    ring: 6,
-   //    name: () => t(L.TechFailsafeRegen),
+   //    name: () => $t(L.TechFailsafeRegen),
    //    requires: ["F8", "F9"],
    //    unlockBuildings: ["RC100C"],
    //    multiplier: {
@@ -807,15 +807,15 @@ export class TechDefinitions {
    //    },
    // };
    // G11: ITechDefinition = {
-   //    name: () => t(L.TechCruiser),
+   //    name: () => $t(L.TechCruiser),
    //    ring: 6,
    //    requires: ["F10"],
-   //    unlockUpgrades: [{ name: () => t(L.Size16x16), desc: () => t(L.Size16x16Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size16x16), desc: () => $t(L.Size16x16Desc) }],
    // };
    // G12: ITechDefinition = {
    //    ring: 6,
    //    requires: ["F11"],
-   //    name: () => t(L.TechMatterCollision),
+   //    name: () => $t(L.TechMatterCollision),
    //    unlockBuildings: ["AntimatterReactor"],
    //    multiplier: {
    //       AntimatterFab: { production: 1, xp: 1, hp: 1 },
@@ -827,7 +827,7 @@ export class TechDefinitions {
    // G13: ITechDefinition = {
    //    ring: 6,
    //    requires: ["F12"],
-   //    name: () => t(L.TechDefenseInfiltrate),
+   //    name: () => $t(L.TechDefenseInfiltrate),
    //    unlockBuildings: ["LA1B"],
    //    multiplier: {
    //       LA1A: { production: 1, xp: 1 },
@@ -840,7 +840,7 @@ export class TechDefinitions {
    // G14: ITechDefinition = {
    //    ring: 6,
    //    requires: ["F12"],
-   //    name: () => t(L.TechLaserCorruptor),
+   //    name: () => $t(L.TechLaserCorruptor),
    //    unlockBuildings: ["LA2"],
    //    multiplier: { LA1A: { production: 1, xp: 1 } },
    // };
@@ -891,10 +891,10 @@ export class TechDefinitions {
    //    requires: [],
    // };
    // H12: ITechDefinition = {
-   //    name: () => t(L.TechBattlecruiser),
+   //    name: () => $t(L.TechBattlecruiser),
    //    ring: 7,
    //    requires: ["G11"],
-   //    unlockUpgrades: [{ name: () => t(L.Size18x18), desc: () => t(L.Size18x18Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size18x18), desc: () => $t(L.Size18x18Desc) }],
    // };
    // H13: ITechDefinition = {
    //    ring: 7,
@@ -963,10 +963,10 @@ export class TechDefinitions {
    //    requires: [],
    // };
    // I13: ITechDefinition = {
-   //    name: () => t(L.TechDreadnought),
+   //    name: () => $t(L.TechDreadnought),
    //    ring: 8,
    //    requires: ["H12"],
-   //    unlockUpgrades: [{ name: () => t(L.Size20x20), desc: () => t(L.Size20x20Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size20x20), desc: () => $t(L.Size20x20Desc) }],
    // };
    // I14: ITechDefinition = {
    //    ring: 8,
@@ -1047,10 +1047,10 @@ export class TechDefinitions {
    //    requires: [],
    // };
    // J15: ITechDefinition = {
-   //    name: () => t(L.TechCarrier),
+   //    name: () => $t(L.TechCarrier),
    //    ring: 9,
    //    requires: ["I13"],
-   //    unlockUpgrades: [{ name: () => t(L.Size22x22), desc: () => t(L.Size22x22Desc) }],
+   //    unlockUpgrades: [{ name: () => $t(L.Size22x22), desc: () => $t(L.Size22x22Desc) }],
    // };
    // J16: ITechDefinition = {
    //    ring: 9,

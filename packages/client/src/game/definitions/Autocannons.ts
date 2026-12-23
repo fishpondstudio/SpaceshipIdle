@@ -1,4 +1,4 @@
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { AbilityFlag, AbilityStatDamagePct, AbilityTiming, abilityStat } from "./Ability";
 import { AbilityRange } from "./AbilityRange";
 import { DamageType, type IBuildingDefinition, type IBuildingProp } from "./BuildingProps";
@@ -21,13 +21,13 @@ export const AutocannonBaseProps: IBuildingProp = {
 
 export const AC30: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Kodkod),
+   pet: () => $t(L.Kodkod),
    type: BuildingType.AC,
    element: "C",
 };
 export const AC30A: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Margay),
+   pet: () => $t(L.Margay),
    type: BuildingType.AC,
    element: "N",
    damagePct: AbilityStatDamagePct,
@@ -42,7 +42,7 @@ export const AC30A: IBuildingDefinition = {
 };
 export const AC30B: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Oncilla),
+   pet: () => $t(L.Oncilla),
    type: BuildingType.AC,
    element: "O",
    damagePct: AbilityStatDamagePct,
@@ -57,27 +57,27 @@ export const AC30B: IBuildingDefinition = {
 };
 export const AC30x3: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Serval),
+   pet: () => $t(L.Serval),
    type: BuildingType.AC,
    projectiles: 3,
    element: "F",
 };
 export const AC76: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Caracal),
+   pet: () => $t(L.Caracal),
    type: BuildingType.AC,
    element: "P",
 };
 export const AC76x2: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Ocelot),
+   pet: () => $t(L.Ocelot),
    type: BuildingType.AC,
    element: "S",
    projectiles: 2,
 };
 export const AC76A: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Caracal),
+   pet: () => $t(L.Caracal),
    type: BuildingType.AC,
    element: "Cl",
    damagePct: AbilityStatDamagePct,
@@ -93,13 +93,13 @@ export const AC76A: IBuildingDefinition = {
 };
 export const AC130: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Bobcat),
+   pet: () => $t(L.Bobcat),
    type: BuildingType.AC,
    element: "Se",
 };
 export const AC130A: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Leopard),
+   pet: () => $t(L.Leopard),
    type: BuildingType.AC,
    damagePct: AbilityStatDamagePct,
    ability: {
@@ -114,7 +114,7 @@ export const AC130A: IBuildingDefinition = {
 };
 export const AC130B: IBuildingDefinition = {
    ...AutocannonBaseProps,
-   pet: () => t(L.Jaguar),
+   pet: () => $t(L.Jaguar),
    type: BuildingType.AC,
    damagePct: AbilityStatDamagePct,
    ability: {

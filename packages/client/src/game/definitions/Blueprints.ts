@@ -1,5 +1,5 @@
 import { createTile, forEach } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import { MaxX, MaxY } from "../Grid";
 import type { Runtime } from "../logic/Runtime";
@@ -25,52 +25,52 @@ export interface IBlueprint {
 }
 
 export const _Blueprints = {
-   Odyssey: { name: () => t(L.Odyssey), blueprint: Odyssey, elementLevel: 0 },
+   Odyssey: { name: () => $t(L.Odyssey), blueprint: Odyssey, elementLevel: 0 },
    Voyager: {
-      name: () => t(L.Voyager),
+      name: () => $t(L.Voyager),
       blueprint: Voyager,
       elementLevel: 5,
-      desc: () => t(L.VoyagerDesc),
+      desc: () => $t(L.VoyagerDesc),
       tick: (runtime: Runtime) => {
-         Bonus.Get10ExtraXPPerSec.onTick?.(Number.POSITIVE_INFINITY, t(L.SpaceshipPrefix, t(L.Voyager)), runtime);
+         Bonus.Get10ExtraXPPerSec.onTick?.(Number.POSITIVE_INFINITY, $t(L.SpaceshipPrefix$1, $t(L.Voyager)), runtime);
       },
    },
    Pioneer: {
-      name: () => t(L.Pioneer),
+      name: () => $t(L.Pioneer),
       blueprint: Pioneer,
       elementLevel: 10,
-      desc: () => t(L.PioneerDesc),
+      desc: () => $t(L.PioneerDesc),
    },
    Horizon: {
-      name: () => t(L.Horizon),
+      name: () => $t(L.Horizon),
       blueprint: Horizon,
       elementLevel: 15,
-      desc: () => t(L.HorizonDesc),
+      desc: () => $t(L.HorizonDesc),
       tick: (runtime: Runtime) => {
          runtime.left.tiles.forEach((data, tile) => {
             if (Config.Buildings[data.type].type === BuildingType.AC) {
-               runtime.get(tile)?.xpMultiplier.add(1, t(L.SpaceshipPrefix, t(L.Horizon)));
+               runtime.get(tile)?.xpMultiplier.add(1, $t(L.SpaceshipPrefix$1, $t(L.Horizon)));
             }
          });
       },
    },
    Intrepid: {
-      name: () => t(L.Intrepid),
+      name: () => $t(L.Intrepid),
       blueprint: Intrepid,
       elementLevel: 20,
-      desc: () => t(L.IntrepidDesc),
+      desc: () => $t(L.IntrepidDesc),
    },
    Orion: {
-      name: () => t(L.Orion),
+      name: () => $t(L.Orion),
       blueprint: Orion,
       elementLevel: 25,
-      desc: () => t(L.OrionDesc),
+      desc: () => $t(L.OrionDesc),
    },
    Majestic: {
-      name: () => t(L.Majestic),
+      name: () => $t(L.Majestic),
       blueprint: Majestic,
       elementLevel: 30,
-      desc: () => t(L.MajesticDesc),
+      desc: () => $t(L.MajesticDesc),
    },
 } as const satisfies Record<string, IBlueprint>;
 

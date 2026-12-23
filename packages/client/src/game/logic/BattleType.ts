@@ -1,5 +1,5 @@
 import type { ValueOf } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 
 export const BattleType = { Peace: 0, Battle: 1 };
 export type BattleType = ValueOf<typeof BattleType>;
@@ -11,9 +11,9 @@ export const BattleVictoryType = ["Overwhelming", "Decisive", "Minor", "Narrow",
 export type BattleVictoryType = (typeof BattleVictoryType)[number];
 
 export const BattleVictoryTypeLabel: Record<BattleVictoryType, () => string> = {
-   Overwhelming: () => t(L.OverwhelmingVictory),
-   Decisive: () => t(L.DecisiveVictory),
-   Minor: () => t(L.MinorVictory),
-   Narrow: () => t(L.NarrowVictory),
-   Defeated: () => t(L.Defeated),
+   Overwhelming: () => $t(L.OverwhelmingVictory),
+   Decisive: () => $t(L.DecisiveVictory),
+   Minor: () => $t(L.MinorVictory),
+   Narrow: () => $t(L.NarrowVictory),
+   Defeated: () => $t(L.Defeated),
 };

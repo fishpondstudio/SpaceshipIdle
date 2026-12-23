@@ -1,5 +1,5 @@
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { BaseTimeWarpHour } from "../definitions/Constant";
 import type { Resource } from "../definitions/Resource";
 import type { Stat } from "../definitions/Stat";
@@ -129,14 +129,14 @@ export function calcSpaceshipXP(gs: GameState): number {
 }
 
 export function getMaxTimeWarp(gs: GameState): [number, Breakdown[]] {
-   const result: Breakdown[] = [{ label: t(L.BaseValue), value: BaseTimeWarpHour }];
+   const result: Breakdown[] = [{ label: $t(L.BaseValue), value: BaseTimeWarpHour }];
    const element = gs.elements.get("H");
    if (element) {
-      result.push({ label: t(L.ElementAmountThisRun, "H"), value: element.amount });
+      result.push({ label: $t(L.ElementAmountThisRun$1, "H"), value: element.amount });
    }
    const permanent = gs.permanentElements.get("H");
    if (permanent) {
-      result.push({ label: t(L.ElementPermanent, "H"), value: permanent.hp });
+      result.push({ label: $t(L.ElementPermanent$1, "H"), value: permanent.hp });
    }
    return [result.reduce((a, b) => a + b.value, 0), result];
 }

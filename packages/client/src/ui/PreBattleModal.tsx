@@ -15,7 +15,7 @@ import { Side } from "../game/logic/Side";
 import { ShipImageComp } from "../game/ShipImageComp";
 import { ShipScene } from "../scenes/ShipScene";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { DeclareWarCostComp } from "./components/DeclareWarCostComp";
 import { FloatingTip } from "./components/FloatingTip";
@@ -46,9 +46,9 @@ export function PreBattleModal({ enemy, info }: { enemy: GameState; info: Battle
             </div>
          </div>
          <div className="h10" />
-         <ShipStatComp left={hp} right={enemyHp} icon="security" tooltip={t(L.MatchmakingDefense)} />
-         <ShipStatComp left={dps} right={enemyDps} icon="swords" tooltip={t(L.MatchmakingAttack)} />
-         <ShipStatComp left={score} right={enemyScore} icon="cards_star" tooltip={t(L.MatchmakingScore)} />
+         <ShipStatComp left={hp} right={enemyHp} icon="security" tooltip={$t(L.MatchmakingDefense)} />
+         <ShipStatComp left={dps} right={enemyDps} icon="swords" tooltip={$t(L.MatchmakingAttack)} />
+         <ShipStatComp left={score} right={enemyScore} icon="cards_star" tooltip={$t(L.MatchmakingScore)} />
          <div className="h10" />
          <div className="row">
             <button
@@ -58,7 +58,7 @@ export function PreBattleModal({ enemy, info }: { enemy: GameState; info: Battle
                   hideModal();
                }}
             >
-               {t(L.Decline)}
+               {$t(L.Decline)}
             </button>
 
             <button
@@ -114,7 +114,7 @@ export function PreBattleModal({ enemy, info }: { enemy: GameState; info: Battle
                >
                   <div className="row g5 py5">
                      <div className="mi">swords</div>
-                     <div>{t(L.StartBattle)}</div>
+                     <div>{$t(L.StartBattle)}</div>
                   </div>
                </FloatingTip>
             </button>
@@ -202,7 +202,7 @@ function ShipHeaderComp({
          <FloatingTip w={300} label={<MatchmakingShipComp ship={gs} />} disabled={info.hideEnemyInfo}>
             {side === Side.Left ? (
                <div className="text-xl row">
-                  {t(L.SpaceshipPrefix, gs.name)}
+                  {$t(L.SpaceshipPrefix$1, gs.name)}
                   <div className="mi text-space">info</div>
                   <div className="f1" />
                </div>
@@ -210,7 +210,7 @@ function ShipHeaderComp({
                <div className="text-xl row">
                   <div className="f1" />
                   <div className="mi text-space">info</div>
-                  {t(L.SpaceshipPrefix, gs.name)}
+                  {$t(L.SpaceshipPrefix$1, gs.name)}
                </div>
             )}
          </FloatingTip>
@@ -255,7 +255,7 @@ function ShipHeaderComp({
                      w={300}
                      label={
                         <>
-                           <div>{t(L.GatherIntelligenceTooltip)}</div>
+                           <div>{$t(L.GatherIntelligenceTooltip)}</div>
                            <div className="h5" />
                            <div className="flex-table mx-10">
                               <ResourceListComp res={{ VictoryPoint: -1 }} />
@@ -265,7 +265,7 @@ function ShipHeaderComp({
                   >
                      <div className="row g5 px10 py5">
                         <div className="mi">visibility</div>
-                        <div>{t(L.GatherIntelligence)}</div>
+                        <div>{$t(L.GatherIntelligence)}</div>
                      </div>
                   </FloatingTip>
                </button>

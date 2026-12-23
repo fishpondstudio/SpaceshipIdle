@@ -1,5 +1,5 @@
 import { clamp, rollDice } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { type Addon, Addons } from "../definitions/Addons";
 import type { BattleResult } from "../definitions/Galaxy";
 import type { GameState } from "../GameState";
@@ -21,7 +21,7 @@ export function calculateRewardValue(result: BattleResult, gs: GameState): [numb
    if (vp) {
       const valueFromVictoryPoint = (vp - 1) * 50;
       value += valueFromVictoryPoint;
-      breakdown.push({ label: t(L.VictoryPoint), value: valueFromVictoryPoint });
+      breakdown.push({ label: $t(L.VictoryPoint), value: valueFromVictoryPoint });
    }
    let totalAddons = 0;
    let differentAddons = 0;
@@ -41,17 +41,17 @@ export function calculateRewardValue(result: BattleResult, gs: GameState): [numb
    if (totalAddons > 0) {
       const valueFromAddons = Math.round((totalAddons - maxAddonFactor) * 50);
       value += valueFromAddons;
-      breakdown.push({ label: t(L.Addons), value: valueFromAddons });
+      breakdown.push({ label: $t(L.Addons), value: valueFromAddons });
    }
    if (differentAddons > 1) {
       const fromDifferentAddons = 10 * (differentAddons - 1);
       value += fromDifferentAddons;
-      breakdown.push({ label: t(L.XDifferentAddons, differentAddons), value: fromDifferentAddons });
+      breakdown.push({ label: $t(L.$1DifferentAddons, differentAddons), value: fromDifferentAddons });
    }
    if (undiscoveredAddons > 0) {
       const fromUndiscoveredAddons = 10 * undiscoveredAddons;
       value += fromUndiscoveredAddons;
-      breakdown.push({ label: t(L.XUndiscoveredAddons, undiscoveredAddons), value: fromUndiscoveredAddons });
+      breakdown.push({ label: $t(L.$1UndiscoveredAddons, undiscoveredAddons), value: fromUndiscoveredAddons });
    }
    return [value, breakdown];
 }
@@ -108,14 +108,14 @@ export function getPeaceTreatyScore(
    const winningStreakScore = getWinningStreakScore(winningStreak);
    if (winningStreakScore > 0) {
       breakdown.push({
-         label: `${t(L.WinningStreak)} (x${winningStreak})`,
+         label: `${$t(L.WinningStreak)} (x${winningStreak})`,
          value: winningStreakScore,
-         tooltip: t(L.WinningStreakTooltipHTML),
+         tooltip: $t(L.WinningStreakTooltipHTML),
       });
    }
    if (gs.blueprint === "Intrepid") {
       breakdown.push({
-         label: t(L.SpaceshipPrefix, t(L.Intrepid)),
+         label: $t(L.SpaceshipPrefix$1, $t(L.Intrepid)),
          value: [rollDice(6, random), rollDice(6, random)],
       });
    }
@@ -126,7 +126,7 @@ export function getPeaceTreatyScore(
 
    if (peaceTreatyScore > 100) {
       breakdown.push({
-         label: t(L.ScoreCappedAt100),
+         label: $t(L.ScoreCappedAt100),
          value: [],
          className: "text-red",
       });

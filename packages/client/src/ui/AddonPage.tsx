@@ -8,7 +8,7 @@ import { GameOptionFlag, GameOptionUpdated } from "../game/GameOption";
 import { GameStateUpdated } from "../game/GameState";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { AddonModal } from "./AddonModal";
 import { AddonComp } from "./components/AddonComp";
@@ -40,7 +40,7 @@ export function AddonPage(): React.ReactNode {
          title={
             <div className="row g5">
                <TextureComp name="Others/Addon24" />
-               <div className="f1">{t(L.Addons)}</div>
+               <div className="f1">{$t(L.Addons)}</div>
             </div>
          }
       >
@@ -85,7 +85,7 @@ export function AddonPage(): React.ReactNode {
             return (
                <React.Fragment key={k}>
                   <div className="divider my10" />
-                  <div className="title">{t(L.XClass, v.name())}</div>
+                  <div className="title">{$t(L.$1Class, v.name())}</div>
                   <div className="divider my10" />
                   <div className={cls(isGridView ? "addon-grid-view" : null)}>
                      {entriesOf(Addons)
@@ -184,12 +184,12 @@ const AddonListComp = memo(
                   <div>{def.name()}</div>
                   <div className="f1" />
                   {AddonCraftRecipe[addon] ? (
-                     <FloatingTip label={t(L.ThisAddOnCanOnlyBeCrafted)}>
+                     <FloatingTip label={$t(L.ThisAddOnCanOnlyBeCrafted)}>
                         <div className="mi text-space">build</div>
                      </FloatingTip>
                   ) : null}
                   {notEquipped ? (
-                     <FloatingTip label={t(L.ThisAddOnIsNotEquipped)}>
+                     <FloatingTip label={$t(L.ThisAddOnIsNotEquipped)}>
                         <div className="mi text-red">error</div>
                      </FloatingTip>
                   ) : null}
@@ -201,7 +201,7 @@ const AddonListComp = memo(
                   </div>
                ) : (
                   <div className="row text-sm text-dimmed">
-                     <div className="f1">{AddonCraftRecipe[addon] ? t(L.NotCrafted) : t(L.NotDiscovered)}</div>
+                     <div className="f1">{AddonCraftRecipe[addon] ? $t(L.NotCrafted) : $t(L.NotDiscovered)}</div>
                   </div>
                )}
             </div>

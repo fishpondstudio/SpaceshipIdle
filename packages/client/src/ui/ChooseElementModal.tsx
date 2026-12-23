@@ -13,7 +13,7 @@ import { runFunc, sequence } from "../utils/actions/Actions";
 import { CustomAction } from "../utils/actions/CustomAction";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal, showModal } from "../utils/ToggleModal";
 import "./ChooseElementModal.css";
 import { Config } from "../game/Config";
@@ -40,7 +40,7 @@ export function ChooseElementModal({
    return (
       <div className="m10">
          <div className="text-center text-xl">
-            {permanent ? t(L.ChoosePermanentElementShards) : t(L.AnElementHasBeenDiscovered)}
+            {permanent ? $t(L.ChoosePermanentElementShards) : $t(L.AnElementHasBeenDiscovered)}
          </div>
          <div className="h10" />
          <div className="row">
@@ -175,24 +175,24 @@ function ElementOption({
                            w={300}
                            label={
                               <>
-                                 <div className="text-space">{t(L.ElementThisRun)}</div>
+                                 <div className="text-space">{$t(L.ElementThisRun)}</div>
                                  <div className="row">
-                                    <div className="f1">{t(L.HPMultiplier)}</div>
+                                    <div className="f1">{$t(L.HPMultiplier)}</div>
                                     <div>{thisRun?.hp ?? 0}</div>
                                  </div>
                                  <div className="row">
-                                    <div className="f1">{t(L.DamageMultiplier)}</div>
+                                    <div className="f1">{$t(L.DamageMultiplier)}</div>
                                     <div>{thisRun?.damage ?? 0}</div>
                                  </div>
                                  <div className="row">
-                                    <div className="f1">{t(L.Unassigned)}</div>
+                                    <div className="f1">{$t(L.Unassigned)}</div>
                                     <div>{thisRun?.amount ?? 0}</div>
                                  </div>
                               </>
                            }
                         >
                            <div className="row">
-                              <div className="f1">{t(L.ThisRun)}</div>
+                              <div className="f1">{$t(L.ThisRun)}</div>
                               <div>
                                  {thisRun?.hp ?? 0} + {thisRun?.damage ?? 0} ({thisRun?.amount ?? 0})
                               </div>
@@ -200,7 +200,7 @@ function ElementOption({
                         </FloatingTip>
                      ) : (
                         <div className="row">
-                           <div className="f1">{t(L.ThisRun)}</div>
+                           <div className="f1">{$t(L.ThisRun)}</div>
                            <div>{thisRun?.amount ?? 0}</div>
                         </div>
                      )}
@@ -212,20 +212,20 @@ function ElementOption({
                      w={300}
                      label={
                         <>
-                           <div className="text-space">{t(L.PermanentElement)}</div>
+                           <div className="text-space">{$t(L.PermanentElement)}</div>
                            <div className="row">
-                              <div className="f1">{t(L.HPMultiplier)}</div>
+                              <div className="f1">{$t(L.HPMultiplier)}</div>
                               <div>{currentHPMultiplier}</div>
                            </div>
                            <div className="row">
-                              <div className="f1">{t(L.DamageMultiplier)}</div>
+                              <div className="f1">{$t(L.DamageMultiplier)}</div>
                               <div>{currentHPMultiplier}</div>
                            </div>
                         </>
                      }
                   >
                      <div className="row">
-                        <div className="f1">{t(L.Permanent)}</div>
+                        <div className="f1">{$t(L.Permanent)}</div>
                         <div>
                            {currentHPMultiplier} + {currentDamageMultiplier}
                         </div>
@@ -233,12 +233,12 @@ function ElementOption({
                   </FloatingTip>
                ) : (
                   <div className="row">
-                     <div className="f1">{t(L.Permanent)}</div>
+                     <div className="f1">{$t(L.Permanent)}</div>
                      <div>{currentHPMultiplier}</div>
                   </div>
                )}
                <div className="row">
-                  <div className="f1">{t(L.Shards)}</div>
+                  <div className="f1">{$t(L.Shards)}</div>
                   <div>
                      {currentAmount} / {getElementUpgradeCost(currentHPMultiplier + 1)}
                   </div>

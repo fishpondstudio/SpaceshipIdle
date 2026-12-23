@@ -4,7 +4,7 @@ import { PatchNotesUrl } from "../../game/definitions/Constant";
 import { openUrl } from "../../rpc/SteamClient";
 import { OnLanguageChanged } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { showModal } from "../../utils/ToggleModal";
 import { AlertPage } from "../AlertPage";
 import { GameSettingsModal } from "../GameSettingsModal";
@@ -29,27 +29,27 @@ export function _HamburgerMenuComp(): React.ReactNode {
                leftSection={<div className="mi">published_with_changes</div>}
                onClick={() => {
                   showModal({
-                     title: t(L.Prestige),
+                     title: $t(L.Prestige),
                      children: <PrestigeModal reason={PrestigeReason.None} />,
                      size: "sm",
                      dismiss: true,
                   });
                }}
             >
-               {t(L.Prestige)}
+               {$t(L.Prestige)}
             </Menu.Item>
             <Menu.Item
                leftSection={<div className="mi">grid_view</div>}
                onClick={() => {
                   showModal({
                      children: <ShipBlueprintModal />,
-                     title: t(L.ShipBlueprint),
+                     title: $t(L.ShipBlueprint),
                      size: "lg",
                      dismiss: true,
                   });
                }}
             >
-               {t(L.ShipBlueprint)}
+               {$t(L.ShipBlueprint)}
             </Menu.Item>
             <Menu.Item
                leftSection={<div className="mi">event_note</div>}
@@ -57,33 +57,33 @@ export function _HamburgerMenuComp(): React.ReactNode {
                   setSidebar(<AlertPage />);
                }}
             >
-               {t(L.EventLog)}
+               {$t(L.EventLog)}
             </Menu.Item>
             <Menu.Item
                leftSection={<div className="mi">menu_book</div>}
                onClick={() => {
                   showModal({
                      children: <WeaponListModal />,
-                     title: t(L.WeaponList),
+                     title: $t(L.WeaponList),
                      size: "xl",
                      dismiss: true,
                   });
                }}
             >
-               {t(L.WeaponList)}
+               {$t(L.WeaponList)}
             </Menu.Item>
             <Menu.Item
                leftSection={<div className="mi">settings</div>}
                onClick={() => {
                   showModal({
                      children: <GameSettingsModal />,
-                     title: t(L.GameSettings),
+                     title: $t(L.GameSettings),
                      size: "md",
                      dismiss: true,
                   });
                }}
             >
-               {t(L.GameSettings)}
+               {$t(L.GameSettings)}
             </Menu.Item>
             <Menu.Item
                leftSection={<div className="mi">article</div>}
@@ -91,7 +91,7 @@ export function _HamburgerMenuComp(): React.ReactNode {
                   openUrl(PatchNotesUrl);
                }}
             >
-               {t(L.PatchNotes)}
+               {$t(L.PatchNotes)}
             </Menu.Item>
          </Menu.Dropdown>
       </Menu>

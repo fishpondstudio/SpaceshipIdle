@@ -15,11 +15,11 @@ import { getMaxQuantumForShipClass } from "../game/logic/TechLogic";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { ChooseElementModal } from "./ChooseElementModal";
 import { FloatingTip } from "./components/FloatingTip";
-import { html, RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { ResourceListComp } from "./components/ResourceListComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
@@ -36,29 +36,29 @@ export function StarSystemPage({ starSystem }: { starSystem: StarSystem }): Reac
                ) : (
                   <div className="mi">indeterminate_question_box</div>
                )}
-               <div className="f1">{t(L.XSystem, starSystem.name)}</div>
+               <div className="f1">{$t(L.$1System, starSystem.name)}</div>
             </div>
          }
       >
          <div className="h10" />
-         <div className="title">{t(L.BasicInfo)}</div>
+         <div className="title">{$t(L.BasicInfo)}</div>
          <div className="divider my10" />
          <div className="mx10">
             <div className="row">
-               <div className="f1">{t(L.Name)}</div>
+               <div className="f1">{$t(L.Name)}</div>
                <div className="text-space">{starSystem.name}</div>
             </div>
          </div>
          <div className="divider my10" />
-         <div className="title">{t(L.RelationshipWithYou)}</div>
+         <div className="title">{$t(L.RelationshipWithYou)}</div>
          <div className="divider my10" />
          <div className="mx10">
             <div className="row">
-               <div className="f1">{t(L.Distance)}</div>
-               <div className="text-space">{t(L.XLyr, starSystem.distance)}</div>
+               <div className="f1">{$t(L.Distance)}</div>
+               <div className="text-space">{$t(L.$1Lyr, starSystem.distance)}</div>
             </div>
             <div className="row">
-               <div className="f1">{t(L.HomeSystem)}</div>
+               <div className="f1">{$t(L.HomeSystem)}</div>
                <div className="text-space">
                   {starSystem.distance === 0 ? (
                      <div className="text-green mi sm">check_circle</div>
@@ -68,7 +68,7 @@ export function StarSystemPage({ starSystem }: { starSystem: StarSystem }): Reac
                </div>
             </div>
             <div className="row">
-               <div className="f1">{t(L.Discovered)}</div>
+               <div className="f1">{$t(L.Discovered)}</div>
                <div>
                   {starSystem.discovered ? (
                      <div className="text-green mi sm">check_circle</div>
@@ -96,13 +96,15 @@ function ConquestRewardsComp({ starSystem }: { starSystem: StarSystem }): React.
    return (
       <>
          <div className="divider my10" />
-         <div className="title">Conquest Rewards</div>
+         <div className="title">{$t(L.ConquestRewards)}</div>
          <div className="divider my10" />
-         <div className="mx10 text-sm">{html(t(L.ConquestRewardDescHTML, required, current), "render-html")}</div>
+         <div className="mx10 text-sm">
+            {html($t(L.ConquestRewardDescHTML$1$2, required, current), { className: "render-html" })}
+         </div>
          <div className="m10">
             {hasFlag(starSystem.flags, StarSystemFlags.ConquestRewardClaimed) ? (
                <div className="panel green row py5">
-                  <div className="f1">Conquest reward claimed</div>
+                  <div className="f1">{$t(L.ConquestRewardClaimed)}</div>
                   <div className="mi sm text-green">check_circle</div>
                </div>
             ) : (
@@ -143,7 +145,7 @@ function ConquestRewardsComp({ starSystem }: { starSystem: StarSystem }): React.
                      }
                   }}
                >
-                  {t(L.PlusXXClassElement, 1, ShipClass[getShipClassByIndex(starSystem.distance)].name())}
+                  {$t(L.Plus$1$2ClassElement, 1, ShipClass[getShipClassByIndex(starSystem.distance)].name())}
                   <TextureComp name={"Others/Element24"} />
                </button>
             )}
@@ -156,7 +158,7 @@ function PlanetsComp({ starSystem }: { starSystem: StarSystem }): React.ReactNod
    return (
       <>
          <div className="divider my10" />
-         <div className="title">{t(L.Planets)}</div>
+         <div className="title">{$t(L.Planets)}</div>
          <div className="divider my10" />
          <div className="m10">
             {starSystem.planets.map((planet) => (
@@ -191,9 +193,9 @@ function ExplorationComp({ starSystem }: { starSystem: StarSystem }): React.Reac
    return (
       <>
          <div className="divider my10" />
-         <div className="title">{t(L.Exploration)}</div>
+         <div className="title">{$t(L.Exploration)}</div>
          <div className="divider my10" />
-         <div className="mx10 text-sm">{t(L.ExplorationDesc)}</div>
+         <div className="mx10 text-sm">{$t(L.ExplorationDesc)}</div>
          <div className="h5" />
          <div className="mx10">
             {G.save.data.galaxy.starSystems.map((starSystem) => {
@@ -223,12 +225,12 @@ function ExplorationComp({ starSystem }: { starSystem: StarSystem }): React.Reac
             })}
          </div>
          <div className="divider my10 dashed" />
-         <div className="mx10 text-sm">Exploring this star system will give the following rewards</div>
+         <div className="mx10 text-sm">{$t(L.ExplorationRewardsDesc)}</div>
          <div className="h5" />
          <div className="mx10">
             <div className="row g5">
                <TextureComp name={"Others/XP"} />
-               <div className="f1">{t(L.XP)}</div>
+               <div className="f1">{$t(L.XP)}</div>
                <div>+{formatNumber(xp)}</div>
             </div>
          </div>
@@ -256,7 +258,7 @@ function ExplorationComp({ starSystem }: { starSystem: StarSystem }): React.Reac
                   w={300}
                   label={
                      <>
-                        <RenderHTML html={t(L.ExplorationCostDesc, ExploreCostPerLightYear)} className="render-html" />
+                        {html($t(L.ExplorationCostDesc$1, ExploreCostPerLightYear), { className: "render-html" })}
                         <div className="h5" />
                         <div className="flex-table mx-10">
                            <ResourceListComp res={{ VictoryPoint: -exploreCost }} />
@@ -266,7 +268,7 @@ function ExplorationComp({ starSystem }: { starSystem: StarSystem }): React.Reac
                >
                   <div className="row g5 py5">
                      <div className="mi">explore</div>
-                     <div>{t(L.ExploreX, starSystem.name)}</div>
+                     <div>{$t(L.Explore$1, starSystem.name)}</div>
                   </div>
                </FloatingTip>
             </button>

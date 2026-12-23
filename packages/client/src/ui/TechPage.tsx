@@ -12,7 +12,7 @@ import { ShipScene } from "../scenes/ShipScene";
 import { TechTreeScene } from "../scenes/TechTreeScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
@@ -40,21 +40,23 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
          <div className="h10" />
          {!G.save.state.unlockedTech.has(tech) && def.requires.length > 0 ? (
             <>
-               <TitleComp>{t(L.Prerequisites)}</TitleComp>
+               <TitleComp>{$t(L.Prerequisites)}</TitleComp>
                <div className="divider my10" />
                {elementLevel > 0 ? (
                   <FloatingTip
                      label={
                         <>
-                           {html(t(L.RequirePermanentElementLevelsAndYouCurrentlyHave, elementLevel, currentLevel))}
+                           {html(
+                              $t(L.RequirePermanentElementLevelsAndYouCurrentlyHave$1$2, elementLevel, currentLevel),
+                           )}
                            <div className="h5" />
-                           {html(t(L.HowToGetMorePermanentElementLevelsHTML))}
+                           {html($t(L.HowToGetMorePermanentElementLevelsHTML))}
                         </>
                      }
                   >
                      <div className="row mx10 my5">
                         <div className="f1">
-                           <span className="text-space">{elementLevel}</span> {t(L.PermanentElementLevels)}
+                           <span className="text-space">{elementLevel}</span> {$t(L.PermanentElementLevels)}
                         </div>
                         {currentLevel >= elementLevel ? (
                            <div className="mi text-green">check_circle</div>
@@ -68,7 +70,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                   return (
                      <div className="row mx10 my5" key={req}>
                         <div className="f1">
-                           {t(L.ResearchVerb)} <span className="text-space">{getTechName(req)}</span>
+                           {$t(L.ResearchVerb)} <span className="text-space">{getTechName(req)}</span>
                         </div>
                         {G.save.state.unlockedTech.has(req) ? (
                            <div className="mi text-green">check_circle</div>
@@ -97,7 +99,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                         const newShipClass = getShipClass(G.save.state);
                         if (oldShipClass !== newShipClass) {
                            G.scene.enqueue(ShipScene, (s) => s.requestBlueprintUpdate());
-                           showInfo(t(L.YouHaveUnlockedClassSpaceship, ShipClass[newShipClass].name()), true);
+                           showInfo($t(L.YouHaveUnlockedClassSpaceship$1, ShipClass[newShipClass].name()), true);
                            if (G.save.state.blueprint === "Majestic") {
                               G.save.state.stats.set("Warmonger", 0);
                               G.save.state.stats.set("Backstabber", 0);
@@ -117,7 +119,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                         label={
                            <div className="flex-table mx-10">
                               <div className="row">
-                                 <div className="f1">{t(L.Prerequisites)}</div>
+                                 <div className="f1">{$t(L.Prerequisites)}</div>
                                  {canUnlock && currentLevel >= elementLevel ? (
                                     <div className="mi text-green xs">check_circle</div>
                                  ) : (
@@ -129,7 +131,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
                         }
                      >
                         <div className="row">
-                           <div>{t(L.Research)}</div>
+                           <div>{$t(L.Research)}</div>
                            <div className="f1" />
                            <div>-1</div>
                            <TextureComp name="Others/Quantum24" className="inline-middle" />
@@ -142,7 +144,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
          ) : null}
          {def.unlockBuildings ? (
             <>
-               <TitleComp>{t(L.UnlockModules)}</TitleComp>
+               <TitleComp>{$t(L.UnlockModules)}</TitleComp>
                <div className="divider my10" />
                {def.unlockBuildings?.map((b) => {
                   return (
@@ -163,18 +165,18 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
          ) : null}
          {def.multiplier ? (
             <>
-               <TitleComp>{t(L.TechMultiplierBoost)}</TitleComp>
+               <TitleComp>{$t(L.TechMultiplierBoost)}</TitleComp>
                <div className="divider my10" />
                {mapOf(def.multiplier, (b, multiplier) => {
                   return (
                      <div key={b} className="m10">
                         <div className="f1">{getBuildingName(b)}</div>
                         <div className="row text-sm text-dimmed">
-                           <div className="f1">{t(L.HPMultiplier)}</div>
+                           <div className="f1">{$t(L.HPMultiplier)}</div>
                            <div>+{formatNumber(multiplier.hp)}</div>
                         </div>
                         <div className="row text-sm text-dimmed">
-                           <div className="f1">{t(L.DamageMultiplier)}</div>
+                           <div className="f1">{$t(L.DamageMultiplier)}</div>
                            <div>+{formatNumber(multiplier.damage)}</div>
                         </div>
                      </div>
@@ -185,7 +187,7 @@ export function TechPage({ tech }: { tech: Tech }): React.ReactNode {
          ) : null}
          {def.unlockUpgrades ? (
             <>
-               <TitleComp>{t(L.UnlockUpgrades)}</TitleComp>
+               <TitleComp>{$t(L.UnlockUpgrades)}</TitleComp>
                <div className="divider my10" />
                {def.unlockUpgrades?.map((u) => {
                   return (

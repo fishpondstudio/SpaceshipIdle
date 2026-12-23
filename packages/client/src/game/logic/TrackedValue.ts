@@ -1,4 +1,4 @@
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import type { IMultiplier } from "./IMultiplier";
 
 export class TrackedValue {
@@ -18,7 +18,7 @@ export class TrackedValue {
    public clear(): void {
       this._multipliers.length = 0;
       this._multiplierValue = this._initialValue;
-      this._multipliers.push({ value: this._initialValue, source: t(L.BaseValue) });
+      this._multipliers.push({ value: this._initialValue, source: $t(L.BaseValue) });
    }
 
    public get value(): number {

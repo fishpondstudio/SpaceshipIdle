@@ -1,4 +1,4 @@
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import {
    AbilityFlag,
    AbilityStatDamagePct,
@@ -28,7 +28,7 @@ export const MissileBaseProps: IBuildingProp = {
 
 export const MS1: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Wren),
+   pet: () => $t(L.Wren),
    type: BuildingType.MS,
    damagePct: 0.5,
    damageType: DamageType.Explosive,
@@ -45,7 +45,7 @@ export const MS1: IBuildingDefinition = {
 };
 export const MS1A: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Lark),
+   pet: () => $t(L.Lark),
    type: BuildingType.MS,
    damagePct: 0.5,
    damageType: DamageType.Explosive,
@@ -63,7 +63,7 @@ export const MS1A: IBuildingDefinition = {
 
 export const MS1B: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Shrike),
+   pet: () => $t(L.Shrike),
    type: BuildingType.MS,
    damagePct: 0.5,
    damageType: DamageType.Explosive,
@@ -82,7 +82,7 @@ export const MS1B: IBuildingDefinition = {
 };
 export const MS1C: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Robin),
+   pet: () => $t(L.Robin),
    type: BuildingType.MS,
    damagePct: criticalDamagePct(0.2, 2),
    damageType: DamageType.Explosive,
@@ -99,7 +99,7 @@ export const MS1C: IBuildingDefinition = {
 };
 export const MS2: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Pipit),
+   pet: () => $t(L.Pipit),
    type: BuildingType.MS,
    damagePct: 0.8,
    damageType: DamageType.Explosive,
@@ -116,7 +116,7 @@ export const MS2: IBuildingDefinition = {
 };
 export const MS2A: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Warbler),
+   pet: () => $t(L.Warbler),
    type: BuildingType.MS,
    damagePct: 0.75,
    damageType: DamageType.Explosive,
@@ -133,7 +133,7 @@ export const MS2A: IBuildingDefinition = {
 };
 export const MS2B: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Tanager),
+   pet: () => $t(L.Tanager),
    type: BuildingType.MS,
    damagePct: AbilityStatDamagePct,
    damageType: DamageType.Explosive,
@@ -150,7 +150,7 @@ export const MS2B: IBuildingDefinition = {
 };
 export const MS3: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Gull),
+   pet: () => $t(L.Gull),
    type: BuildingType.MS,
    damagePct: AbilityStatDamagePct,
    damageType: DamageType.Explosive,
@@ -167,7 +167,7 @@ export const MS3: IBuildingDefinition = {
 };
 export const MS3A: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Jay),
+   pet: () => $t(L.Jay),
    type: BuildingType.MS,
    damagePct: 0.8,
    damageType: DamageType.Explosive,
@@ -185,7 +185,7 @@ export const MS3A: IBuildingDefinition = {
 
 export const MS3B: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Dove),
+   pet: () => $t(L.Dove),
    type: BuildingType.MS,
    damagePct: 0.5,
    damageType: DamageType.Explosive,
@@ -205,7 +205,7 @@ export const MS3B: IBuildingDefinition = {
 
 export const MS4: IBuildingDefinition = {
    ...MissileBaseProps,
-   pet: () => t(L.Dove),
+   pet: () => $t(L.Dove),
    type: BuildingType.MS,
    damagePct: 0.5,
    damageType: DamageType.Explosive,

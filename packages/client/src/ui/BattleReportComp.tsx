@@ -3,7 +3,7 @@ import { formatNumber, formatPercent, mapOf } from "@project/shared/src/utils/He
 import { DamageTypeLabel } from "../game/definitions/BuildingProps";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 
 export function BattleReportComp(): React.ReactNode {
@@ -13,7 +13,7 @@ export function BattleReportComp(): React.ReactNode {
       return (
          <div className="row fstart g5 text-space text-sm pointer" onClick={open}>
             <div className="mi">analytics</div>
-            <div>{t(L.ShowBattleReport)}</div>
+            <div>{$t(L.ShowBattleReport)}</div>
          </div>
       );
    }
@@ -23,13 +23,13 @@ export function BattleReportComp(): React.ReactNode {
       <>
          <div className="row fstart g5 text-space text-sm pointer" onClick={close}>
             <div className="mi">close</div>
-            <div>{t(L.HideBattleReport)}</div>
+            <div>{$t(L.HideBattleReport)}</div>
          </div>
          <div className="h5" />
          <div className="panel" style={{ display: "flex", flexDirection: "column", gap: 5 }}>
             <div className="row fstart g5 title" style={{ margin: "-5px 0" }}>
-               <div>{t(L.ActualRawDamageByType)}</div>
-               <FloatingTip label={t(L.ActualRawDamageTooltip)}>
+               <div>{$t(L.ActualRawDamageByType)}</div>
+               <FloatingTip label={$t(L.ActualRawDamageTooltip)}>
                   <div className="mi sm">info</div>
                </FloatingTip>
             </div>
@@ -48,7 +48,7 @@ export function BattleReportComp(): React.ReactNode {
             })}
             <div className="divider mx-10 my5" />
             <div className="title" style={{ margin: "-5px 0" }}>
-               {t(L.ActualDamageByModuleType)}
+               {$t(L.ActualDamageByModuleType)}
             </div>
             <div className="divider mx-10 my5" />
             {Array.from(stat.actualDamageByBuilding.entries())

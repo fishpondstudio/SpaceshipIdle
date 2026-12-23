@@ -13,7 +13,7 @@ You can open language translations from above, click the **Edit** icon on the to
 ![image](https://user-images.githubusercontent.com/608221/113917327-c13b5f80-97e9-11eb-82fa-dc6fc0aa65fa.png)
 
 - Translate texts within double quote `"`.
-- Do not translate variable names like `%{amount}`
+- Do not translate or remove variables like `$1` and `$2`. You can change their order if your language requires it
 
 After you are happy with your changes, click **Propose changes**
 

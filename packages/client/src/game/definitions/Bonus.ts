@@ -1,6 +1,6 @@
 import { formatNumber, formatPercent } from "@project/shared/src/utils/Helper";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import { quantumToXP } from "../logic/QuantumElementLogic";
 import { addResource } from "../logic/ResourceLogic";
@@ -90,7 +90,7 @@ export type Bonus = keyof typeof Bonus;
 function shipClassXPMultiplier(shipClass: ShipClass, xpMultiplier: number): IBonusDefinition {
    const def = ShipClass[shipClass];
    return {
-      desc: (_: Runtime) => t(L.XClassWeaponsGetXXPMultiplier, def.name(), xpMultiplier),
+      desc: (_: Runtime) => $t(L.$1ClassWeaponsGet$2XPMultiplier, def.name(), xpMultiplier),
       onTick: (_: number, source: string, runtime: Runtime) => {
          runtime.left.tiles.forEach((data, tile) => {
             const rs = runtime.get(tile);
@@ -105,7 +105,7 @@ function shipClassXPMultiplier(shipClass: ShipClass, xpMultiplier: number): IBon
 
 function victoryPointOnExpiration(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.XVictoryPointOnExpirationHTML, value),
+      desc: (runtime: Runtime) => $t(L.$1VictoryPointOnExpirationHTML, value),
       onStop: (runtime: Runtime) => {
          addResource("VictoryPoint", value, runtime.left.resources);
       },
@@ -114,7 +114,7 @@ function victoryPointOnExpiration(value: number): IBonusDefinition {
 
 function victoryPointOnDeclaration(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.XVictoryPointOnDeclarationHTML, value),
+      desc: (runtime: Runtime) => $t(L.$1VictoryPointOnDeclarationHTML, value),
       onStart: (runtime: Runtime, from?: IHaveXY) => {
          addResource("VictoryPoint", value, runtime.left.resources, from);
       },
@@ -123,7 +123,7 @@ function victoryPointOnDeclaration(value: number): IBonusDefinition {
 
 function victoryPointOnDeclarationAndExpiration(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.XVictoryPointOnDeclarationAndExpirationHTML, value, value),
+      desc: (runtime: Runtime) => $t(L.$1VictoryPointOnDeclarationAnd$2OnExpirationHTML, value, value),
       onStart: (runtime: Runtime, from?: IHaveXY) => {
          addResource("VictoryPoint", value, runtime.left.resources, from);
       },
@@ -135,7 +135,7 @@ function victoryPointOnDeclarationAndExpiration(value: number): IBonusDefinition
 
 function hoursOfWarpOnExpiration(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.PlusXWarpOnExpiration, formatNumber(value * 60 * 60)),
+      desc: (runtime: Runtime) => $t(L.Plus$1WarpOnExpiration, formatNumber(value * 60 * 60)),
       onStop: (runtime: Runtime, from?: IHaveXY) => {
          addResource("Warp", value * 60 * 60, runtime.left.resources, from);
       },
@@ -144,7 +144,7 @@ function hoursOfWarpOnExpiration(value: number): IBonusDefinition {
 
 function hoursOfWarpOnDeclaration(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.PlusXWarpOnDeclaration, formatNumber(value * 60 * 60)),
+      desc: (runtime: Runtime) => $t(L.Plus$1WarpOnDeclaration, formatNumber(value * 60 * 60)),
       onStart: (runtime: Runtime, from?: IHaveXY) => {
          addResource("Warp", value * 60 * 60, runtime.left.resources, from);
       },
@@ -153,7 +153,7 @@ function hoursOfWarpOnDeclaration(value: number): IBonusDefinition {
 
 function reduceWarmongerPerSec(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.WarmongerPenaltyPerSec, BaseWarmongerChangePerSec * value),
+      desc: (runtime: Runtime) => $t(L.WarmongerPenaltyPerSec$1, BaseWarmongerChangePerSec * value),
       onTick: (timeLeft: number, source: string, runtime: Runtime) => {
          runtime.leftStat.warmongerDecrease.add(BaseWarmongerChangePerSec * value, source);
       },
@@ -162,7 +162,7 @@ function reduceWarmongerPerSec(value: number): IBonusDefinition {
 
 function reduceMinWarmonger(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.ReduceMinWarmonger, formatNumber(value)),
+      desc: (runtime: Runtime) => $t(L.ReduceMinWarmonger$1, formatNumber(value)),
       onTick: (timeLeft: number, source: string, runtime: Runtime) => {
          runtime.leftStat.warmongerMin.add(-value, source);
       },
@@ -171,7 +171,7 @@ function reduceMinWarmonger(value: number): IBonusDefinition {
 
 function resetBackstabberOnDeclaration(): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.ResetBackstabberPenaltyToX, 0),
+      desc: (runtime: Runtime) => $t(L.ResetBackstabberPenaltyTo$1, 0),
       onStart: (runtime: Runtime, from?: IHaveXY) => {
          runtime.left.stats.set("Backstabber", 0);
       },
@@ -180,7 +180,7 @@ function resetBackstabberOnDeclaration(): IBonusDefinition {
 
 function resetWarmongerOnDeclaration(): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.ResetWarmongerPenaltyToX, 0),
+      desc: (runtime: Runtime) => $t(L.ResetWarmongerPenaltyTo$1, 0),
       onStart: (runtime: Runtime, from?: IHaveXY) => {
          runtime.left.stats.set("Warmonger", 0);
       },
@@ -191,7 +191,7 @@ function shipClassOneTimeXP(shipClass: ShipClass): IBonusDefinition {
    return {
       desc: (runtime: Runtime) => {
          const quantum = getMaxQuantumForShipClass(shipClass, runtime.left);
-         return t(L.PlusXXPOnDeclaration, formatNumber(quantumToXP(quantum + 1) - quantumToXP(quantum - 1)));
+         return $t(L.Plus$1XPOnDeclaration, formatNumber(quantumToXP(quantum + 1) - quantumToXP(quantum - 1)));
       },
       onStart: (runtime: Runtime, from?: IHaveXY) => {
          const quantum = getMaxQuantumForShipClass(shipClass, runtime.left);
@@ -202,7 +202,7 @@ function shipClassOneTimeXP(shipClass: ShipClass): IBonusDefinition {
 
 function extraXPPerSec(pct: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.PlusXExtraXPPerSec, formatPercent(pct)),
+      desc: (runtime: Runtime) => $t(L.Plus$1ExtraXPPerSec, formatPercent(pct)),
       onTick: (timeLeft: number, source: string, runtime: Runtime) => {
          runtime.leftStat.extraXPPerSecond.add(pct, source);
       },
@@ -211,7 +211,7 @@ function extraXPPerSec(pct: number): IBonusDefinition {
 
 function victoryPointPerHour(value: number): IBonusDefinition {
    return {
-      desc: (runtime: Runtime) => t(L.PlusXVictoryPointPerHour, formatNumber(value)),
+      desc: (runtime: Runtime) => $t(L.Plus$1VictoryPointPerHour, formatNumber(value)),
       onTick: (timeLeft: number, source: string, runtime: Runtime) => {
          runtime.leftStat.victoryPointPerHour.add(value, source);
       },

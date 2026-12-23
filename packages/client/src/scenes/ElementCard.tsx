@@ -1,16 +1,16 @@
-import { capitalize } from "@project/shared/src/utils/Helper";
 import { BitmapText, Container, type IDestroyOptions, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
 import { Config } from "../game/Config";
 import { GameStateUpdated } from "../game/GameState";
 import { showError } from "../game/logic/AlertLogic";
 import { hasPermanentElementUpgrade } from "../game/logic/QuantumElementLogic";
-import { type ElementSymbol, PeriodicTable } from "../game/PeriodicTable";
+import { type ElementSymbol, GroupBlockLabel, PeriodicTable, StandardStateLabel } from "../game/PeriodicTable";
 import { ElementModal } from "../ui/ElementModal";
 import { playClick, playError } from "../ui/Sound";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
+import { UnicodeText } from "../utils/UnicodeText";
 import { RedCircle } from "./RedCircle";
 
 export class ElementCard extends Container {
@@ -44,7 +44,7 @@ export class ElementCard extends Container {
       symbol.position.set(100, 75);
 
       const name = this._content.addChild(
-         new BitmapText(element.name(), {
+         new UnicodeText(element.name(), {
             fontName: Fonts.SpaceshipIdle,
             fontSize: 24,
             tint: this._tint,
@@ -54,7 +54,7 @@ export class ElementCard extends Container {
       name.position.set(100, 145);
 
       while (name.width > 180) {
-         --name.fontSize;
+         --name.size;
       }
 
       const number = this._content.addChild(
@@ -78,7 +78,7 @@ export class ElementCard extends Container {
       mass.position.set(190, 20);
 
       const description = this._content.addChild(
-         new BitmapText(`${capitalize(element.groupBlock)}    ${capitalize(element.standardState)}`, {
+         new UnicodeText(`${GroupBlockLabel[element.groupBlock]()}    ${StandardStateLabel[element.standardState]()}`, {
             fontName: Fonts.SpaceshipIdle,
             fontSize: 16,
             tint: this._tint,
@@ -86,7 +86,7 @@ export class ElementCard extends Container {
       );
 
       while (description.width > 170) {
-         --description.fontSize;
+         --description.size;
       }
 
       description.anchor.set(0.5, 0.5);
@@ -125,7 +125,7 @@ export class ElementCard extends Container {
          this._frame.tint = 0xfdcb6e;
          if (!this._content.visible) {
             playError();
-            showError(t(L.ElementNotDiscoveredYet));
+            showError($t(L.ElementNotDiscoveredYet));
          } else {
             playClick();
             showModal({

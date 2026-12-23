@@ -1,6 +1,6 @@
 import { ChooseElementModal } from "../ui/ChooseElementModal";
 import { NewPlayerModal } from "../ui/NewPlayerModal";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import type { SaveGame } from "./GameState";
 
@@ -9,7 +9,7 @@ export function showBootstrapModal(save: SaveGame, isNewPlayer: boolean): void {
       showModal({
          children: <NewPlayerModal />,
          size: "lg",
-         title: t(L.WelcomeToSpaceshipIdle),
+         title: $t(L.WelcomeToSpaceshipIdle),
          dismiss: false,
       });
       return;

@@ -6,7 +6,7 @@ import { BattleType } from "../game/logic/BattleType";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { AttackComp } from "./components/AttackComp";
 import { DefenseComp } from "./components/DefenseComp";
 import { StatusEffectComp } from "./components/StatusEffectComp";
@@ -39,7 +39,7 @@ export function BuildingPopover({ tile, gs }: ITileWithGameState): React.ReactNo
          <div className="divider" />
          <ScrollArea.Autosize scrollbars="y" style={{ height: 400 - 35 - 1 }}>
             <div className="h10" />
-            <TitleComp>{t(L.LevelX, data.level)}</TitleComp>
+            <TitleComp>{$t(L.Level$1, data.level)}</TitleComp>
             <DefenseComp tile={tile} gs={gs} />
             <AttackComp tile={tile} gs={gs} />
             <StatusEffectComp tile={tile} gs={gs} />

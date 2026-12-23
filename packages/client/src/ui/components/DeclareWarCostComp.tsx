@@ -4,7 +4,7 @@ import { getWarConsequences } from "../../game/logic/GalaxyLogic";
 import { getWarmongerPenalty } from "../../game/logic/PeaceTreatyLogic";
 import { resourceOf } from "../../game/logic/ResourceLogic";
 import { G } from "../../utils/Global";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { ResourceRequirementComp } from "./ResourceListComp";
 
 export function DeclareWarCostComp({ planet }: { planet?: Planet }): React.ReactNode {
@@ -12,19 +12,19 @@ export function DeclareWarCostComp({ planet }: { planet?: Planet }): React.React
    const warmonger = getWarmongerPenalty(G.save.state);
    return (
       <>
-         <div>The cost of declaring war is as follows:</div>
+         <div>{$t(L.TheCostOfDeclaringWarIsAsFollows)}</div>
          <div className="h5" />
          <div className="flex-table mx-10">
             <ResourceRequirementComp
-               name={t(L.VictoryPoint)}
-               desc={<>- Warmonger Penalty: {warmonger}</>}
+               name={$t(L.VictoryPoint)}
+               desc={`- ${$t(L.WarmongerPenalty)}: ${warmonger}`}
                required={-warmonger}
                current={resourceOf("VictoryPoint", G.save.state.resources).current}
                texture="Others/Trophy16"
             />
          </div>
          <div className="divider my10 mx-10 dashed"></div>
-         <div>Declaring war will result in the following consequences:</div>
+         <div>{$t(L.DeclaringWarWillResultInTheFollowingConsequences)}</div>
          <div className="h5" />
          <div className="flex-table mx-10">
             {penalties.map((penalty) => {

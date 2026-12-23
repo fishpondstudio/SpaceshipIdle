@@ -1,7 +1,7 @@
 import { hasFlag, mMapOf } from "@project/shared/src/utils/Helper";
 import { StatusEffectFlag, StatusEffects } from "../../game/definitions/StatusEffect";
 import { G } from "../../utils/Global";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import type { ITileWithGameState } from "../ITileWithGameState";
 import { TitleComp } from "./TitleComp";
 
@@ -14,7 +14,7 @@ export function StatusEffectComp({ tile, gs }: ITileWithGameState): React.ReactN
       <>
          <div className="divider my10" />
          <TitleComp>
-            <div className="f1">{t(L.StatusEffect)}</div>
+            <div className="f1">{$t(L.StatusEffect)}</div>
             <div>{rs.statusEffects.size}</div>
          </TitleComp>
          <div className="divider my10" />

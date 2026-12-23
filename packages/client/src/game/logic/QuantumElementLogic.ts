@@ -1,5 +1,5 @@
 import { clamp, divide, inverse, shuffle } from "@project/shared/src/utils/Helper";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import { DefaultElementChoices, QuantumToElement } from "../definitions/Constant";
 import type { ShipClass } from "../definitions/ShipClass";
@@ -26,7 +26,7 @@ export function tickQuantumElementProgress(save: SaveGame, silent?: boolean): vo
       const elementsToAdd = expectedElements - currentElements;
       addStat("Element", elementsToAdd, save.state.stats);
       if (!silent) {
-         showInfo(t(L.AlertDiscoveredElements, elementsToAdd, expectedElements), true, true);
+         showInfo($t(L.AlertDiscoveredElements$1$2, elementsToAdd, expectedElements), true, true);
       }
    }
    for (let i = currentElements; i < expectedElements; i++) {
@@ -256,7 +256,7 @@ export function getElementDesc(symbol: ElementSymbol, value: number): string {
    if (typeof elementEffect === "function") {
       return elementEffect(value);
    }
-   return t(L.HpOrDamageMultiplierForX, getBuildingName(elementEffect));
+   return $t(L.HpOrDamageMultiplierFor$1, getBuildingName(elementEffect));
 }
 
 export function getElementEffectiveLevel(amount: number): number {

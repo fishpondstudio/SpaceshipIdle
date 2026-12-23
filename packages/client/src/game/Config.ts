@@ -1,5 +1,5 @@
 import { forEach, formatNumber, keysOf, sizeOf, tileToString } from "@project/shared/src/utils/Helper";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { Blueprints } from "./definitions/Blueprints";
 import { type Building, Buildings } from "./definitions/Buildings";
 import { MaxBattleTick } from "./definitions/Constant";
@@ -19,7 +19,7 @@ export const Config = {
    Resources,
    Tech: new TechDefinitions(),
    Elements: new Map<ElementSymbol, Building | ((value: number) => string)>([
-      ["H", (val) => t(L.HourSOfTimeWarpStorage, formatNumber(val))],
+      ["H", (val) => $t(L.HourSOfTimeWarpStorage$1, formatNumber(val))],
    ]),
    BuildingToTech: {} as Record<Building, Tech>,
    BuildingToShipClass: {} as Record<Building, ShipClass>,

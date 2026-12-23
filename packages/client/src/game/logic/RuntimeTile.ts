@@ -1,6 +1,6 @@
 import { forEach, hasFlag, mapSafeAdd, safeAdd, type Tile } from "@project/shared/src/utils/Helper";
 import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import type { Addon } from "../definitions/Addons";
 import {
@@ -131,7 +131,7 @@ export class RuntimeTile {
          this.props.evasion > 0 &&
          this.runtime.random() < evasionChance(this.props.evasion)
       ) {
-         this.runtime.emit(RequestTextIndicator, { tile: this.tile, tint: 0x2ecc71, text: t(L.EvasionParticle) });
+         this.runtime.emit(RequestTextIndicator, { tile: this.tile, tint: 0x2ecc71, text: $t(L.EvasionParticle) });
          return 0;
       }
 

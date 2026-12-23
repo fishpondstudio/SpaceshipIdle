@@ -13,10 +13,22 @@ export class UnicodeText extends Container {
    private _text?: Text;
    private _bitmapText?: BitmapText;
 
-   constructor(text: string, style: Partial<IBitmapTextStyle> = {}, fallbackStyle: Partial<TextStyle> = {}) {
+   private readonly _style: Partial<IBitmapTextStyle>;
+
+   constructor(
+      text: string,
+      style: Partial<IBitmapTextStyle> = {},
+      private readonly _fallbackStyle: Partial<TextStyle> = {},
+   ) {
       super();
+      this._style = { ...style };
+      this.createText(text);
+   }
+
+   private createText(text: string): void {
+      const style = this._style;
       if (containsNonASCII(text)) {
-         const textStyle: Partial<ITextStyle> = { ...fallbackStyle, ...style };
+         const textStyle: Partial<ITextStyle> = { ...this._fallbackStyle, ...style };
          if (style.tint) {
             if (typeof style.tint === "number") {
                textStyle.fill = style.tint;
@@ -43,6 +55,7 @@ export class UnicodeText extends Container {
    }
 
    public set size(size: number) {
+      this._style.fontSize = size;
       if (this._text) {
          this._text.style.fontSize = size;
       }
@@ -62,6 +75,17 @@ export class UnicodeText extends Container {
    }
 
    public set text(text: string) {
+      // Bitmap fonts only have ASCII characters, so the type of text can change with its content
+      if (containsNonASCII(text) !== !!this._text) {
+         const { x, y } = this.anchor;
+         this._text?.destroy();
+         this._bitmapText?.destroy();
+         this._text = undefined;
+         this._bitmapText = undefined;
+         this.createText(text);
+         this.anchor.set(x, y);
+         return;
+      }
       if (this._text) {
          this._text.text = text;
       }
@@ -71,6 +95,7 @@ export class UnicodeText extends Container {
    }
 
    public set tint(tint: number) {
+      this._style.tint = tint;
       if (this._text) {
          this._text.style.fill = tint;
       }

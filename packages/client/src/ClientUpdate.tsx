@@ -6,7 +6,7 @@ import { isLoading } from "./ui/components/LoadingComp";
 import { OfflineTimeModal } from "./ui/OfflineTimeModal";
 import { tickActions } from "./utils/actions/Actions";
 import { G } from "./utils/Global";
-import { L, t } from "./utils/i18n";
+import { $t, L } from "./utils/i18n";
 import { hasModalOpen } from "./utils/ModalManager";
 import { showModal } from "./utils/ToggleModal";
 
@@ -39,7 +39,7 @@ function update(): void {
    }
    if (G.save.state.offlineTime > MINUTE) {
       showModal({
-         title: t(L.OfflineTime),
+         title: $t(L.OfflineTime),
          children: <OfflineTimeModal offlineTime={G.save.state.offlineTime} />,
          size: "sm",
       });

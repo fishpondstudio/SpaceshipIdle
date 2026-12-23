@@ -14,12 +14,12 @@ import { calcSpaceshipXP, canSpendResource, getStat } from "../game/logic/Resour
 import { getShipClass } from "../game/logic/TechLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal, showModal } from "../utils/ToggleModal";
 import { DeclareWarCostComp } from "./components/DeclareWarCostComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { hideLoading, showLoading } from "./components/LoadingComp";
-import { RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { PreBattleModal } from "./PreBattleModal";
 import { PrestigeModal } from "./PrestigeModal";
@@ -48,16 +48,14 @@ export function MatchmakingModal(): React.ReactNode {
             <div className="mi" style={{ fontSize: 128 }}>
                trophy
             </div>
-            <div style={{ fontSize: 24 }}>{t(L.XClassLeague, ShipClass[getShipClass(G.save.state)].name())}</div>
+            <div style={{ fontSize: 24 }}>{$t(L.$1ClassLeague, ShipClass[getShipClass(G.save.state)].name())}</div>
          </div>
          <div className="panel mb10 p0">
             <div className="m10">
-               <FloatingTip
-                  label={<RenderHTML html={t(L.QualifierBattleQuantumRequirementHTML, MatchmakingMinimumQuantum)} />}
-               >
+               <FloatingTip label={html($t(L.QualifierBattleQuantumRequirementHTML$1, MatchmakingMinimumQuantum))}>
                   <div className="row g5">
                      <TextureComp name={Config.Resources.Quantum.texture} />
-                     <div>{t(L.Quantum)}</div>
+                     <div>{$t(L.Quantum)}</div>
                      <div className="f1"></div>
                      <div>
                         {usedQuantum}/{MatchmakingMinimumQuantum}
@@ -69,14 +67,10 @@ export function MatchmakingModal(): React.ReactNode {
                      )}
                   </div>
                </FloatingTip>
-               <FloatingTip
-                  label={
-                     <RenderHTML html={t(L.QualifierBattleXPRequirementHTML, formatNumber(MatchmakingMinimumXP))} />
-                  }
-               >
+               <FloatingTip label={html($t(L.QualifierBattleXPRequirementHTML$1, formatNumber(MatchmakingMinimumXP)))}>
                   <div className="row g5">
                      <TextureComp name={Config.Resources.XP.texture} />
-                     <div>{t(L.SpaceshipXP)}</div>
+                     <div>{$t(L.SpaceshipXP)}</div>
                      <div className="f1"></div>
                      <div>
                         {formatNumber(xp)}/{formatNumber(MatchmakingMinimumXP)}
@@ -92,7 +86,7 @@ export function MatchmakingModal(): React.ReactNode {
                <FloatingTip label={<DeclareWarCostComp />}>
                   <div className="row g5">
                      <TextureComp name={Config.Resources.VictoryPoint.texture} />
-                     <div>{t(L.VictoryPoint)}</div>
+                     <div>{$t(L.VictoryPoint)}</div>
                      <div className="f1"></div>
                      <div>{formatNumber(getWarmongerPenalty(G.save.state))}</div>
                      {canSpendResource("VictoryPoint", getWarmongerPenalty(G.save.state), G.save.state.resources) ? (
@@ -148,7 +142,7 @@ export function MatchmakingModal(): React.ReactNode {
                }
             }}
          >
-            {t(L.FindOpponent)}
+            {$t(L.FindOpponent)}
          </button>
          <div className="h10" />
          <button
@@ -156,14 +150,14 @@ export function MatchmakingModal(): React.ReactNode {
             onClick={() => {
                playClick();
                showModal({
-                  title: t(L.Prestige),
+                  title: $t(L.Prestige),
                   children: <PrestigeModal reason={PrestigeReason.None} />,
                   size: "sm",
                   dismiss: true,
                });
             }}
          >
-            {t(L.Prestige)}
+            {$t(L.Prestige)}
          </button>
       </div>
    );

@@ -4,7 +4,7 @@ import { BuildingTypeLabel } from "../game/definitions/BuildingType";
 import { GameOptionUpdated } from "../game/GameOption";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { AttackComp } from "./components/AttackComp";
 import { DefenseComp } from "./components/DefenseComp";
 import { FloatingTip } from "./components/FloatingTip";
@@ -43,7 +43,7 @@ export function BuildingPage({ tile, gs, readonly }: ITileWithGameState & { read
       >
          <div className="h10" />
          {readonly ? (
-            <TitleComp>{t(L.LevelX, data.level)}</TitleComp>
+            <TitleComp>{$t(L.Level$1, data.level)}</TitleComp>
          ) : (
             <>
                <UpgradeComp tile={tile} gs={gs} />

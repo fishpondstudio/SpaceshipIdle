@@ -18,10 +18,10 @@ import { getWarmongerPenalty } from "../../game/logic/PeaceTreatyLogic";
 import { canSpendResource, getStat, resourceOf, trySpendResource } from "../../game/logic/ResourceLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { playBling, playError } from "../Sound";
 import { FloatingTip } from "./FloatingTip";
-import { RenderHTML } from "./RenderHTMLComp";
+import { html } from "./RenderHTMLComp";
 import { ResourceRequirementComp } from "./ResourceListComp";
 import { TextureComp } from "./TextureComp";
 
@@ -34,15 +34,15 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
          return (
             <>
                <div className="panel">
-                  <div className="title text-green">Rewards</div>
+                  <div className="title text-green">{$t(L.Rewards)}</div>
                   <div className="h5" />
-                  <RenderHTML html={Bonus[planet.friendshipBonus].desc(G.runtime)} className="render-html" />
+                  {html(Bonus[planet.friendshipBonus].desc(G.runtime), { className: "render-html" })}
                </div>
                <div className="h10" />
                <Progress size="lg" value={progress * 100} />
                <div className="h5" />
                <div className="row">
-                  <div className="f1">Time Left</div>
+                  <div className="f1">{$t(L.TimeLeft)}</div>
                   <div>
                      <span className="text-dimmed text-sm">({formatPercent(progress)})</span>{" "}
                      {formatHMS(timeLeft * SECOND)}
@@ -50,8 +50,8 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
                </div>
                <div className="divider dashed my10 mx-10" />
                <div className="row g5">
-                  <div>Auto Renew</div>
-                  <FloatingTip label="Automatically renews the friendship when it expires. The cost is determined at the time of renewal. Renewal will fail if there isn't enough resources">
+                  <div>{$t(L.AutoRenew)}</div>
+                  <FloatingTip label={$t(L.AutoRenewDesc)}>
                      <div className="mi sm">info</div>
                   </FloatingTip>
                   <div className="f1" />
@@ -71,7 +71,7 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
    let cannotDeclareFriendshipReason = "";
 
    if (planet.battleResult) {
-      cannotDeclareFriendshipReason = t(L.FriendshipInvalidDueToWar);
+      cannotDeclareFriendshipReason = $t(L.FriendshipInvalidDueToWar);
    }
 
    const warmongerPenalty = getWarmongerPenalty(G.save.state);
@@ -80,22 +80,22 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
    return (
       <>
          <div className="panel">
-            <div className="title">Cost</div>
+            <div className="title">{$t(L.Cost)}</div>
             <div className="h5" />
             <FloatingTip label={<FriendshipCostComp />}>
                <div>
-                  {totalCost} <TextureComp name="Others/Trophy16" className="inline-middle" /> {t(L.VictoryPoint)}
+                  {totalCost} <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
                </div>
             </FloatingTip>
             <div className="divider my10 mx-10" />
-            <div className="title">Rewards</div>
+            <div className="title">{$t(L.Rewards)}</div>
             <div className="h5" />
-            <RenderHTML html={Bonus[planet.friendshipBonus].desc(G.runtime)} className="render-html" />
+            {html(Bonus[planet.friendshipBonus].desc(G.runtime), { className: "render-html" })}
             <div className="divider my10 mx-10" />
-            <div className="title">Duration</div>
+            <div className="title">{$t(L.AbilityDuration)}</div>
             <div className="h5" />
             <div>
-               {formatHM(FriendshipDurationSeconds * SECOND)} ({t(L.Renewable)})
+               {formatHM(FriendshipDurationSeconds * SECOND)} ({$t(L.Renewable)})
             </div>
          </div>
          <div className="h10" />
@@ -137,7 +137,7 @@ export function GalaxyFriendshipComp({ planet }: { planet: Planet }): React.Reac
             >
                <div className="row g5">
                   <div className="mi sm">handshake</div>
-                  <div>Declare Friendship</div>
+                  <div>{$t(L.DeclareFriendship)}</div>
                </div>
             </FloatingTip>
          </button>
@@ -152,16 +152,22 @@ function FriendshipCostComp(): React.ReactNode {
    const victoryPoint = resourceOf("VictoryPoint", G.save.state.resources).current;
    return (
       <>
-         <div>To declare friendship, the following resources are required:</div>
+         <div>{$t(L.ToDeclareFriendshipTheFollowingResourcesAreRequired)}</div>
          <div className="h5"></div>
          <div className="flex-table mx-10">
             <ResourceRequirementComp
-               name={t(L.VictoryPoint)}
+               name={$t(L.VictoryPoint)}
                desc={
                   <>
-                     <div>- Base Cost: {FriendshipBaseCost}</div>
-                     <div>- Warmonger Penalty: {warmongerPenalty}</div>
-                     <div>- Backstabber Penalty: {backstabberPenalty}</div>
+                     <div>
+                        - {$t(L.BaseCost)}: {FriendshipBaseCost}
+                     </div>
+                     <div>
+                        - {$t(L.WarmongerPenalty)}: {warmongerPenalty}
+                     </div>
+                     <div>
+                        - {$t(L.BackstabberPenalty)}: {backstabberPenalty}
+                     </div>
                   </>
                }
                required={-totalCost}
@@ -169,7 +175,7 @@ function FriendshipCostComp(): React.ReactNode {
                texture="Others/Trophy16"
             />
             <ResourceRequirementComp
-               name={t(L.FriendshipSlot)}
+               name={$t(L.FriendshipSlot)}
                required={-1}
                current={getAvailableFriendship(G.save)}
             />

@@ -12,10 +12,10 @@ import { getVersion } from "../game/Version";
 import { openUrl } from "../rpc/SteamClient";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { ChangeLanguageComp } from "./ChangeLanguageComp";
 import { FloatingTip } from "./components/FloatingTip";
-import { RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 
 interface TabContent {
    content: () => React.ReactNode;
@@ -23,8 +23,8 @@ interface TabContent {
 }
 
 const Tabs = {
-   General: { name: () => t(L.TabGeneral), content: () => <GeneralTab /> },
-   Shortcut: { name: () => t(L.TabControl), content: () => <ShortcutTab /> },
+   General: { name: () => $t(L.TabGeneral), content: () => <GeneralTab /> },
+   Shortcut: { name: () => $t(L.TabControl), content: () => <ShortcutTab /> },
 } as const satisfies Record<string, TabContent>;
 
 type Tab = keyof typeof Tabs;
@@ -54,10 +54,10 @@ function GeneralTab(): React.ReactNode {
          <ChangeLanguageComp />
          <div className="row g5 text-sm text-space mt10 fstart pointer" onClick={() => openUrl(TranslationUrl)}>
             <div className="mi sm">open_in_new</div>
-            <div>{t(L.HelpImproveTranslation)}</div>
+            <div>{$t(L.HelpImproveTranslation)}</div>
          </div>
          <div className="divider my10 mx-10" />
-         <div className="text-sm text-dimmed mb5">{t(L.SpaceshipName)}</div>
+         <div className="text-sm text-dimmed mb5">{$t(L.SpaceshipName)}</div>
          <TextInput
             className="f1"
             value={G.save.state.name}
@@ -68,8 +68,8 @@ function GeneralTab(): React.ReactNode {
          />
          <div className="divider my10 mx-10" />
          <div className="row">
-            <div>{t(L.HideXpProductionPerCycle)}</div>
-            <FloatingTip label={t(L.HideXpProductionPerCycleDesc)}>
+            <div>{$t(L.HideXpProductionPerCycle)}</div>
+            <FloatingTip label={$t(L.HideXpProductionPerCycleDesc)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -85,8 +85,8 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10" />
          <div className="row">
-            <div>{t(L.CooldownIndicatorOutsideBattle)}</div>
-            <FloatingTip label={t(L.CooldownIndicatorOutsideBattleTooltip)}>
+            <div>{$t(L.CooldownIndicatorOutsideBattle)}</div>
+            <FloatingTip label={$t(L.CooldownIndicatorOutsideBattleTooltip)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -102,7 +102,7 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10" />
          <div className="row">
-            <div>{t(L.DisableWeaponFireAnimation)}</div>
+            <div>{$t(L.DisableWeaponFireAnimation)}</div>
             <div className="f1" />
             <Switch
                checked={hasFlag(G.save.options.flag, GameOptionFlag.DisableWeaponFireAnimation)}
@@ -116,8 +116,8 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="divider my10 mx-10" />
          <div className="row">
-            <div>{t(L.RetroFilter)}</div>
-            <FloatingTip label={t(L.RequireGameRestart)}>
+            <div>{$t(L.RetroFilter)}</div>
+            <FloatingTip label={$t(L.RequireGameRestart)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -133,8 +133,8 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10"></div>
          <div className="row">
-            <div>{t(L.NebulaStrength)}</div>
-            <FloatingTip label={t(L.NebulaStrengthTooltip)}>
+            <div>{$t(L.NebulaStrength)}</div>
+            <FloatingTip label={$t(L.NebulaStrengthTooltip)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -152,7 +152,7 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10"></div>
          <div className="row">
-            <div>{t(L.SoundVolume)}</div>
+            <div>{$t(L.SoundVolume)}</div>
             <div className="f1" />
             <Slider
                w="50%"
@@ -168,8 +168,8 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10"></div>
          <div className="row">
-            <div>{t(L.AlwaysShowChat)}</div>
-            <FloatingTip label={t(L.AlwaysShowChatDesc)}>
+            <div>{$t(L.AlwaysShowChat)}</div>
+            <FloatingTip label={$t(L.AlwaysShowChatDesc)}>
                <div className="mi sm text-space">info</div>
             </FloatingTip>
             <div className="f1" />
@@ -185,7 +185,7 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10" />
          <div className="row">
-            <div className="f1">{t(L.ShowTutorial)}</div>
+            <div className="f1">{$t(L.ShowTutorial)}</div>
             <Switch
                checked={hasFlag(G.save.state.flags, GameStateFlags.ShowTutorial)}
                onChange={(e) => {
@@ -198,7 +198,7 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10" />
          <div className="row">
-            <div>{t(L.HideSteamIcon)}</div>
+            <div>{$t(L.HideSteamIcon)}</div>
             <div className="mi sm text-space pointer" onClick={() => openUrl(SteamUrl)}>
                open_in_new
             </div>
@@ -215,7 +215,7 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="h10" />
          <div className="row">
-            <div>{t(L.HideDiscordIcon)}</div>
+            <div>{$t(L.HideDiscordIcon)}</div>
             <div className="mi sm text-space pointer" onClick={() => openUrl(DiscordUrl)}>
                open_in_new
             </div>
@@ -232,7 +232,7 @@ function GeneralTab(): React.ReactNode {
          </div>
          <div className="divider dashed my10 mx-10" />
          <div className="row">
-            <div className="f1">{t(L.HardReset)}</div>
+            <div className="f1">{$t(L.HardReset)}</div>
             <button
                className="btn red text-sm"
                onClick={async () => {
@@ -240,7 +240,7 @@ function GeneralTab(): React.ReactNode {
                   window.location.reload();
                }}
             >
-               {t(L.HardReset)}
+               {$t(L.HardReset)}
             </button>
             <button
                className="btn text-sm"
@@ -248,13 +248,11 @@ function GeneralTab(): React.ReactNode {
                   saveGameStateToFile(G.save.state);
                }}
             >
-               {t(L.ExportSpaceship)}
+               {$t(L.ExportSpaceship)}
             </button>
          </div>
          <div className="divider my10 mx-10" />
-         <div className="text-center text-sm text-dimmed">
-            <RenderHTML html={t(L.VersionNumber, getVersion())} />
-         </div>
+         <div className="text-center text-sm text-dimmed">{html($t(L.VersionNumber$1, getVersion()))}</div>
       </>
    );
 }
@@ -266,9 +264,9 @@ function ShortcutTab(): React.ReactNode {
          <div className="text-dimmed panel p5 text-sm row">
             <img className="br5" src={MouseControl} style={{ width: 180 }} />
             <div>
-               <RenderHTML className="render-html" html={t(L.TutorialAdvancedGameControlContent)} />
+               {html($t(L.TutorialAdvancedGameControlContent), { className: "render-html" })}
                <div className="h10" />
-               <RenderHTML className="render-html" html={t(L.AdvancedGameControlContent)} />
+               {html($t(L.AdvancedGameControlContent), { className: "render-html" })}
             </div>
          </div>
          {mapOf(G.save.options.shortcuts, (shortcut, config) => {

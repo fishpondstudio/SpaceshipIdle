@@ -6,9 +6,9 @@ import { BattleType } from "../game/logic/BattleType";
 import { getBuildingName } from "../game/logic/BuildingLogic";
 import { Side } from "../game/logic/Side";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
-import { RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 
 const timerPanelWidth = 300;
 
@@ -30,7 +30,7 @@ export function TimerPanel(): React.ReactNode {
       >
          <div className="timer">{formatHMS(G.runtime.battleSeconds * 1000)}</div>
          <div className="text-sm">
-            {G.runtime.battleType === BattleType.Battle ? t(L.QualifierBattleShort) : t(L.PracticeBattleShort)}
+            {G.runtime.battleType === BattleType.Battle ? $t(L.QualifierBattleShort) : $t(L.PracticeBattleShort)}
          </div>
       </div>
    );
@@ -81,7 +81,7 @@ function HPComponent({ side }: { side: Side }): React.ReactNode {
          <HealthBarComp color={side === Side.Left ? "green" : "red"} value={(100 * hpStat.currentHp) / hpStat.maxHp} />
          <div className="h5"></div>
          <div className="row g5">
-            <div className="f1">{t(L.HP)}</div>
+            <div className="f1">{$t(L.HP)}</div>
             <div className="f1 text-center">{formatPercent(hpStat.currentHp / hpStat.maxHp, 0)}</div>
             <div className="f1 text-right">
                {formatNumber(hpStat.currentHp)}/{formatNumber(hpStat.maxHp)}
@@ -99,19 +99,17 @@ function DamageComponent({ side }: { side: Side }): React.ReactNode {
       <div className="battle-panel" style={side === Side.Left ? { left: 10 } : { right: 10 }}>
          {suddenDeathDamage > 0 ? (
             <FloatingTip
-               label={
-                  <RenderHTML
-                     html={t(
-                        L.SuddenDeathTooltipV2,
-                        SuddenDeathUndamagedSec,
-                        SuddenDeathSeconds,
-                        formatNumber(suddenDeathDamage),
-                     )}
-                  />
-               }
+               label={html(
+                  $t(
+                     L.SuddenDeathTooltipV2$1$2$3,
+                     SuddenDeathUndamagedSec,
+                     SuddenDeathSeconds,
+                     formatNumber(suddenDeathDamage),
+                  ),
+               )}
             >
                <div className="row text-red mb10">
-                  <div>{t(L.SuddenDeath)}</div>
+                  <div>{$t(L.SuddenDeath)}</div>
                   <div>{formatNumber(suddenDeathDamage)}</div>
                   <div className="mi sm">skull</div>
                   <div className="f1" />
@@ -123,18 +121,18 @@ function DamageComponent({ side }: { side: Side }): React.ReactNode {
                <tr className="text-xs text-space text-uppercase">
                   <th style={{ width: 100 }} />
                   <th className="text-right" style={{ width: 60 }}>
-                     <FloatingTip label={t(L.ActualDamageTooltip)}>
-                        <div>{t(L.Actual)}</div>
+                     <FloatingTip label={$t(L.ActualDamageTooltip)}>
+                        <div>{$t(L.Actual)}</div>
                      </FloatingTip>
                   </th>
                   <th style={{ width: 50 }} />
                   <th className="text-right" style={{ width: 60 }}>
-                     {t(L.Raw)}
+                     {$t(L.Raw)}
                   </th>
                   <th style={{ width: 50 }} />
                   <th style={{ width: 50 }}>
-                     <FloatingTip label={t(L.ReducedDamageTooltip)}>
-                        <div>{t(L.Reduced)}</div>
+                     <FloatingTip label={$t(L.ReducedDamageTooltip)}>
+                        <div>{$t(L.Reduced)}</div>
                      </FloatingTip>
                   </th>
                </tr>
@@ -174,8 +172,8 @@ function DamageComponent({ side }: { side: Side }): React.ReactNode {
                   <tr className="text-xs text-space text-uppercase">
                      <th style={{ width: 100 }} />
                      <th className="text-right" style={{ width: 60 }}>
-                        <FloatingTip label={t(L.ActualDamageTooltip)}>
-                           <div>{t(L.Actual)}</div>
+                        <FloatingTip label={$t(L.ActualDamageTooltip)}>
+                           <div>{$t(L.Actual)}</div>
                         </FloatingTip>
                      </th>
                   </tr>

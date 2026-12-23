@@ -1,7 +1,7 @@
 import { clamp, setFlag, type Tile } from "@project/shared/src/utils/Helper";
 import { srand } from "@project/shared/src/utils/Random";
 import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Config } from "../Config";
 import { Augments } from "../definitions/Augments";
 import { Blueprints } from "../definitions/Blueprints";
@@ -260,7 +260,7 @@ export class Runtime {
 
    private _tickDirectives(): void {
       this.left.selectedDirectives.forEach((boost, shipClass) => {
-         Bonus[boost].onTick?.(Number.POSITIVE_INFINITY, t(L.XClassDirective, ShipClass[shipClass].name()), this);
+         Bonus[boost].onTick?.(Number.POSITIVE_INFINITY, $t(L.$1ClassDirective, ShipClass[shipClass].name()), this);
       });
       Blueprints[this.left.blueprint].tick?.(this);
    }
@@ -329,7 +329,7 @@ export class Runtime {
          while (getStat("VictoryPointTimer", this.left.stats) >= 60 * 60) {
             addStat("VictoryPointTimer", -60 * 60, this.left.stats);
             addResource("VictoryPoint", vp, this.left.resources);
-            showInfo(t(L.VictoryPointHasBeenAddToYourShip, vp), true);
+            showInfo($t(L.VictoryPointHasBeenAddToYourShip$1, vp), true);
          }
          addStat("VictoryPointTimer", 1, this.left.stats);
       } else {
@@ -390,10 +390,10 @@ export class Runtime {
                return;
             }
             if (multipliers.hp) {
-               rs.hpMultiplier.add(multipliers.hp, t(L.SourceResearchX, getTechName(tech)));
+               rs.hpMultiplier.add(multipliers.hp, $t(L.SourceResearch$1, getTechName(tech)));
             }
             if (multipliers.damage) {
-               rs.damageMultiplier.add(multipliers.damage, t(L.SourceResearchX, getTechName(tech)));
+               rs.damageMultiplier.add(multipliers.damage, $t(L.SourceResearch$1, getTechName(tech)));
             }
          });
          const element = Config.Buildings[rs.data.type].element;
@@ -401,19 +401,19 @@ export class Runtime {
             const thisRun = state.elements.get(element) ?? 0;
             if (thisRun) {
                if (thisRun.hp > 0) {
-                  rs.hpMultiplier.add(thisRun.hp, t(L.ElementAmountThisRun, element));
+                  rs.hpMultiplier.add(thisRun.hp, $t(L.ElementAmountThisRun$1, element));
                }
                if (thisRun.damage > 0) {
-                  rs.damageMultiplier.add(thisRun.damage, t(L.ElementAmountThisRun, element));
+                  rs.damageMultiplier.add(thisRun.damage, $t(L.ElementAmountThisRun$1, element));
                }
             }
             const permanent = state.permanentElements.get(element);
             if (permanent) {
                if (permanent.hp > 0) {
-                  rs.hpMultiplier.add(permanent.hp, t(L.ElementPermanent, element));
+                  rs.hpMultiplier.add(permanent.hp, $t(L.ElementPermanent$1, element));
                }
                if (permanent.damage > 0) {
-                  rs.damageMultiplier.add(permanent.damage, t(L.ElementPermanent, element));
+                  rs.damageMultiplier.add(permanent.damage, $t(L.ElementPermanent$1, element));
                }
             }
          }

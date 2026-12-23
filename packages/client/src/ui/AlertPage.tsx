@@ -2,7 +2,7 @@ import { formatHMS, SECOND } from "@project/shared/src/utils/Helper";
 import { OnAlert } from "../game/logic/AlertLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { SidebarComp } from "./components/SidebarComp";
@@ -10,7 +10,7 @@ import { SidebarComp } from "./components/SidebarComp";
 export function AlertPage(): React.ReactNode {
    refreshOnTypedEvent(OnAlert);
    return (
-      <SidebarComp title="Event Log">
+      <SidebarComp title={$t(L.EventLog)}>
          {G.save.data.alerts.map((alert) => {
             let info = <div className="mi sm">info</div>;
             if (alert.type === "success") {
@@ -25,7 +25,7 @@ export function AlertPage(): React.ReactNode {
                <div className="panel m10" key={alert.time}>
                   <div className="title g5">
                      <FloatingTip
-                        label={html(t(L.GameTimeRealTimeWallClock, formatHMS(alert.tick * SECOND), timestamp))}
+                        label={html($t(L.GameTimeRealTimeWallClock$1$2, formatHMS(alert.tick * SECOND), timestamp))}
                      >
                         <div>{timestamp}</div>
                      </FloatingTip>

@@ -1,4 +1,4 @@
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 
 export interface IShortcutConfig {
    key: string;
@@ -62,14 +62,14 @@ export function makeShortcut(e: {
 }
 
 export const Shortcut = {
-   Upgrade1: () => t(L.ShortcutUpgrade1),
-   Downgrade1: () => t(L.ShortcutDowngrade1),
-   Upgrade5: () => t(L.ShortcutUpgrade5),
-   Downgrade5: () => t(L.ShortcutDowngrade5),
-   Upgrade10: () => t(L.ShortcutUpgrade10),
-   Downgrade10: () => t(L.ShortcutDowngrade10),
-   UpgradeMax: () => t(L.ShortcutUpgradeMax),
-   Recycle: () => t(L.ShortcutRecycle),
+   Upgrade1: () => $t(L.ShortcutUpgrade1),
+   Downgrade1: () => $t(L.ShortcutDowngrade1),
+   Upgrade5: () => $t(L.ShortcutUpgrade5),
+   Downgrade5: () => $t(L.ShortcutDowngrade5),
+   Upgrade10: () => $t(L.ShortcutUpgrade10),
+   Downgrade10: () => $t(L.ShortcutDowngrade10),
+   UpgradeMax: () => $t(L.ShortcutUpgradeMax),
+   Recycle: () => $t(L.ShortcutRecycle),
 } as const satisfies Record<string, () => string>;
 
 export type Shortcut = keyof typeof Shortcut;

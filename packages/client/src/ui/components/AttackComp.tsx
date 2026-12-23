@@ -8,7 +8,7 @@ import { GameOptionUpdated } from "../../game/GameOption";
 import { getDamagePerFire } from "../../game/logic/BuildingLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import type { ITileWithGameState } from "../ITileWithGameState";
 import { AbilityComp } from "./AbilityComp";
 import { FloatingTip } from "./FloatingTip";
@@ -36,11 +36,11 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
    return (
       <>
          <div className="divider my10" />
-         <TitleComp>{t(L.Attack)}</TitleComp>
+         <TitleComp>{$t(L.Attack)}</TitleComp>
          <div className="divider my10" />
          <div className="mx10">
             <div className="row">
-               <div className="f1">{t(L.Damage)}</div>
+               <div className="f1">{$t(L.Damage)}</div>
                <Badge variant="outline">{DamageTypeLabel[def.damageType]()}</Badge>
                <div>
                   <StatComp current={rs.props.damagePerProjectile} original={rs.originalProps.damagePerProjectile} />
@@ -50,7 +50,7 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                <>
                   <div className="h10" />
                   <div className="subtitle">
-                     {t(L.DamageMultiplier)} x{formatNumber(rs.damageMultiplier.value)}
+                     {$t(L.DamageMultiplier)} x{formatNumber(rs.damageMultiplier.value)}
                   </div>
                   {rs.damageMultiplier.detail.map((m) => {
                      return (
@@ -64,20 +64,20 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                </>
             ) : null}
             <div className="row">
-               <div className="f1">{t(L.FireCooldown)}</div>
+               <div className="f1">{$t(L.FireCooldown)}</div>
                <div>
                   <StatComp current={rs.props.fireCooldown} original={rs.originalProps.fireCooldown} flip />
                </div>
             </div>
             <div className="row">
-               <div className="f1">{t(L.ProjectileSpeed)}</div>
+               <div className="f1">{$t(L.ProjectileSpeed)}</div>
                <div>
                   <StatComp current={rs.props.projectileSpeed} original={rs.originalProps.projectileSpeed} />
                </div>
             </div>
             {rs.props.projectiles > 1 ? (
                <div className="row">
-                  <div className="f1">{t(L.ProjectileCount)}</div>
+                  <div className="f1">{$t(L.ProjectileCount)}</div>
                   <div>
                      <StatComp current={rs.props.projectiles} original={rs.originalProps.projectiles} />
                   </div>
@@ -85,16 +85,16 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             ) : null}
             {hasFlag(rs.props.projectileFlag, ProjectileFlag.LaserDamage) ? (
                <div className="row">
-                  <div className="f1">{t(L.LaserProjectile)}</div>
-                  <FloatingTip label={html(t(L.LaserProjectileDesc))}>
+                  <div className="f1">{$t(L.LaserProjectile)}</div>
+                  <FloatingTip label={html($t(L.LaserProjectileDesc))}>
                      <div className="mi">info</div>
                   </FloatingTip>
                </div>
             ) : null}
             {hasFlag(rs.props.projectileFlag, ProjectileFlag.DroneDamage) ? (
                <div className="row">
-                  <div className="f1">{t(L.DroneProjectile)}</div>
-                  <FloatingTip label={html(t(L.DroneProjectileDesc))}>
+                  <div className="f1">{$t(L.DroneProjectile)}</div>
+                  <FloatingTip label={html($t(L.DroneProjectileDesc))}>
                      <div className="mi">info</div>
                   </FloatingTip>
                </div>
@@ -106,24 +106,24 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                   level={data.level}
                   building={data.type}
                   space={<div className="h5" />}
-                  title={<div className="subtitle">{t(L.Ability)}</div>}
+                  title={<div className="subtitle">{$t(L.Ability)}</div>}
                />
             </div>
          ) : null}
          <div className="divider my10" />
          <TitleComp>
-            <div>{t(L.XP)}</div>
+            <div>{$t(L.XP)}</div>
             <div className="f1" />
-            {t(L.PerFire)}
+            {$t(L.PerFire)}
             <Switch className="mx5" size="xs" checked={perSec} onChange={() => setPerSec(!perSec)} />
-            {t(L.PerSec)}
+            {$t(L.PerSec)}
          </TitleComp>
          <div className="divider my10" />
          <div className="mx10">
             <div className="row g5">
                <TextureComp name="Others/XP" />
                <div>
-                  {t(L.XP)} {perSec ? t(L.PerSec) : t(L.PerFire)}
+                  {$t(L.XP)} {perSec ? $t(L.PerSec) : $t(L.PerFire)}
                </div>
                <div className="f1" />
                <div>
@@ -133,7 +133,7 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             {rs.xpMultiplier.value > 1 || rs.hpMultiplier.value > 1 || rs.damageMultiplier.value > 1 ? (
                <div className="text-sm">
                   <div className="subtitle">
-                     {t(L.XPMultiplier)} x
+                     {$t(L.XPMultiplier)} x
                      {formatNumber(rs.xpMultiplier.value + rs.damageMultiplier.value - 1 + rs.hpMultiplier.value - 1)}
                   </div>
                   {rs.xpMultiplier.detail.map((m) => {
@@ -146,13 +146,13 @@ export function AttackComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                   })}
                   {rs.hpMultiplier.value > 1 ? (
                      <div className="row g5">
-                        <div className="f1">{t(L.FromExtraHpMultiplier)}</div>
+                        <div className="f1">{$t(L.FromExtraHpMultiplier)}</div>
                         <div className="text-green">+{formatNumber(rs.hpMultiplier.value - 1)}</div>
                      </div>
                   ) : null}
                   {rs.damageMultiplier.value > 1 ? (
                      <div className="row g5">
-                        <div className="f1">{t(L.FromExtraDamageMultiplier)}</div>
+                        <div className="f1">{$t(L.FromExtraDamageMultiplier)}</div>
                         <div className="text-green">+{formatNumber(rs.damageMultiplier.value - 1)}</div>
                      </div>
                   ) : null}

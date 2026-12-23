@@ -1,6 +1,6 @@
 import { keysOf, shuffle } from "@project/shared/src/utils/Helper";
 import { srand } from "@project/shared/src/utils/Random";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { Catalyst, CatalystCat, CatalystCatList, type ICatalystDefinition } from "../definitions/Catalyst";
 import { CatalystPerCat } from "../definitions/Constant";
 import type { GameState, SaveGame } from "../GameState";
@@ -9,7 +9,7 @@ import type { Runtime } from "./Runtime";
 import type { RuntimeStat } from "./RuntimeStat";
 
 export function getRequirement(def: ICatalystDefinition): string {
-   return t(L.CatalystBuildXDifferentY, def.amount, def.trait());
+   return $t(L.CatalystBuild$1Different$2, def.amount, def.trait());
 }
 
 export function getEffect(def: ICatalystDefinition): string {
@@ -17,14 +17,14 @@ export function getEffect(def: ICatalystDefinition): string {
       const key = key_ as keyof Multipliers;
       switch (key) {
          case "damage":
-            return t(L.CatalystDamageMultiplier, value);
+            return $t(L.CatalystDamageMultiplier$1, value);
          case "hp":
-            return t(L.CatalystHPMultiplier, value);
+            return $t(L.CatalystHPMultiplier$1, value);
          default:
             throw new Error(`Unknown multiplier: ${key}`);
       }
    });
-   return `${t(L.CatalystAllXGet, def.trait())} ${multipliers.join(", ")}`;
+   return `${$t(L.CatalystAll$1Get, def.trait())} ${multipliers.join(", ")}`;
 }
 
 export function getNextCatalystCat(cat: CatalystCat): CatalystCat | null {
@@ -88,10 +88,10 @@ export function tickCatalyst(gs: GameState, stat: RuntimeStat, runtime: Runtime)
             const rs = runtime.get(tile);
             if (rs) {
                if (def.multipliers.hp) {
-                  rs.hpMultiplier.add(def.multipliers.hp, t(L.CatXCatalystSource, CatalystCat[cat].name()));
+                  rs.hpMultiplier.add(def.multipliers.hp, $t(L.Cat$1CatalystSource, CatalystCat[cat].name()));
                }
                if (def.multipliers.damage) {
-                  rs.damageMultiplier.add(def.multipliers.damage, t(L.CatXCatalystSource, CatalystCat[cat].name()));
+                  rs.damageMultiplier.add(def.multipliers.damage, $t(L.Cat$1CatalystSource, CatalystCat[cat].name()));
                }
             }
          });

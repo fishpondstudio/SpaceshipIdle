@@ -6,7 +6,7 @@ import { getBuildingCost, getTotalBuildingCost } from "../game/logic/BuildingLog
 import { refundResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { ShipScene } from "../scenes/ShipScene";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { useShortcut } from "../utils/ShortcutHook";
 import { FloatingTip } from "./components/FloatingTip";
 import { SidebarComp } from "./components/SidebarComp";
@@ -40,7 +40,7 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
          }
       }
       if (success < total) {
-         showWarning(t(L.BatchOperationResult, success, total));
+         showWarning($t(L.BatchOperationResult$1$2, success, total));
       }
       GameStateUpdated.emit();
    }, [tiles]);
@@ -66,7 +66,7 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
          }
       }
       if (success < total) {
-         showWarning(t(L.BatchOperationResult, success, total));
+         showWarning($t(L.BatchOperationResult$1$2, success, total));
       }
       GameStateUpdated.emit();
    }, [tiles]);
@@ -74,9 +74,9 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
    useShortcut("Downgrade1", downgrade, [downgrade]);
 
    return (
-      <SidebarComp title={t(L.SelectedXModules, tiles.size)}>
+      <SidebarComp title={$t(L.Selected$1Modules, tiles.size)}>
          <div className="h10" />
-         <div className="title">Select</div>
+         <div className="title">{$t(L.Select)}</div>
          <div className="divider my10" />
          <div className="mx10">
             <button
@@ -86,11 +86,11 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
                   G.scene.getCurrent(ShipScene)?.selectTiles(G.save.state.tiles.keys());
                }}
             >
-               {t(L.SelectAllModules)}
+               {$t(L.SelectAllModules)}
             </button>
          </div>
          <div className="divider my10" />
-         <div className="title">{t(L.Upgrade)}</div>
+         <div className="title">{$t(L.Upgrade)}</div>
          <div className="divider my10" />
          <div className="mx10 row">
             <button className="f1 btn" onClick={upgrade}>
@@ -102,7 +102,7 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
          </div>
          <div className="h10" />
          <div className="mx10">
-            <FloatingTip label={t(L.DistributeEvenlyDesc)}>
+            <FloatingTip label={$t(L.DistributeEvenlyDesc)}>
                <button
                   className="btn w100"
                   style={{ flex: 2 }}
@@ -137,7 +137,7 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
                      GameStateUpdated.emit();
                   }}
                >
-                  {t(L.DistributeExistingUpgradesEvenly)}
+                  {$t(L.DistributeExistingUpgradesEvenly)}
                </button>
             </FloatingTip>
          </div>
@@ -177,7 +177,7 @@ export function BatchOperationPage({ selectedTiles }: { selectedTiles: Set<Tile>
                   GameStateUpdated.emit();
                }}
             >
-               {t(L.InvestAllXpAndRedistributeEvenly)}
+               {$t(L.InvestAllXpAndRedistributeEvenly)}
             </button>
          </div>
       </SidebarComp>

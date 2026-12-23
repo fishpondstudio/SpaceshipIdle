@@ -11,7 +11,7 @@ import {
 } from "@project/shared/src/utils/Helper";
 import { Generator } from "@project/shared/src/utils/NameGen";
 import type { IHaveXY } from "@project/shared/src/utils/Vector2";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { AddonCraftRecipe } from "../definitions/AddonCraftRecipe";
 import { type Addon, Addons } from "../definitions/Addons";
 import { Bonus } from "../definitions/Bonus";
@@ -92,14 +92,14 @@ interface ValueBreakdown {
 }
 
 export function getWarConsequences(gs: GameState, planet?: Planet): ValueBreakdown[] {
-   if (!planet) return [{ name: t(L.WarmongerPenalty), value: 1 }];
+   if (!planet) return [{ name: $t(L.WarmongerPenalty), value: 1 }];
    if (planet.type === PlanetType.Pirate) {
-      return [{ name: t(L.WarmongerPenalty), desc: t(L.BecauseTheyArePirates), value: 0 }];
+      return [{ name: $t(L.WarmongerPenalty), desc: $t(L.BecauseTheyArePirates), value: 0 }];
    }
    if (planet.type === PlanetType.State) {
-      const result: ValueBreakdown[] = [{ name: t(L.WarmongerPenalty), value: 1 }];
+      const result: ValueBreakdown[] = [{ name: $t(L.WarmongerPenalty), value: 1 }];
       if (hasFlag(planet.flags, PlanetFlags.WasFriends)) {
-         result.push({ name: t(L.BackstabberPenalty), desc: t(L.BecauseYouWereFriendsWithThem), value: 1 });
+         result.push({ name: $t(L.BackstabberPenalty), desc: $t(L.BecauseYouWereFriendsWithThem), value: 1 });
       }
       return result;
    }
@@ -110,28 +110,28 @@ export function getMaxFriendship(gs: GameState): [number, ValueBreakdown[]] {
    const shipClass = getShipClass(gs);
    const def = ShipClass[shipClass];
    const fromShipClass = ShipClassList.indexOf(shipClass) + 1;
-   const result: ValueBreakdown[] = [{ name: t(L.XClass, def.name()), value: fromShipClass }];
+   const result: ValueBreakdown[] = [{ name: $t(L.$1Class, def.name()), value: fromShipClass }];
    if (gs.blueprint === "Pioneer") {
-      result.push({ name: t(L.SpaceshipPrefix, t(L.Pioneer)), value: 1 });
+      result.push({ name: $t(L.SpaceshipPrefix$1, $t(L.Pioneer)), value: 1 });
    }
    return [result.reduce((a, b) => a + b.value, 0), result];
 }
 
 export function getPlanetStatusLabel(planet: Planet): string {
    if (planet.type === PlanetType.Me) {
-      return t(L.You);
+      return $t(L.You);
    }
    if (planet.friendshipTimeLeft > 0) {
-      return t(L.Friend);
+      return $t(L.Friend);
    }
    if (planet.battleResult) {
       const victoryType = getVictoryType(planet.battleResult.battleScore);
       return `${BattleVictoryTypeLabel[victoryType]()} (${planet.battleResult.battleScore}%)`;
    }
    if (planet.type === PlanetType.Pirate) {
-      return t(L.Pirate);
+      return $t(L.Pirate);
    }
-   return t(L.Neutral);
+   return $t(L.Neutral);
 }
 
 export function hasAvailableFriendship(save: SaveGame): boolean {
@@ -262,11 +262,11 @@ export function getGalaxyLocations(galaxy: Galaxy): IGalaxyLocation[] {
          name: starSystem.name,
          texture: starSystem.discovered ? starSystem.texture : null,
          id: starSystem.id,
-         tooltip: starSystem.distance === 0 ? t(L.HomeSystem) : t(L.DistanceXLyr, starSystem.distance),
+         tooltip: starSystem.distance === 0 ? $t(L.HomeSystem) : $t(L.Distance$1Lyr, starSystem.distance),
       });
       for (const planet of starSystem.planets) {
          if (planet.type === PlanetType.Me) {
-            result.push({ name: t(L.You), texture: planet.texture, id: planet.id, tooltip: t(L.You) });
+            result.push({ name: $t(L.You), texture: planet.texture, id: planet.id, tooltip: $t(L.You) });
          }
          if (!pirateFound && starSystem.discovered && planet.type === PlanetType.Pirate && !planet.battleResult) {
             pirateFound = true;
@@ -274,7 +274,7 @@ export function getGalaxyLocations(galaxy: Galaxy): IGalaxyLocation[] {
                name: planet.name,
                texture: planet.texture,
                id: planet.id,
-               tooltip: t(L.ClosestUndefeatedPirate),
+               tooltip: $t(L.ClosestUndefeatedPirate),
             });
          }
       }
@@ -293,10 +293,10 @@ export function tickGalaxy(rt: Runtime): void {
             --planet.friendshipTimeLeft;
 
             const def = Bonus[planet.friendshipBonus];
-            def.onTick?.(planet.friendshipTimeLeft, t(L.FriendshipWith, planet.name), rt);
+            def.onTick?.(planet.friendshipTimeLeft, $t(L.FriendshipWith$1, planet.name), rt);
             if (planet.friendshipTimeLeft === 0) {
                def.onStop?.(rt);
-               showInfo(t(L.FriendshipEndedAlert, planet.name), true);
+               showInfo($t(L.FriendshipEndedAlert$1, planet.name), true);
             }
          }
 
@@ -304,7 +304,7 @@ export function tickGalaxy(rt: Runtime): void {
             const totalCost = getWarmongerPenalty(rt.left) + getStat("Backstabber", rt.left.stats) + FriendshipBaseCost;
             if (trySpendResource("VictoryPoint", totalCost, rt.left.resources)) {
                Bonus[planet.friendshipBonus].onStart?.(rt);
-               showInfo(t(L.FriendshipAutoRenewAlert, planet.name), true);
+               showInfo($t(L.FriendshipAutoRenewAlert$1, planet.name), true);
                planet.friendshipTimeLeft = FriendshipDurationSeconds;
             }
          }

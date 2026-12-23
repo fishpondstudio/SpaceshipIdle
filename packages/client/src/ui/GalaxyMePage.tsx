@@ -8,7 +8,7 @@ import { getStat } from "../game/logic/ResourceLogic";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
@@ -28,14 +28,14 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
          title={
             <div className="row">
                <TextureComp name={`Galaxy/${planet.texture}`} />
-               <div className="f1">You</div>
+               <div className="f1">{$t(L.You)}</div>
             </div>
          }
       >
          <div className="h10" />
          <FloatingTip w={350} label={<FriendshipSlotTooltip />}>
             <div className="title">
-               <div className="f1">Friendship Slot</div>
+               <div className="f1">{$t(L.FriendshipSlot)}</div>
                <div>
                   {friendCount}/{maxFriendship}
                </div>
@@ -57,7 +57,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                               </div>
                               <div className="h5" />
                               <div className="row">
-                                 <div className="f1">{t(L.TimeLeft)}</div>
+                                 <div className="f1">{$t(L.TimeLeft)}</div>
                                  <div>{formatHMS(planet.friendshipTimeLeft * SECOND)}</div>
                               </div>
                            </>
@@ -81,7 +81,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
                   );
                }
                return (
-                  <FloatingTip key={i} label={t(L.YouHaveAvailableFriendshipTooltip)}>
+                  <FloatingTip key={i} label={$t(L.YouHaveAvailableFriendshipTooltip)}>
                      <div
                         className="cc"
                         style={{
@@ -97,7 +97,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
             })}
          </div>
          <div className="divider my10" />
-         <div className="title">Past Wars</div>
+         <div className="title">{$t(L.PastWars)}</div>
          <div className="divider my10" />
          <div className="mx10" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "10px" }}>
             {G.save.data.galaxy.starSystems.map((starSystem) => {
@@ -148,13 +148,13 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
          {warCount === 0 ? (
             <div className="mx10 text-dimmed text-sm">
                <div className="mi sm inline mr5">info</div>
-               You haven't declared any war yet
+               {$t(L.YouHaventDeclaredAnyWarYet)}
             </div>
          ) : null}
          <div className="divider my10" />
          <FloatingTip label={<WarmongerPenaltyTooltip />}>
             <div className="row mx10">
-               <div className="f1">Warmonger Penalty</div>
+               <div className="f1">{$t(L.WarmongerPenalty)}</div>
                <div>
                   {warmongerPenalty > 0 ? (
                      <span className="text-xs text-green">({-G.runtime.leftStat.warmongerDecrease.value}/s) </span>
@@ -165,7 +165,7 @@ export function GalaxyMePage({ planet }: { planet: Planet }): React.ReactNode {
          </FloatingTip>
          <div className="divider my10" />
          <div className="row mx10">
-            <div className="f1">Backstabber Penalty</div>
+            <div className="f1">{$t(L.BackstabberPenalty)}</div>
             <div>{getStat("Backstabber", G.save.state.stats)}</div>
          </div>
          <div className="divider my10" />

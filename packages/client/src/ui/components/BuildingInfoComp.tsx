@@ -4,7 +4,7 @@ import { Config } from "../../game/Config";
 import { DamageTypeLabel } from "../../game/definitions/BuildingProps";
 import type { Building } from "../../game/definitions/Buildings";
 import { getDamagePerFire, getHP } from "../../game/logic/BuildingLogic";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { WeaponTypeSeriesVariantComp } from "../WeaponTypeSeriesVariantComp";
 import { AbilityComp } from "./AbilityComp";
 
@@ -14,50 +14,50 @@ function _BuildingInfoComp({ building }: { building: Building }): React.ReactNod
    return (
       <>
          <WeaponTypeSeriesVariantComp building={building} />
-         <div className="subtitle">{t(L.Defense)}</div>
+         <div className="subtitle">{$t(L.Defense)}</div>
          <div className="row">
-            <div className="f1">{t(L.HP)}</div>
+            <div className="f1">{$t(L.HP)}</div>
             <div>{formatNumber(getHP({ type: building, level: 1 }))}</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.Armor)}</div>
+            <div className="f1">{$t(L.Armor)}</div>
             <div>{formatNumber(def.armor[0])}</div>
             <div className="text-green">+{formatNumber(def.armor[1])}</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.Shield)}</div>
+            <div className="f1">{$t(L.Shield)}</div>
             <div>{formatNumber(def.shield[0])}</div>
             <div className="text-green">+{formatNumber(def.shield[1])}</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.Deflection)}</div>
+            <div className="f1">{$t(L.Deflection)}</div>
             <div>{formatNumber(def.deflection[0])}</div>
             <div className="text-green">+{formatNumber(def.deflection[1])}</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.Evasion)}</div>
+            <div className="f1">{$t(L.Evasion)}</div>
             <div>{formatNumber(def.evasion[0])}</div>
             <div className="text-green">+{formatNumber(def.evasion[1])}</div>
          </div>
-         <div className="subtitle">{t(L.Attack)}</div>
+         <div className="subtitle">{$t(L.Attack)}</div>
          <div className="row g5">
-            <div className="f1">{t(L.Damage)}</div>
+            <div className="f1">{$t(L.Damage)}</div>
             <div>{formatNumber((dmgPerFire * def.damagePct) / def.projectiles)}</div>
             <div className="text-space">({DamageTypeLabel[def.damageType]()})</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.FireCooldown)}</div>
+            <div className="f1">{$t(L.FireCooldown)}</div>
             <div>{formatNumber(def.fireCooldown)}</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.ProjectileSpeed)}</div>
+            <div className="f1">{$t(L.ProjectileSpeed)}</div>
             <div>{formatNumber(def.projectileSpeed)}</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.ProjectileCount)}</div>
+            <div className="f1">{$t(L.ProjectileCount)}</div>
             <div>{formatNumber(def.projectiles)}</div>
          </div>
-         <AbilityComp level={1} building={building} title={<div className="subtitle">{t(L.Ability)}</div>} />
+         <AbilityComp level={1} building={building} title={<div className="subtitle">{$t(L.Ability)}</div>} />
       </>
    );
 }

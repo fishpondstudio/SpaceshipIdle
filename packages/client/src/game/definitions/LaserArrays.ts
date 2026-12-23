@@ -1,4 +1,4 @@
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { AbilityFlag, AbilityStatDamagePct, AbilityTiming, abilityDamage, abilityStat } from "./Ability";
 import { AbilityRange } from "./AbilityRange";
 import { DamageType, type IBuildingDefinition, type IBuildingProp } from "./BuildingProps";
@@ -21,7 +21,7 @@ export const LaserArrayBaseProps: IBuildingProp = {
 
 export const LA1: IBuildingDefinition = {
    ...LaserArrayBaseProps,
-   pet: () => t(L.Goby),
+   pet: () => $t(L.Goby),
    type: BuildingType.LA,
    damagePct: LaserArrayDamagePct,
    fireCooldown: 4,
@@ -32,7 +32,7 @@ export const LA1: IBuildingDefinition = {
 
 export const LA1A: IBuildingDefinition = {
    ...LaserArrayBaseProps,
-   pet: () => t(L.Tetra),
+   pet: () => $t(L.Tetra),
    type: BuildingType.LA,
    damagePct: 0.1 * LaserArrayDamagePct,
    fireCooldown: 4,
@@ -50,7 +50,7 @@ export const LA1A: IBuildingDefinition = {
 };
 export const LA1B: IBuildingDefinition = {
    ...LaserArrayBaseProps,
-   pet: () => t(L.Danio),
+   pet: () => $t(L.Danio),
    type: BuildingType.LA,
    damagePct: LaserArrayDamagePct * AbilityStatDamagePct,
    fireCooldown: 4,
@@ -68,7 +68,7 @@ export const LA1B: IBuildingDefinition = {
 };
 export const LA2: IBuildingDefinition = {
    ...LaserArrayBaseProps,
-   pet: () => t(L.Perch),
+   pet: () => $t(L.Perch),
    type: BuildingType.LA,
    damagePct: LaserArrayDamagePct,
    fireCooldown: 3.5,
@@ -78,7 +78,7 @@ export const LA2: IBuildingDefinition = {
 };
 export const LA2A: IBuildingDefinition = {
    ...LaserArrayBaseProps,
-   pet: () => t(L.Pike),
+   pet: () => $t(L.Pike),
    type: BuildingType.LA,
    damagePct: 0.5 * LaserArrayDamagePct,
    fireCooldown: 3.5,
@@ -98,7 +98,7 @@ export const LA2A: IBuildingDefinition = {
 };
 export const LA2B: IBuildingDefinition = {
    ...LaserArrayBaseProps,
-   pet: () => t(L.Pike),
+   pet: () => $t(L.Pike),
    type: BuildingType.LA,
    damagePct: LaserArrayDamagePct * AbilityStatDamagePct,
    fireCooldown: 4,
@@ -116,7 +116,7 @@ export const LA2B: IBuildingDefinition = {
 };
 // export const LA2B: IBuildingDefinition = {
 //    ...LaserArrayBaseProps,
-//    pet: () => t(L.Pike),
+//    pet: () => $t(L.Pike),
 //    code: CodeNumber.LA,
 //    buildingFlag: BuildingFlag.CanTarget,
 //    damagePct: 0.5 * LaserArrayDamagePct,

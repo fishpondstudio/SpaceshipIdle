@@ -8,7 +8,7 @@ import {
    evasionChance,
 } from "../../game/logic/BattleLogic";
 import { G } from "../../utils/Global";
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import type { ITileWithGameState } from "../ITileWithGameState";
 import { FloatingTip } from "./FloatingTip";
 import { StatComp } from "./StatComp";
@@ -27,7 +27,7 @@ export function DefenseComp({ tile, gs }: ITileWithGameState): React.ReactNode {
    return (
       <>
          <div className="divider my10" />
-         <TitleComp>{t(L.Defense)}</TitleComp>
+         <TitleComp>{$t(L.Defense)}</TitleComp>
          <div className="divider my10" />
          <div className="mx10">
             <div className="h5" />
@@ -35,7 +35,7 @@ export function DefenseComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                <Progress size="lg" color="green" value={100 * rs.hpPct} />
             </FloatingTip>
             <div className="row mt5">
-               <div className="f1">{t(L.HP)}</div>
+               <div className="f1">{$t(L.HP)}</div>
                <div>
                   {formatNumber(rs.currentHp)}
                   {" / "}
@@ -46,7 +46,7 @@ export function DefenseComp({ tile, gs }: ITileWithGameState): React.ReactNode {
                <>
                   <div className="h10" />
                   <div className="subtitle">
-                     {t(L.HPMultiplier)} x{formatNumber(rs.hpMultiplier.value)}
+                     {$t(L.HPMultiplier)} x{formatNumber(rs.hpMultiplier.value)}
                   </div>
                   {rs.hpMultiplier.detail.map((m) => {
                      return (
@@ -62,13 +62,13 @@ export function DefenseComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             <FloatingTip
                label={
                   <>
-                     <div>{t(L.PropertyTooltip, def.armor[0], def.armor[1])}</div>
-                     <div>{t(L.ArmorTooltip, formatPercent(1 - damageAfterArmor(rs.props.armor)))}</div>
+                     <div>{$t(L.PropertyTooltip$1$2, def.armor[0], def.armor[1])}</div>
+                     <div>{$t(L.ArmorTooltip$1, formatPercent(1 - damageAfterArmor(rs.props.armor)))}</div>
                   </>
                }
             >
                <div className="row">
-                  <div className="f1">{t(L.Armor)}</div>
+                  <div className="f1">{$t(L.Armor)}</div>
                   <div>
                      <StatComp current={rs.props.armor} original={rs.originalProps.armor} />
                   </div>
@@ -77,13 +77,13 @@ export function DefenseComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             <FloatingTip
                label={
                   <>
-                     <div>{t(L.PropertyTooltip, def.shield[0], def.shield[1])}</div>
-                     <div>{t(L.ShieldTooltip, formatPercent(1 - damageAfterShield(rs.props.shield)))}</div>
+                     <div>{$t(L.PropertyTooltip$1$2, def.shield[0], def.shield[1])}</div>
+                     <div>{$t(L.ShieldTooltip$1, formatPercent(1 - damageAfterShield(rs.props.shield)))}</div>
                   </>
                }
             >
                <div className="row">
-                  <div className="f1">{t(L.Shield)}</div>
+                  <div className="f1">{$t(L.Shield)}</div>
                   <div>
                      <StatComp current={rs.props.shield} original={rs.originalProps.shield} />
                   </div>
@@ -92,13 +92,15 @@ export function DefenseComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             <FloatingTip
                label={
                   <>
-                     <div>{t(L.PropertyTooltip, def.deflection[0], def.deflection[1])}</div>
-                     <div>{t(L.DeflectionTooltip, formatPercent(1 - damageAfterDeflection(rs.props.deflection)))}</div>
+                     <div>{$t(L.PropertyTooltip$1$2, def.deflection[0], def.deflection[1])}</div>
+                     <div>
+                        {$t(L.DeflectionTooltip$1, formatPercent(1 - damageAfterDeflection(rs.props.deflection)))}
+                     </div>
                   </>
                }
             >
                <div className="row">
-                  <div className="f1">{t(L.Deflection)}</div>
+                  <div className="f1">{$t(L.Deflection)}</div>
                   <div>
                      <StatComp current={rs.props.deflection} original={rs.originalProps.deflection} />
                   </div>
@@ -107,13 +109,13 @@ export function DefenseComp({ tile, gs }: ITileWithGameState): React.ReactNode {
             <FloatingTip
                label={
                   <>
-                     <div>{t(L.PropertyTooltip, def.evasion[0], def.evasion[1])}</div>
-                     <div>{t(L.EvasionTooltip, formatPercent(evasionChance(rs.props.evasion)))}</div>
+                     <div>{$t(L.PropertyTooltip$1$2, def.evasion[0], def.evasion[1])}</div>
+                     <div>{$t(L.EvasionTooltip$1, formatPercent(evasionChance(rs.props.evasion)))}</div>
                   </>
                }
             >
                <div className="row">
-                  <div className="f1">{t(L.Evasion)}</div>
+                  <div className="f1">{$t(L.Evasion)}</div>
                   <div>
                      <StatComp current={rs.props.evasion} original={rs.originalProps.evasion} />
                   </div>

@@ -5,30 +5,30 @@ import type { GameState } from "../game/GameState";
 import { getElementDesc, getUsedQuantum } from "../game/logic/QuantumElementLogic";
 import { calcSpaceshipXP } from "../game/logic/ResourceLogic";
 import { getTechName } from "../game/logic/TechLogic";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 
 export function MatchmakingShipComp({ ship }: { ship: GameState }): React.ReactNode {
    return (
       <>
          <div className="row text-space">
-            <div>{t(L.SpaceshipPrefix, ship.name)}</div>
+            <div>{$t(L.SpaceshipPrefix$1, ship.name)}</div>
             <div className="f1" />
          </div>
          <div className="row">
-            <div className="f1">{t(L.Quantum)}</div>
+            <div className="f1">{$t(L.Quantum)}</div>
             <div>{formatNumber(getUsedQuantum(ship))}</div>
          </div>
          <div className="row">
-            <div className="f1">{t(L.SpaceshipXP)}</div>
+            <div className="f1">{$t(L.SpaceshipXP)}</div>
             <div>{formatNumber(calcSpaceshipXP(ship))}</div>
          </div>
          <div className="row">
-            <div className="f1">{t(L.Modules)}</div>
+            <div className="f1">{$t(L.Modules)}</div>
             <div>{mReduceOf(ship.tiles, (prev, tile, data) => prev + 1, 0)}</div>
          </div>
          <div className="row g5">
-            <div className="f1">{t(L.Research)}</div>
+            <div className="f1">{$t(L.Research)}</div>
             <div>{ship.unlockedTech.size}</div>
             <FloatingTip
                label={Array.from(ship.unlockedTech)
@@ -39,7 +39,7 @@ export function MatchmakingShipComp({ ship }: { ship: GameState }): React.ReactN
             </FloatingTip>
          </div>
          <div className="divider mx-10 my5 dashed" />
-         <div className="f1">{t(L.ElementThisRun)}</div>
+         <div className="f1">{$t(L.ElementThisRun)}</div>
          <div className="text-sm">
             {mMapOf(ship.elements, (element, data) => {
                const effect = Config.Elements.get(element);

@@ -9,7 +9,7 @@ import { showSuccess } from "../game/logic/AlertLogic";
 import { addResource, canSpendResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { ResourceListComp, ResourceRequirementComp } from "./components/ResourceListComp";
 import { TextureComp } from "./components/TextureComp";
@@ -25,11 +25,11 @@ export function ReforgeAddonModal(): React.ReactNode {
             data={[
                {
                   value: "addon",
-                  label: t(L.Addon),
+                  label: $t(L.Addon),
                },
                {
                   value: "victorypoint",
-                  label: t(L.VictoryPoint),
+                  label: $t(L.VictoryPoint),
                },
             ]}
             className="p5 w100"
@@ -49,10 +49,10 @@ function AddonToVictoryPointTab(): React.ReactNode {
    return (
       <div className="m10">
          <SelectAddonComp value={fromAddon} onChange={setFromAddon} />
-         {reforgeCost === 0 ? <div className="panel yellow mt10">{t(L.ReforgeAddonVictoryPointDesc)}</div> : null}
+         {reforgeCost === 0 ? <div className="panel yellow mt10">{$t(L.ReforgeAddonVictoryPointDesc)}</div> : null}
          {fromAddon && reforgeCost > 0 ? (
             <div className="panel mt10">
-               <div className="title">{t(L.Consume)}</div>
+               <div className="title">{$t(L.Consume)}</div>
                <div className="h5" />
                <div className="row g5">
                   <TextureComp name={`Addon/${fromAddon}`} />
@@ -60,7 +60,7 @@ function AddonToVictoryPointTab(): React.ReactNode {
                   <div className="text-space">x{reforgeCost}</div>
                   <div className="f1" />
                   <div className="text-dimmed text-sm">
-                     {t(L.YouHaveX, G.save.state.addons.get(fromAddon)?.amount ?? 0)}
+                     {$t(L.YouHave$1, G.save.state.addons.get(fromAddon)?.amount ?? 0)}
                   </div>
                   {reforgeCost > 0 && (G.save.state.addons.get(fromAddon)?.amount ?? 0) >= reforgeCost ? (
                      <div className="mi text-green sm">check_circle</div>
@@ -69,11 +69,11 @@ function AddonToVictoryPointTab(): React.ReactNode {
                   )}
                </div>
                <div className="divider my10 mx-10" />
-               <div className="title">{t(L.Produce)}</div>
+               <div className="title">{$t(L.Produce)}</div>
                <div className="h5" />
                <div className="row g5">
                   <TextureComp name={"Others/Trophy16"} />
-                  <div>{t(L.VictoryPoint)}</div>
+                  <div>{$t(L.VictoryPoint)}</div>
                   <div className="text-space">x1</div>
                   <div className="f1" />
                </div>
@@ -84,7 +84,7 @@ function AddonToVictoryPointTab(): React.ReactNode {
             w={300}
             label={
                <>
-                  <div>{t(L.TheFollowingResourcesWillBeConsumed)}</div>
+                  <div>{$t(L.TheFollowingResourcesWillBeConsumed)}</div>
                   <div className="h5" />
                   <div className="flex-table mx-10">
                      {fromAddon && reforgeCost > 0 ? (
@@ -117,11 +117,11 @@ function AddonToVictoryPointTab(): React.ReactNode {
                   addResource("VictoryPoint", 1, G.save.state.resources, getElementCenter(e.target as HTMLElement));
                   GameStateUpdated.emit();
                   playBling();
-                  showSuccess(t(L.AddOnReforgedSuccessfully, t(L.VictoryPoint)));
+                  showSuccess($t(L.AddOnReforgedSuccessfully$1, $t(L.VictoryPoint)));
                }}
             >
                <div className="mi">chart_data</div>
-               <div>{t(L.Reforge)}</div>
+               <div>{$t(L.Reforge)}</div>
             </button>
          </FloatingTip>
       </div>
@@ -140,10 +140,10 @@ function AddonToAddonTab(): React.ReactNode {
             <div className="mi">south</div>
          </div>
          <SelectAddonComp value={toAddon} onChange={setToAddon} />
-         {reforgeCost === 0 ? <div className="panel yellow mt10">{t(L.ReforgeAddonDesc)}</div> : null}
+         {reforgeCost === 0 ? <div className="panel yellow mt10">{$t(L.ReforgeAddonDesc)}</div> : null}
          {fromAddon && toAddon && reforgeCost > 0 ? (
             <div className="panel mt10">
-               <div className="title">{t(L.Consume)}</div>
+               <div className="title">{$t(L.Consume)}</div>
                <div className="h5" />
                <div className="row g5">
                   <TextureComp name={`Addon/${fromAddon}`} />
@@ -151,7 +151,7 @@ function AddonToAddonTab(): React.ReactNode {
                   <div className="text-space">x{reforgeCost}</div>
                   <div className="f1" />
                   <div className="text-dimmed text-sm">
-                     {t(L.YouHaveX, G.save.state.addons.get(fromAddon)?.amount ?? 0)}
+                     {$t(L.YouHave$1, G.save.state.addons.get(fromAddon)?.amount ?? 0)}
                   </div>
                   {reforgeCost > 0 && (G.save.state.addons.get(fromAddon)?.amount ?? 0) >= reforgeCost ? (
                      <div className="mi text-green sm">check_circle</div>
@@ -160,7 +160,7 @@ function AddonToAddonTab(): React.ReactNode {
                   )}
                </div>
                <div className="divider my10 mx-10" />
-               <div className="title">{t(L.Produce)}</div>
+               <div className="title">{$t(L.Produce)}</div>
                <div className="h5" />
                <div className="row g5">
                   <TextureComp name={`Addon/${toAddon}`} />
@@ -169,15 +169,15 @@ function AddonToAddonTab(): React.ReactNode {
                   <div className="f1" />
                </div>
                <div className="divider my10 mx-10" />
-               <div className="title">{t(L.ReforgeCost)}</div>
+               <div className="title">{$t(L.ReforgeCost)}</div>
                <div className="h5" />
                <div className="row g5">
                   <TextureComp name={"Others/Trophy16"} />
-                  <div>{t(L.VictoryPoint)}</div>
+                  <div>{$t(L.VictoryPoint)}</div>
                   <div className="text-space">x1</div>
                   <div className="f1" />
                   <div className="text-dimmed text-sm">
-                     {t(L.YouHaveX, resourceOf("VictoryPoint", G.save.state.resources).current)}
+                     {$t(L.YouHave$1, resourceOf("VictoryPoint", G.save.state.resources).current)}
                   </div>
                   {canSpendResource("VictoryPoint", 1, G.save.state.resources) ? (
                      <div className="mi text-green sm">check_circle</div>
@@ -192,7 +192,7 @@ function AddonToAddonTab(): React.ReactNode {
             w={300}
             label={
                <>
-                  <div>{t(L.TheFollowingResourcesWillBeConsumed)}</div>
+                  <div>{$t(L.TheFollowingResourcesWillBeConsumed)}</div>
                   <div className="h5" />
                   <div className="flex-table mx-10">
                      {fromAddon && reforgeCost > 0 ? (
@@ -236,11 +236,11 @@ function AddonToAddonTab(): React.ReactNode {
                   addAddon(toAddon, 1, G.save.state, getElementCenter(e.target as HTMLElement));
                   GameStateUpdated.emit();
                   playBling();
-                  showSuccess(t(L.AddOnReforgedSuccessfully, Addons[toAddon].name()));
+                  showSuccess($t(L.AddOnReforgedSuccessfully$1, Addons[toAddon].name()));
                }}
             >
                <div className="mi">chart_data</div>
-               <div>{t(L.Reforge)}</div>
+               <div>{$t(L.Reforge)}</div>
             </button>
          </FloatingTip>
       </div>

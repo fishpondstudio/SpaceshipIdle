@@ -53,7 +53,7 @@ import { TilePage } from "../ui/TilePage";
 import { delay, runFunc, sequence, to } from "../utils/actions/Actions";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { destroyAllChildren, type ISceneContext, Scene } from "../utils/SceneManager";
 import { UnicodeText } from "../utils/UnicodeText";
 import { TileVisual, TileVisualFlag } from "./TileVisual";
@@ -446,7 +446,7 @@ export class ShipScene extends Scene {
          ) {
             if (!isWithinShipExtent(clickedTile, G.save.state)) {
                playError();
-               showError(t(L.NotWithinExtent));
+               showError($t(L.NotWithinExtent));
                return;
             }
             for (const oldTile of this._selectedTiles) {
@@ -454,7 +454,7 @@ export class ShipScene extends Scene {
                tiles.add(clickedTile);
                if (!isShipConnected(tiles)) {
                   playError();
-                  showError(t(L.NotConnected));
+                  showError($t(L.NotConnected));
                   return;
                }
                const oldTileData = G.save.state.tiles.get(oldTile);
@@ -466,7 +466,7 @@ export class ShipScene extends Scene {
                      GameStateUpdated.emit();
                   } else {
                      playError();
-                     showError(t(L.NotEnoughResources));
+                     showError($t(L.NotEnoughResources));
                      return;
                   }
                }
@@ -481,7 +481,7 @@ export class ShipScene extends Scene {
          if (!this._selectedTiles.has(clickedTile) && this._selectedTiles.size === 1) {
             if (!isWithinShipExtent(clickedTile, G.save.state)) {
                playError();
-               showError(t(L.NotWithinExtent));
+               showError($t(L.NotWithinExtent));
                return;
             }
             for (const oldTile of this._selectedTiles) {
@@ -492,7 +492,7 @@ export class ShipScene extends Scene {
                   tiles.delete(oldTile);
                   if (!isShipConnected(tiles)) {
                      playError();
-                     showError(t(L.NotConnected));
+                     showError($t(L.NotConnected));
                      return;
                   }
                }
@@ -522,7 +522,7 @@ export class ShipScene extends Scene {
             tiles.delete(clickedTile);
             if (!isShipConnected(tiles)) {
                playError();
-               showError(t(L.NotConnected));
+               showError($t(L.NotConnected));
                return;
             }
             G.runtime.delete(clickedTile);

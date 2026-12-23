@@ -21,7 +21,7 @@ import { canSpendResources, trySpendResources } from "../game/logic/ResourceLogi
 import { isTileConnected, isWithinShipExtent } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { ResourceListComp } from "./components/ResourceListComp";
@@ -69,7 +69,7 @@ export function ConstructionPage({ tile, gs }: ITileWithGameState): ReactNode {
    }
    const isGridView = hasFlag(G.save.options.flag, GameOptionFlag.BuildingGridView);
    return (
-      <SidebarComp title={t(L.Build)}>
+      <SidebarComp title={$t(L.Build)}>
          <div className="row m10">
             <TextInput
                leftSection={<div className="mi sm">search</div>}
@@ -214,9 +214,9 @@ function _BuildingTooltip({ building }: { building: Building }): React.ReactNode
             <div className="f1">{getBuildingName(building)}</div>
             <TextureComp name={`Building/${building}`} />
          </div>
-         <div className="subtitle">{t(L.ConstructionCost)}</div>
+         <div className="subtitle">{$t(L.ConstructionCost)}</div>
          <ResourceListComp res={{ XP: -getBuildingCost(building, 1), Quantum: -1 }} />
-         <div className="subtitle">Basic Info</div>
+         <div className="subtitle">{$t(L.BasicInfo)}</div>
          <BuildingInfoComp building={building} />
       </>
    );

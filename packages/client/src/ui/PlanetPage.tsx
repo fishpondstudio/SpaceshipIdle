@@ -1,8 +1,8 @@
 import { type Planet, PlanetType } from "../game/definitions/Galaxy";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { GalaxyFriendshipComp } from "./components/GalaxyFriendshipComp";
 import { GalaxyWarComp } from "./components/GalaxyWarComp";
-import { RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { SidebarComp } from "./components/SidebarComp";
 import { TextureComp } from "./components/TextureComp";
 import { GalaxySpyComp } from "./GalaxySpyComp";
@@ -18,16 +18,14 @@ export function PlanetPage({ planet }: { planet: Planet }): React.ReactNode {
          }
       >
          <div className="m10 text-sm">
-            {planet.type === PlanetType.State ? (
-               <RenderHTML html={t(L.NeutralStateDescHTML, planet.name)} className="render-html" />
-            ) : (
-               <RenderHTML html={t(L.PirateDescHTML, planet.name)} className="render-html" />
-            )}
+            {planet.type === PlanetType.State
+               ? html($t(L.NeutralStateDescHTML$1, planet.name), { className: "render-html" })
+               : html($t(L.PirateDescHTML$1, planet.name), { className: "render-html" })}
          </div>
          <div className="divider my10" />
          <div className="title g5">
             <div className="mi sm">visibility</div>
-            <div>{t(L.GatherIntelligence)}</div>
+            <div>{$t(L.GatherIntelligence)}</div>
          </div>
          <div className="divider my10" />
          <div className="mx10">
@@ -38,7 +36,7 @@ export function PlanetPage({ planet }: { planet: Planet }): React.ReactNode {
                <div className="divider my10" />
                <div className="title g5">
                   <div className="mi sm">handshake</div>
-                  <div>Declare Friendship</div>
+                  <div>{$t(L.DeclareFriendship)}</div>
                </div>
                <div className="divider my10" />
                <div className="mx10">
@@ -51,7 +49,7 @@ export function PlanetPage({ planet }: { planet: Planet }): React.ReactNode {
                <div className="divider my10" />
                <div className="title g5">
                   <div className="mi sm">swords</div>
-                  <div>Declare War</div>
+                  <div>{$t(L.DeclareWar)}</div>
                </div>
                <div className="divider my10" />
                <div className="mx10">

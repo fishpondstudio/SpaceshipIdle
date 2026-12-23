@@ -3,7 +3,7 @@ import type React from "react";
 import { type Addon, Addons } from "../game/definitions/Addons";
 import { ShipClass, ShipClassList } from "../game/definitions/ShipClass";
 import { G } from "../utils/Global";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { AddonComp } from "./components/AddonComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { TextureComp } from "./components/TextureComp";
@@ -60,7 +60,7 @@ export function SelectAddonComp({
                onClick={() => combobox.toggleDropdown()}
                rightSectionPointerEvents="none"
             >
-               {value ? <AddonRow addon={value} /> : <Input.Placeholder>{t(L.SelectAddOn)}</Input.Placeholder>}
+               {value ? <AddonRow addon={value} /> : <Input.Placeholder>{$t(L.SelectAddOn)}</Input.Placeholder>}
             </InputBase>
          </Combobox.Target>
          <Combobox.Dropdown>
@@ -69,7 +69,7 @@ export function SelectAddonComp({
                {options.length === 0 ? (
                   <div className="row p10">
                      <div className="mi">info</div>
-                     {t(L.NoAvailableAddons)}
+                     {$t(L.NoAvailableAddons)}
                   </div>
                ) : null}
             </Combobox.Options>

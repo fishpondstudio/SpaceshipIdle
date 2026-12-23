@@ -1,4 +1,4 @@
-import { L, t } from "../../utils/i18n";
+import { $t, L } from "../../utils/i18n";
 import { AbilityFlag, AbilityTiming } from "./Ability";
 import { AbilityRange } from "./AbilityRange";
 import { DamageType, type IBuildingDefinition, type IBuildingProp } from "./BuildingProps";
@@ -21,7 +21,7 @@ export const PlasmaCannonBaseProps: IBuildingProp = {
 
 export const PC1: IBuildingDefinition = {
    ...PlasmaCannonBaseProps,
-   pet: () => t(L.Potoroo),
+   pet: () => $t(L.Potoroo),
    type: BuildingType.PC,
    damagePct: 0.9,
    ability: {

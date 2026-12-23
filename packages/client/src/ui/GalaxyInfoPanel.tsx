@@ -15,7 +15,7 @@ import { getStat, resourceOf } from "../game/logic/ResourceLogic";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { TextureComp } from "./components/TextureComp";
 import { FriendshipSlotTooltip } from "./FriendshipSlotTooltip";
@@ -36,7 +36,7 @@ export function GalaxyInfoPanel(): React.ReactNode {
          <div className="flex-table g50">
             <FloatingTip w={350} label={<FriendshipSlotTooltip />}>
                <div className="row">
-                  <div className="f1">{t(L.FriendshipSlot)}</div>
+                  <div className="f1">{$t(L.FriendshipSlot)}</div>
                   <div>
                      {getCurrentFriendship(G.save)}/{maxFriendship}
                   </div>
@@ -51,10 +51,10 @@ export function GalaxyInfoPanel(): React.ReactNode {
             resourceOf("Warp", G.save.state.resources).current > 0 ? (
                <div className="row" onClick={() => {}}>
                   <div className="f1">
-                     <div>8x Warp Speed Until</div>
+                     <div>{$t(L.WarpSpeed8xUntil)}</div>
                      <div className="h5" />
                      <div>
-                        <FloatingTip label={t(L.Set8xWarpSpeedUntilWarmongerPenaltyReaches0)}>
+                        <FloatingTip label={$t(L.Set8xWarpSpeedUntilWarmongerPenaltyReaches0)}>
                            <button
                               className="btn w100 text-left"
                               onClick={() => {
@@ -62,17 +62,17 @@ export function GalaxyInfoPanel(): React.ReactNode {
                                  G.save.state.flags = setFlag(G.save.state.flags, GameStateFlags.UsedWarp);
                                  G.save.data.stopWarpCondition = StopWarpCondition.Zero;
                                  G.speed = 8;
-                                 showSuccess(t(L.Set8xWarpSpeedUntilWarmongerPenaltyReaches0));
+                                 showSuccess($t(L.Set8xWarpSpeedUntilWarmongerPenaltyReaches0));
                                  GameStateUpdated.emit();
                               }}
                            >
-                              <div className="mi sm inline">play_circle</div> Warmonger Penalty = 0
+                              <div className="mi sm inline">play_circle</div> {$t(L.WarmongerPenaltyIsZero)}
                            </button>
                         </FloatingTip>
                      </div>
                      <div className="h5" />
                      <div>
-                        <FloatingTip label={t(L.Set8xWarpSpeedUntilWarmongerPenaltyReachesMin)}>
+                        <FloatingTip label={$t(L.Set8xWarpSpeedUntilWarmongerPenaltyReachesMin)}>
                            <button
                               className="btn w100 text-left"
                               onClick={() => {
@@ -80,11 +80,11 @@ export function GalaxyInfoPanel(): React.ReactNode {
                                  G.save.state.flags = setFlag(G.save.state.flags, GameStateFlags.UsedWarp);
                                  G.save.data.stopWarpCondition = StopWarpCondition.Minimum;
                                  G.speed = 8;
-                                 showSuccess(t(L.Set8xWarpSpeedUntilWarmongerPenaltyReachesMin));
+                                 showSuccess($t(L.Set8xWarpSpeedUntilWarmongerPenaltyReachesMin));
                                  GameStateUpdated.emit();
                               }}
                            >
-                              <div className="mi sm inline">play_circle</div> Warmonger Penalty = Min
+                              <div className="mi sm inline">play_circle</div> {$t(L.WarmongerPenaltyIsMin)}
                            </button>
                         </FloatingTip>
                      </div>
@@ -92,7 +92,7 @@ export function GalaxyInfoPanel(): React.ReactNode {
                </div>
             ) : null}
             <div className="row">
-               <div className="f1">{t(L.BackstabberPenalty)}</div>
+               <div className="f1">{$t(L.BackstabberPenalty)}</div>
                <div>{getStat("Backstabber", G.save.state.stats)}</div>
             </div>
          </div>
@@ -108,10 +108,10 @@ export function GalaxyInfoPanel(): React.ReactNode {
                      <>
                         <div>{location.tooltip}</div>
                         {canClaimReward ? (
-                           <div className="text-green">{t(L.YouHaveAvailableConquestRewardTooltip)}</div>
+                           <div className="text-green">{$t(L.YouHaveAvailableConquestRewardTooltip)}</div>
                         ) : null}
                         {canExplore ? (
-                           <div className="text-green">{t(L.YouCanExploreANewStarSystemTooltip)}</div>
+                           <div className="text-green">{$t(L.YouCanExploreANewStarSystemTooltip)}</div>
                         ) : null}
                      </>
                   }

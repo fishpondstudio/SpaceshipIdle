@@ -3,7 +3,7 @@ import { GameStateUpdated } from "../game/GameState";
 import { addResource, getMaxTimeWarp, resourceOf } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { FloatingTip } from "./components/FloatingTip";
 import { playBling, playClick } from "./Sound";
@@ -23,28 +23,28 @@ export function OfflineTimeModal({ offlineTime }: { offlineTime: number }): Reac
    const warpToAdd = getWarpToAdd(warp);
    return (
       <div className="m10">
-         <div className="text-center text-sm text-dimmed">{t(L.OfflineTime)}</div>
+         <div className="text-center text-sm text-dimmed">{$t(L.OfflineTime)}</div>
          <div className="text-center" style={{ fontSize: 48 }}>
             {formatHMS(offlineTime)}
          </div>
-         <div className="text-sm">{t(L.OfflineTimeDescV2, formatNumber(warpToAdd))}</div>
+         <div className="text-sm">{$t(L.OfflineTimeDescV2$1, formatNumber(warpToAdd))}</div>
          <div className="divider dashed mx-10 my5" />
          <div className="row g5">
-            <div className="f1">{t(L.TimeWarp)}</div>
+            <div className="f1">{$t(L.TimeWarp)}</div>
             <div className="text-right">
                <span className="text-dimmed text-sm">({formatNumber(currentWarp)})</span>{" "}
-               {t(L.XHourShort, formatNumber(currentWarp / 3600))}
+               {$t(L.$1HourShort, formatNumber(currentWarp / 3600))}
             </div>
          </div>
          <FloatingTip w={300} label={<MaxTimeWarpComp gs={G.save.state} />}>
             <div className="row g5">
-               <div className="f1">{t(L.MaxTimeWarp)}</div>
-               <div className="text-right">{t(L.XHourShort, formatNumber(max))}</div>
+               <div className="f1">{$t(L.MaxTimeWarp)}</div>
+               <div className="text-right">{$t(L.$1HourShort, formatNumber(max))}</div>
             </div>
          </FloatingTip>
          {warp + currentWarp > max * 3600 ? (
             <div className="text-yellow text-sm">
-               <div className="mi sm inline">error</div> {t(L.MaxTimeWarpReachedDesc)}
+               <div className="mi sm inline">error</div> {$t(L.MaxTimeWarpReachedDesc)}
             </div>
          ) : null}
          <div className="divider dashed mx-10 my5" />
@@ -73,7 +73,7 @@ export function OfflineTimeModal({ offlineTime }: { offlineTime: number }): Reac
                   hideModal();
                }}
             >
-               {t(L.TimeWarp)} +{formatNumber(warpToAdd)}
+               {$t(L.TimeWarp)} +{formatNumber(warpToAdd)}
             </button>
          </div>
       </div>

@@ -15,11 +15,11 @@ import {
 import { type ElementSymbol, GroupBlockLabel, PeriodicTable, StandardStateLabel } from "../game/PeriodicTable";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
-import { L, t } from "../utils/i18n";
+import { $t, L } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { NumberSelect } from "./components/NumberInput";
-import { RenderHTML } from "./components/RenderHTMLComp";
+import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";
 import { playClick } from "./Sound";
 
@@ -40,25 +40,25 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
             {b ? <TextureComp name={`Building/${b}`} width={32 * 3} /> : <div />}
             <div className="f1">
                <div className="row">
-                  <div className="f1">{t(L.AtomicNumber)}</div>
+                  <div className="f1">{$t(L.AtomicNumber)}</div>
                   <div>{element.atomicNumber}</div>
                </div>
                <div className="row">
-                  <div className="f1">{t(L.AtomicMass)}</div>
+                  <div className="f1">{$t(L.AtomicMass)}</div>
                   <div>{element.atomicMass}</div>
                </div>
                <div className="row">
-                  <div className="f1">{t(L.StandardState)}</div>
+                  <div className="f1">{$t(L.StandardState)}</div>
                   <div>{StandardStateLabel[element.standardState]()}</div>
                </div>
                <div className="row">
-                  <div className="f1">{t(L.Category)}</div>
+                  <div className="f1">{$t(L.Category)}</div>
                   <div>{GroupBlockLabel[element.groupBlock]()}</div>
                </div>
                {b ? (
                   <FloatingTip w={350} label={<BuildingInfoComp building={b} />}>
                      <div className="row">
-                        <div className="f1">{t(L.BoostModule)}</div>
+                        <div className="f1">{$t(L.BoostModule)}</div>
 
                         <div>{getBuildingName(b)}</div>
                      </div>
@@ -72,11 +72,11 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
             <>
                <div className="divider my10 mx-15" />
                <div className="title mx0">
-                  <div>{t(L.ElementThisRun)}</div>
+                  <div>{$t(L.ElementThisRun)}</div>
                   <div className="f1" />
                   {b ? (
                      <div className={cls(thisRun.amount > 0 ? "text-red" : null)}>
-                        {t(L.XUnassigned, formatNumber(thisRun.amount))}
+                        {$t(L.$1Unassigned, formatNumber(thisRun.amount))}
                      </div>
                   ) : (
                      <div>{formatNumber(thisRun.amount)}</div>
@@ -86,7 +86,7 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                {b ? (
                   <>
                      <div className="row">
-                        <div className="f1">{t(L.HPMultiplier)}</div>
+                        <div className="f1">{$t(L.HPMultiplier)}</div>
                         <NumberSelect
                            value={thisRun.hp}
                            canIncrease={(value) => thisRun.amount > 0}
@@ -100,7 +100,7 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                         />
                      </div>
                      <div className="row">
-                        <div className="f1">{t(L.DamageMultiplier)}</div>
+                        <div className="f1">{$t(L.DamageMultiplier)}</div>
                         <NumberSelect
                            value={thisRun.damage}
                            canIncrease={(value) => thisRun.amount > 0}
@@ -125,21 +125,21 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
             <>
                <div className="divider my10 mx-15" />
                <div className="title mx0">
-                  <div className="f1">{t(L.PermanentElement)}</div>
-                  <div>{t(L.XShards, formatNumber(permanent.amount))}</div>
+                  <div className="f1">{$t(L.PermanentElement)}</div>
+                  <div>{$t(L.$1Shards, formatNumber(permanent.amount))}</div>
                </div>
                <div className="divider my10 mx-15" />
                {b ? (
                   <>
                      <div className="row g5">
-                        <div className="f1">{t(L.HPMultiplier)}</div>
-                        <div>{t(L.LevelX, permanent.hp)}</div>
+                        <div className="f1">{$t(L.HPMultiplier)}</div>
+                        <div>{$t(L.Level$1, permanent.hp)}</div>
                      </div>
                      <div className="h5" />
                      <div className="row">
                         <div className="f1">
                            <div className="row">
-                              <div className="f1 text-dimmed">{t(L.RequiredShards)}</div>
+                              <div className="f1 text-dimmed">{$t(L.RequiredShards)}</div>
                               <div>
                                  {permanent.amount}/{getElementUpgradeCost(permanent.hp + 1)}
                               </div>
@@ -159,9 +159,9 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                            }}
                            disabled={!canUpgradeElement(symbol, "hp", G.save.state)}
                         >
-                           {t(L.Upgrade)}
+                           {$t(L.Upgrade)}
                         </button>
-                        <FloatingTip label={<RenderHTML html={t(L.RevertTooltipHTML)} />}>
+                        <FloatingTip label={html($t(L.RevertTooltipHTML))}>
                            <button
                               disabled={permanent.hp <= 0}
                               className="btn py5 px10"
@@ -171,20 +171,20 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                                  GameStateUpdated.emit();
                               }}
                            >
-                              {t(L.Revert)}
+                              {$t(L.Revert)}
                            </button>
                         </FloatingTip>
                      </div>
                      <div className="divider dashed mx-15 my10"></div>
                      <div className="row g5">
-                        <div className="f1">{t(L.DamageMultiplier)}</div>
-                        <div>{t(L.LevelX, permanent.damage)}</div>
+                        <div className="f1">{$t(L.DamageMultiplier)}</div>
+                        <div>{$t(L.Level$1, permanent.damage)}</div>
                      </div>
                      <div className="h5" />
                      <div className="row">
                         <div className="f1">
                            <div className="row">
-                              <div className="f1 text-dimmed">{t(L.RequiredShards)}</div>
+                              <div className="f1 text-dimmed">{$t(L.RequiredShards)}</div>
                               <div>
                                  {permanent.amount}/{getElementUpgradeCost(permanent.damage + 1)}
                               </div>
@@ -204,9 +204,9 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                            }}
                            disabled={!canUpgradeElement(symbol, "damage", G.save.state)}
                         >
-                           {t(L.Upgrade)}
+                           {$t(L.Upgrade)}
                         </button>
-                        <FloatingTip label={<RenderHTML html={t(L.RevertTooltipHTML)} />}>
+                        <FloatingTip label={html($t(L.RevertTooltipHTML))}>
                            <button
                               disabled={permanent.damage <= 0}
                               className="btn py5 px10"
@@ -216,7 +216,7 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                                  GameStateUpdated.emit();
                               }}
                            >
-                              {t(L.Revert)}
+                              {$t(L.Revert)}
                            </button>
                         </FloatingTip>
                      </div>
@@ -226,13 +226,13 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                      <div className="row g5">
                         <div>{getElementDesc(symbol, permanent.hp)}</div>
                         <div className="f1" />
-                        <div>{t(L.LevelX, permanent.hp)}</div>
+                        <div>{$t(L.Level$1, permanent.hp)}</div>
                      </div>
                      <div className="h5" />
                      <div className="row">
                         <div className="f1">
                            <div className="row">
-                              <div className="f1 text-dimmed">{t(L.RequiredShards)}</div>
+                              <div className="f1 text-dimmed">{$t(L.RequiredShards)}</div>
                               <div>
                                  {permanent.amount}/{getElementUpgradeCost(permanent.hp + 1)}
                               </div>
@@ -252,9 +252,9 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                            }}
                            disabled={!canUpgradeElement(symbol, "hp", G.save.state)}
                         >
-                           {t(L.Upgrade)}
+                           {$t(L.Upgrade)}
                         </button>
-                        <FloatingTip label={<RenderHTML html={t(L.RevertTooltipHTML)} />}>
+                        <FloatingTip label={html($t(L.RevertTooltipHTML))}>
                            <button
                               disabled={permanent.hp <= 0}
                               className="btn py5 px10"
@@ -264,7 +264,7 @@ export function ElementModal({ symbol }: { symbol: ElementSymbol }): React.React
                                  GameStateUpdated.emit();
                               }}
                            >
-                              {t(L.Revert)}
+                              {$t(L.Revert)}
                            </button>
                         </FloatingTip>
                      </div>

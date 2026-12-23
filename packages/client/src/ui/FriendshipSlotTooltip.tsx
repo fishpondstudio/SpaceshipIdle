@@ -1,14 +1,14 @@
 import { formatDelta } from "@project/shared/src/utils/Helper";
 import { getMaxFriendship } from "../game/logic/GalaxyLogic";
 import { G } from "../utils/Global";
+import { $t, L } from "../utils/i18n";
+import { html } from "./components/RenderHTMLComp";
 
 export function FriendshipSlotTooltip(): React.ReactNode {
    const [maxFriendship, friendshipDetail] = getMaxFriendship(G.save.state);
    return (
       <>
-         <div>
-            You can have <b>{maxFriendship}</b> friendship slot(s), determined as follows
-         </div>
+         {html($t(L.YouCanHave$1FriendshipSlotsHTML, maxFriendship))}
          <div className="h5" />
          <div className="flex-table mx-10">
             {friendshipDetail.map((detail) => (
