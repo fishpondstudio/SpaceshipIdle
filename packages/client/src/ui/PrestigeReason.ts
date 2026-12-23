@@ -1,4 +1,4 @@
-import type { ValueOf } from "@spaceship-idle/shared/src/utils/Helper";
+import type { ValueOf } from "@project/shared/src/utils/Helper";
 
 export const PrestigeReason = {
    None: 0,

@@ -1,10 +1,10 @@
-import { GameOptionFlag } from "@spaceship-idle/shared/src/game/GameOption";
-import { GameState, GameStateFlags } from "@spaceship-idle/shared/src/game/GameState";
-import { Runtime } from "@spaceship-idle/shared/src/game/logic/Runtime";
-import { validateShip } from "@spaceship-idle/shared/src/game/logic/ValidateShip";
-import { hasFlag, MINUTE, setFlag } from "@spaceship-idle/shared/src/utils/Helper";
+import { hasFlag, MINUTE, setFlag } from "@project/shared/src/utils/Helper";
 import { CRTFilter } from "pixi-filters";
 import { clientUpdate } from "./ClientUpdate";
+import { GameOptionFlag } from "./game/GameOption";
+import { GameState, GameStateFlags } from "./game/GameState";
+import { Runtime } from "./game/logic/Runtime";
+import { validateShip } from "./game/logic/ValidateShip";
 import { GalaxyScene } from "./scenes/GalaxyScene";
 import { ShipScene } from "./scenes/ShipScene";
 import { PrestigeReason } from "./ui/PrestigeReason";

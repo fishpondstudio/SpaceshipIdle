@@ -1,4 +1,4 @@
-import { formatNumber, mathSign } from "@spaceship-idle/shared/src/utils/Helper";
+import { formatNumber, mathSign } from "@project/shared/src/utils/Helper";
 
 export function StatComp({ current, original, flip = false }: { current: number; original: number; flip?: boolean }) {
    const diff = current - original;

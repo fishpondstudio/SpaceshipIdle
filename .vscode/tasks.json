@@ -26,9 +26,9 @@
       {
          "type": "npm",
          "script": "test",
-         "path": "packages/shared",
+         "path": "packages/client",
          "problemMatcher": [],
-         "label": "npm: test - packages/shared",
+         "label": "npm: test - packages/client",
          "isBackground": true
       }
    ]

@@ -1,7 +1,7 @@
-import { StatusEffectFlag, StatusEffects } from "@spaceship-idle/shared/src/game/definitions/StatusEffect";
-import { hasFlag, mMapOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { hasFlag, mMapOf } from "@project/shared/src/utils/Helper";
+import { StatusEffectFlag, StatusEffects } from "../../game/definitions/StatusEffect";
 import { G } from "../../utils/Global";
+import { L, t } from "../../utils/i18n";
 import type { ITileWithGameState } from "../ITileWithGameState";
 import { TitleComp } from "./TitleComp";
 

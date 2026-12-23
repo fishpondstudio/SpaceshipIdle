@@ -1,24 +1,20 @@
 import { getGradient, useMantineTheme } from "@mantine/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { MatchmakingMinimumQuantum, MatchmakingMinimumXP } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { ShipClass } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { showError } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import {
-   calcShipScore,
-   generateMatchmakingShip,
-   simulateBattle,
-} from "@spaceship-idle/shared/src/game/logic/BattleLogic";
-import { BattleStatus } from "@spaceship-idle/shared/src/game/logic/BattleStatus";
-import { getWarmongerPenalty } from "@spaceship-idle/shared/src/game/logic/PeaceTreatyLogic";
-import { getUsedQuantum } from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { calcSpaceshipXP, canSpendResource, getStat } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { getShipClass } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { capitalize, divide, enumOf, formatNumber, iSumOf, resolveIn } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import { Generator } from "@spaceship-idle/shared/src/utils/NameGen";
+import { capitalize, divide, enumOf, formatNumber, iSumOf, resolveIn } from "@project/shared/src/utils/Helper";
+import { Generator } from "@project/shared/src/utils/NameGen";
+import { Config } from "../game/Config";
+import { MatchmakingMinimumQuantum, MatchmakingMinimumXP } from "../game/definitions/Constant";
+import { ShipClass } from "../game/definitions/ShipClass";
+import { GameStateUpdated } from "../game/GameState";
+import { showError } from "../game/logic/AlertLogic";
+import { calcShipScore, generateMatchmakingShip, simulateBattle } from "../game/logic/BattleLogic";
+import { BattleStatus } from "../game/logic/BattleStatus";
+import { getWarmongerPenalty } from "../game/logic/PeaceTreatyLogic";
+import { getUsedQuantum } from "../game/logic/QuantumElementLogic";
+import { calcSpaceshipXP, canSpendResource, getStat } from "../game/logic/ResourceLogic";
+import { getShipClass } from "../game/logic/TechLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { hideModal, showModal } from "../utils/ToggleModal";
 import { DeclareWarCostComp } from "./components/DeclareWarCostComp";
 import { FloatingTip } from "./components/FloatingTip";

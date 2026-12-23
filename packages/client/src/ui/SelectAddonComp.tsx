@@ -1,9 +1,9 @@
 import { Combobox, Input, InputBase, useCombobox } from "@mantine/core";
-import { type Addon, Addons } from "@spaceship-idle/shared/src/game/definitions/Addons";
-import { ShipClass, ShipClassList } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
 import type React from "react";
+import { type Addon, Addons } from "../game/definitions/Addons";
+import { ShipClass, ShipClassList } from "../game/definitions/ShipClass";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { AddonComp } from "./components/AddonComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { TextureComp } from "./components/TextureComp";

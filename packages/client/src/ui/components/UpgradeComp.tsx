@@ -1,23 +1,14 @@
 import { Popover, ScrollArea } from "@mantine/core";
-import { type Addon, Addons } from "@spaceship-idle/shared/src/game/definitions/Addons";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { hasUnequippedAddon } from "@spaceship-idle/shared/src/game/logic/AddonLogic";
-import {
-   getBuildingCost,
-   getNextLevel,
-   getTotalBuildingCost,
-   upgradeMax,
-} from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import {
-   canSpendResource,
-   refundResource,
-   trySpendResource,
-} from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { isShipConnected } from "@spaceship-idle/shared/src/game/logic/ShipLogic";
-import { mMapOf, type Tile } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { mMapOf, type Tile } from "@project/shared/src/utils/Helper";
 import { Fragment, useCallback } from "react";
+import { type Addon, Addons } from "../../game/definitions/Addons";
+import { GameStateUpdated } from "../../game/GameState";
+import { hasUnequippedAddon } from "../../game/logic/AddonLogic";
+import { getBuildingCost, getNextLevel, getTotalBuildingCost, upgradeMax } from "../../game/logic/BuildingLogic";
+import { canSpendResource, refundResource, trySpendResource } from "../../game/logic/ResourceLogic";
+import { isShipConnected } from "../../game/logic/ShipLogic";
 import { G } from "../../utils/Global";
+import { L, t } from "../../utils/i18n";
 import { useShortcut } from "../../utils/ShortcutHook";
 import type { ITileWithGameState } from "../ITileWithGameState";
 import { playClick, playError } from "../Sound";

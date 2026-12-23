@@ -1,26 +1,21 @@
 import { Progress } from "@mantine/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { ElementPermanentColor } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { getBuildingName } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
+import { cls, formatNumber } from "@project/shared/src/utils/Helper";
+import { Config } from "../game/Config";
+import { ElementPermanentColor } from "../game/definitions/Constant";
+import { ElementImageComp } from "../game/ElementImage";
+import { GameStateUpdated } from "../game/GameState";
+import { getBuildingName } from "../game/logic/BuildingLogic";
 import {
    canUpgradeElement,
    getElementDesc,
    getElementUpgradeCost,
    revertElementUpgrade,
    tryUpgradeElement,
-} from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import {
-   type ElementSymbol,
-   GroupBlockLabel,
-   PeriodicTable,
-   StandardStateLabel,
-} from "@spaceship-idle/shared/src/game/PeriodicTable";
-import { cls, formatNumber } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import { ElementImageComp } from "../game/ElementImage";
+} from "../game/logic/QuantumElementLogic";
+import { type ElementSymbol, GroupBlockLabel, PeriodicTable, StandardStateLabel } from "../game/PeriodicTable";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { NumberSelect } from "./components/NumberInput";

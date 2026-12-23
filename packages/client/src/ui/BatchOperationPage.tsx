@@ -1,12 +1,12 @@
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { showWarning } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import { getBuildingCost, getTotalBuildingCost } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { refundResource, resourceOf, trySpendResource } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import type { Tile } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import type { Tile } from "@project/shared/src/utils/Helper";
 import { type ReactNode, useCallback } from "react";
+import { GameStateUpdated } from "../game/GameState";
+import { showWarning } from "../game/logic/AlertLogic";
+import { getBuildingCost, getTotalBuildingCost } from "../game/logic/BuildingLogic";
+import { refundResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { ShipScene } from "../scenes/ShipScene";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { useShortcut } from "../utils/ShortcutHook";
 import { FloatingTip } from "./components/FloatingTip";
 import { SidebarComp } from "./components/SidebarComp";

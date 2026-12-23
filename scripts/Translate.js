@@ -2,7 +2,7 @@ const { readFileSync, readdirSync, writeFileSync } = require("node:fs");
 const { execSync } = require("node:child_process");
 const { resolve, join } = require("node:path");
 
-const LANG_PATH = "./packages/shared/src/languages";
+const LANG_PATH = "./packages/client/src/languages";
 const EN_FILE_PATH = `${LANG_PATH}/en.ts`;
 const SOURCE_PATH = "./packages/";
 

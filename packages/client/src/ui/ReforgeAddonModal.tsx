@@ -1,25 +1,15 @@
 import { SegmentedControl } from "@mantine/core";
-import { type Addon, Addons } from "@spaceship-idle/shared/src/game/definitions/Addons";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import {
-   addAddon,
-   deductAddon,
-   getReforgeCost,
-   getReforgeVictoryPoint,
-} from "@spaceship-idle/shared/src/game/logic/AddonLogic";
-import { showSuccess } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import {
-   addResource,
-   canSpendResource,
-   resourceOf,
-   trySpendResource,
-} from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { getElementCenter } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { getElementCenter } from "@project/shared/src/utils/Helper";
 import type React from "react";
 import { useState } from "react";
+import { type Addon, Addons } from "../game/definitions/Addons";
+import { GameStateUpdated } from "../game/GameState";
+import { addAddon, deductAddon, getReforgeCost, getReforgeVictoryPoint } from "../game/logic/AddonLogic";
+import { showSuccess } from "../game/logic/AlertLogic";
+import { addResource, canSpendResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { ResourceListComp, ResourceRequirementComp } from "./components/ResourceListComp";
 import { TextureComp } from "./components/TextureComp";

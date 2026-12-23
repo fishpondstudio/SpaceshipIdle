@@ -1,9 +1,9 @@
 import { notifications } from "@mantine/notifications";
-import { PatchNotesUrl } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import type { GameOption } from "@spaceship-idle/shared/src/game/GameOption";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { PatchNotesUrl } from "../game/definitions/Constant";
+import type { GameOption } from "../game/GameOption";
 import { getBuildNumber, getVersion } from "../game/Version";
 import { openUrl } from "../rpc/SteamClient";
+import { L, t } from "../utils/i18n";
 import { html } from "./components/RenderHTMLComp";
 import { playClick } from "./Sound";
 

@@ -1,4 +1,4 @@
-import type { TypedEvent } from "@spaceship-idle/shared/src/utils/TypedEvent";
+import type { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import { useEffect, useReducer } from "react";
 
 export function makeObservableHook<T, K>(event: TypedEvent<T>, getter: (param: K) => T) {

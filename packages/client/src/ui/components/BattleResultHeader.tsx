@@ -1,5 +1,5 @@
 import { getGradient, useMantineTheme } from "@mantine/core";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { L, t } from "../../utils/i18n";
 
 export function DefeatedHeaderComp(): React.ReactNode {
    const theme = useMantineTheme();

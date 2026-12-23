@@ -1,15 +1,15 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { showError } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import { hasPermanentElementUpgrade } from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { type ElementSymbol, PeriodicTable } from "@spaceship-idle/shared/src/game/PeriodicTable";
-import { capitalize } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { capitalize } from "@project/shared/src/utils/Helper";
 import { BitmapText, Container, type IDestroyOptions, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
+import { Config } from "../game/Config";
+import { GameStateUpdated } from "../game/GameState";
+import { showError } from "../game/logic/AlertLogic";
+import { hasPermanentElementUpgrade } from "../game/logic/QuantumElementLogic";
+import { type ElementSymbol, PeriodicTable } from "../game/PeriodicTable";
 import { ElementModal } from "../ui/ElementModal";
 import { playClick, playError } from "../ui/Sound";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { RedCircle } from "./RedCircle";
 

@@ -1,8 +1,8 @@
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { BattleType } from "@spaceship-idle/shared/src/game/logic/BattleType";
-import { getShipBlueprint } from "@spaceship-idle/shared/src/game/logic/ShipLogic";
-import type { Tile } from "@spaceship-idle/shared/src/utils/Helper";
+import type { Tile } from "@project/shared/src/utils/Helper";
 import { useEffect } from "react";
+import { GameStateUpdated } from "../game/GameState";
+import { BattleType } from "../game/logic/BattleType";
+import { getShipBlueprint } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
 import { BatchOperationPage } from "./BatchOperationPage";

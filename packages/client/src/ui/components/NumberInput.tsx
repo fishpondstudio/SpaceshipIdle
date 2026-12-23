@@ -1,4 +1,4 @@
-import { cls, formatNumber } from "@spaceship-idle/shared/src/utils/Helper";
+import { cls, formatNumber } from "@project/shared/src/utils/Helper";
 import { playClick, playError } from "../Sound";
 
 export function NumberSelect({

@@ -1,5 +1,5 @@
-import { Version } from "@spaceship-idle/shared/src/game/definitions/Constant";
 import version from "../version.json";
+import { Version } from "./definitions/Constant";
 
 export function getVersion(): string {
    return `${Version}.${version.build}`;

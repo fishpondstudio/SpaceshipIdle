@@ -1,22 +1,3 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { DamageType } from "@spaceship-idle/shared/src/game/definitions/BuildingProps";
-import {
-   MatchmakingMinimumQuantum,
-   MatchmakingMinimumXP,
-   QuantumElementId,
-   VictoryPointElementId,
-   XPElementId,
-} from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { getBuildingName } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import {
-   elementToQuantum,
-   elementToXP,
-   getElementDesc,
-   quantumToXP,
-} from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { calcSpaceshipXP, getStat, resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { getShipBlueprint } from "@spaceship-idle/shared/src/game/logic/ShipLogic";
 import {
    cls,
    divide,
@@ -28,10 +9,24 @@ import {
    mMapOf,
    mReduceOf,
    reduceOf,
-} from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "@project/shared/src/utils/Helper";
+import { Config } from "../game/Config";
+import { DamageType } from "../game/definitions/BuildingProps";
+import {
+   MatchmakingMinimumQuantum,
+   MatchmakingMinimumXP,
+   QuantumElementId,
+   VictoryPointElementId,
+   XPElementId,
+} from "../game/definitions/Constant";
+import { GameStateUpdated } from "../game/GameState";
+import { getBuildingName } from "../game/logic/BuildingLogic";
+import { elementToQuantum, elementToXP, getElementDesc, quantumToXP } from "../game/logic/QuantumElementLogic";
+import { calcSpaceshipXP, getStat, resourceOf } from "../game/logic/ResourceLogic";
+import { getShipBlueprint } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { FloatingTip } from "./components/FloatingTip";
 import { HamburgerMenuComp } from "./components/HamburgerMenuComp";

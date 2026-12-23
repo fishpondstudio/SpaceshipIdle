@@ -1,5 +1,5 @@
 import { getDefaultZIndex } from "@mantine/core";
-import { TypedEvent } from "@spaceship-idle/shared/src/utils/TypedEvent";
+import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import { useState } from "react";
 import { useTypedEvent } from "../utils/Hook";
 

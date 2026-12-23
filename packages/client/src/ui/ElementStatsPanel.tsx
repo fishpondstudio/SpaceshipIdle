@@ -1,9 +1,6 @@
-import {
-   getTotalElementLevels,
-   getTotalElementShards,
-} from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { getTotalElementLevels, getTotalElementShards } from "../game/logic/QuantumElementLogic";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 
 export function ElementStatsPanel(): React.ReactNode {
    return (

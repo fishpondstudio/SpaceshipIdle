@@ -1,25 +1,16 @@
 import { SegmentedControl } from "@mantine/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import {
-   AbilityRangeLabel,
-   AbilityRangeTexture,
-   AbilityTimingLabel,
-} from "@spaceship-idle/shared/src/game/definitions/Ability";
-import { DamageTypeLabel } from "@spaceship-idle/shared/src/game/definitions/BuildingProps";
-import { ShipClass } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import { StatusEffects } from "@spaceship-idle/shared/src/game/definitions/StatusEffect";
-import {
-   getBuildingName,
-   getDamagePerFire,
-   getHP,
-   getUnlockableBuildings,
-} from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { DefaultMultipliers } from "@spaceship-idle/shared/src/game/logic/IMultiplier";
-import { getTechForBuilding, getTechName, getTechShipClass } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { formatNumber } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatNumber } from "@project/shared/src/utils/Helper";
 import { useState } from "react";
+import { Config } from "../game/Config";
+import { AbilityRangeLabel, AbilityRangeTexture, AbilityTimingLabel } from "../game/definitions/Ability";
+import { DamageTypeLabel } from "../game/definitions/BuildingProps";
+import { ShipClass } from "../game/definitions/ShipClass";
+import { StatusEffects } from "../game/definitions/StatusEffect";
+import { getBuildingName, getDamagePerFire, getHP, getUnlockableBuildings } from "../game/logic/BuildingLogic";
+import { DefaultMultipliers } from "../game/logic/IMultiplier";
+import { getTechForBuilding, getTechName, getTechShipClass } from "../game/logic/TechLogic";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { TextureComp } from "./components/TextureComp";

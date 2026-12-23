@@ -1,7 +1,7 @@
-import { type Resource, Resources } from "@spaceship-idle/shared/src/game/definitions/Resource";
-import { resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { cls, formatDelta, mapOf } from "@spaceship-idle/shared/src/utils/Helper";
+import { cls, formatDelta, mapOf } from "@project/shared/src/utils/Helper";
 import type React from "react";
+import { type Resource, Resources } from "../../game/definitions/Resource";
+import { resourceOf } from "../../game/logic/ResourceLogic";
 import { G } from "../../utils/Global";
 import { TextureComp } from "./TextureComp";
 

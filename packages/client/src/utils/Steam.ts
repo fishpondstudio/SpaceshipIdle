@@ -1,7 +1,7 @@
-import { showError } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import { rpcClient } from "@spaceship-idle/shared/src/thirdparty/TRPCClient";
+import { rpcClient } from "@project/shared/src/thirdparty/TRPCClient";
 import type { IPCService } from "../../../electron/src/IPCService";
 import { saveGame } from "../game/LoadSave";
+import { showError } from "../game/logic/AlertLogic";
 import { playError } from "../ui/Sound";
 import { G } from "./Global";
 

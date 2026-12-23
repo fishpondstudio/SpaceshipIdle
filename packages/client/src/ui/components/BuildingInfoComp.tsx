@@ -1,10 +1,10 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { DamageTypeLabel } from "@spaceship-idle/shared/src/game/definitions/BuildingProps";
-import type { Building } from "@spaceship-idle/shared/src/game/definitions/Buildings";
-import { getDamagePerFire, getHP } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { formatNumber } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatNumber } from "@project/shared/src/utils/Helper";
 import { memo } from "react";
+import { Config } from "../../game/Config";
+import { DamageTypeLabel } from "../../game/definitions/BuildingProps";
+import type { Building } from "../../game/definitions/Buildings";
+import { getDamagePerFire, getHP } from "../../game/logic/BuildingLogic";
+import { L, t } from "../../utils/i18n";
 import { WeaponTypeSeriesVariantComp } from "../WeaponTypeSeriesVariantComp";
 import { AbilityComp } from "./AbilityComp";
 

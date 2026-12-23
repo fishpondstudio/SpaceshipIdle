@@ -1,23 +1,19 @@
-import { Addons } from "@spaceship-idle/shared/src/game/definitions/Addons";
-import { type Planet, PlanetFlags, PlanetType } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { Resources } from "@spaceship-idle/shared/src/game/definitions/Resource";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { generateShip, getVictoryType } from "@spaceship-idle/shared/src/game/logic/BattleLogic";
-import { BattleVictoryTypeLabel } from "@spaceship-idle/shared/src/game/logic/BattleType";
-import {
-   getAddonReward,
-   getPlanetShipClass,
-   getWarConsequences,
-} from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { getWarmongerPenalty } from "@spaceship-idle/shared/src/game/logic/PeaceTreatyLogic";
-import { getShipClassElementLevel } from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { canSpendResource } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { getShipClass } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { cls, formatNumber, hasFlag, mMapOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import { srand } from "@spaceship-idle/shared/src/utils/Random";
+import { cls, formatNumber, hasFlag, mMapOf } from "@project/shared/src/utils/Helper";
+import { srand } from "@project/shared/src/utils/Random";
+import { Addons } from "../../game/definitions/Addons";
+import { type Planet, PlanetFlags, PlanetType } from "../../game/definitions/Galaxy";
+import { Resources } from "../../game/definitions/Resource";
+import { GameStateUpdated } from "../../game/GameState";
+import { generateShip, getVictoryType } from "../../game/logic/BattleLogic";
+import { BattleVictoryTypeLabel } from "../../game/logic/BattleType";
+import { getAddonReward, getPlanetShipClass, getWarConsequences } from "../../game/logic/GalaxyLogic";
+import { getWarmongerPenalty } from "../../game/logic/PeaceTreatyLogic";
+import { getShipClassElementLevel } from "../../game/logic/QuantumElementLogic";
+import { canSpendResource } from "../../game/logic/ResourceLogic";
+import { getShipClass } from "../../game/logic/TechLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
+import { L, t } from "../../utils/i18n";
 import { showModal } from "../../utils/ToggleModal";
 import { PreBattleModal } from "../PreBattleModal";
 import { playClick } from "../Sound";

@@ -1,5 +1,5 @@
-import { TypedEvent } from "@spaceship-idle/shared/src/utils/TypedEvent";
-import type { IHaveXY } from "@spaceship-idle/shared/src/utils/Vector2";
+import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
+import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import { type Application, type ColorSource, Container, type FederatedPointerEvent, type Texture } from "pixi.js";
 import { Camera } from "./Camera";
 import type { SceneLifecycle } from "./SceneLifecycle";

@@ -1,11 +1,11 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import type { GameState } from "@spaceship-idle/shared/src/game/GameState";
-import { getElementDesc, getUsedQuantum } from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { calcSpaceshipXP } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { getTechName } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { formatNumber, mMapOf, mReduceOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatNumber, mMapOf, mReduceOf } from "@project/shared/src/utils/Helper";
 import type React from "react";
+import { Config } from "../game/Config";
+import type { GameState } from "../game/GameState";
+import { getElementDesc, getUsedQuantum } from "../game/logic/QuantumElementLogic";
+import { calcSpaceshipXP } from "../game/logic/ResourceLogic";
+import { getTechName } from "../game/logic/TechLogic";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 
 export function MatchmakingShipComp({ ship }: { ship: GameState }): React.ReactNode {

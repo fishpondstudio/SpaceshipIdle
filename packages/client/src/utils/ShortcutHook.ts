@@ -1,6 +1,6 @@
-import { isShortcutEqual, makeShortcut, type Shortcut } from "@spaceship-idle/shared/src/game/Shortcut";
-import { forEach } from "@spaceship-idle/shared/src/utils/Helper";
+import { forEach } from "@project/shared/src/utils/Helper";
 import { type DependencyList, useEffect } from "react";
+import { isShortcutEqual, makeShortcut, type Shortcut } from "../game/Shortcut";
 import { G } from "./Global";
 
 window.addEventListener("keydown", (e) => {

@@ -1,9 +1,9 @@
 import { Image, type ImageProps } from "@mantine/core";
-import type { ElementSymbol } from "@spaceship-idle/shared/src/game/PeriodicTable";
 import type { Application } from "pixi.js";
 import { useEffect, useRef } from "react";
 import { ElementCard } from "../scenes/ElementCard";
 import { G } from "../utils/Global";
+import type { ElementSymbol } from "./PeriodicTable";
 
 const elementImages = new Map<string, Blob>();
 

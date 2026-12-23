@@ -16,4 +16,4 @@ jobs:
         working-directory: /home/insraq/SpaceshipIdle
       - run: |
           pnpm run ci
-        working-directory: /home/insraq/SpaceshipIdle/packages/shared
+        working-directory: /home/insraq/SpaceshipIdle/packages/client

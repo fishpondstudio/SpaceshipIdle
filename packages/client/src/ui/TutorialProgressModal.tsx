@@ -1,8 +1,8 @@
-import { GameStateFlags, GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { clearFlag, cls, formatNumber } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { clearFlag, cls, formatNumber } from "@project/shared/src/utils/Helper";
+import { GameStateFlags, GameStateUpdated } from "../game/GameState";
 import { Tutorial } from "../game/Tutorial";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { FloatingTip } from "./components/FloatingTip";
 import { html, RenderHTML } from "./components/RenderHTMLComp";

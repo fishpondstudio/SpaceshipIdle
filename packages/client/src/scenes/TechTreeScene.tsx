@@ -1,11 +1,7 @@
 import { LINE_SCALE_MODE, SmoothGraphics } from "@pixi/graphics-smooth";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { ShipClass } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import type { Tech } from "@spaceship-idle/shared/src/game/definitions/TechDefinitions";
-import { getTechDesc, getTechName, isTechUnderDevelopment } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { AABB, type IAABB } from "@spaceship-idle/shared/src/utils/AABB";
-import { equal, forEach, layoutSpaceBetween } from "@spaceship-idle/shared/src/utils/Helper";
-import type { IHaveXY } from "@spaceship-idle/shared/src/utils/Vector2";
+import { AABB, type IAABB } from "@project/shared/src/utils/AABB";
+import { equal, forEach, layoutSpaceBetween } from "@project/shared/src/utils/Helper";
+import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import {
    type ColorSource,
    Container,
@@ -16,6 +12,10 @@ import {
    Sprite,
 } from "pixi.js";
 import { Fonts } from "../assets";
+import { Config } from "../game/Config";
+import { ShipClass } from "../game/definitions/ShipClass";
+import type { Tech } from "../game/definitions/TechDefinitions";
+import { getTechDesc, getTechName, isTechUnderDevelopment } from "../game/logic/TechLogic";
 import { hideSidebar, setSidebar } from "../ui/Sidebar";
 import { playClick } from "../ui/Sound";
 import { TechPage } from "../ui/TechPage";

@@ -1,7 +1,7 @@
-import { getStat } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { formatHMS, formatNumber, HOUR, SECOND } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatHMS, formatNumber, HOUR, SECOND } from "@project/shared/src/utils/Helper";
+import { getStat } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 
 export function VictoryPointPerHourRowComp(): React.ReactNode {
    const vpPerHour = G.runtime.leftStat.victoryPointPerHour.value;

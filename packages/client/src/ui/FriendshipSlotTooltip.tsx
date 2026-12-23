@@ -1,5 +1,5 @@
-import { getMaxFriendship } from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { formatDelta } from "@spaceship-idle/shared/src/utils/Helper";
+import { formatDelta } from "@project/shared/src/utils/Helper";
+import { getMaxFriendship } from "../game/logic/GalaxyLogic";
 import { G } from "../utils/Global";
 
 export function FriendshipSlotTooltip(): React.ReactNode {

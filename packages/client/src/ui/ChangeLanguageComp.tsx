@@ -1,10 +1,10 @@
 import { Select } from "@mantine/core";
-import { GameOptionUpdated } from "@spaceship-idle/shared/src/game/GameOption";
-import { type Language, Languages } from "@spaceship-idle/shared/src/game/Languages";
-import { showWarning } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import { mapOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { mapOf } from "@project/shared/src/utils/Helper";
+import { GameOptionUpdated } from "../game/GameOption";
+import { type Language, Languages } from "../game/Languages";
+import { showWarning } from "../game/logic/AlertLogic";
 import { G, setLanguage } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 
 export function ChangeLanguageComp(): React.ReactNode {
    return (

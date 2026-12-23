@@ -1,10 +1,10 @@
-import type { Planet } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { getWarConsequences } from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { getWarmongerPenalty } from "@spaceship-idle/shared/src/game/logic/PeaceTreatyLogic";
-import { resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { cls } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { cls } from "@project/shared/src/utils/Helper";
+import type { Planet } from "../../game/definitions/Galaxy";
+import { getWarConsequences } from "../../game/logic/GalaxyLogic";
+import { getWarmongerPenalty } from "../../game/logic/PeaceTreatyLogic";
+import { resourceOf } from "../../game/logic/ResourceLogic";
 import { G } from "../../utils/Global";
+import { L, t } from "../../utils/i18n";
 import { ResourceRequirementComp } from "./ResourceListComp";
 
 export function DeclareWarCostComp({ planet }: { planet?: Planet }): React.ReactNode {

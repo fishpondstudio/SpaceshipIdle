@@ -1,7 +1,7 @@
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import logo from "../../src/assets/images/logo.png";
+import logo from "../assets/images/logo.png";
 import { OnLanguageChanged } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { ChangeLanguageComp } from "./ChangeLanguageComp";
 import { html } from "./components/RenderHTMLComp";

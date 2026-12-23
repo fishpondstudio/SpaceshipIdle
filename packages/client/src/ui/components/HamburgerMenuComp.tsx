@@ -1,10 +1,10 @@
 import { Menu } from "@mantine/core";
-import { PatchNotesUrl } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
 import { memo } from "react";
+import { PatchNotesUrl } from "../../game/definitions/Constant";
 import { openUrl } from "../../rpc/SteamClient";
 import { OnLanguageChanged } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
+import { L, t } from "../../utils/i18n";
 import { showModal } from "../../utils/ToggleModal";
 import { AlertPage } from "../AlertPage";
 import { GameSettingsModal } from "../GameSettingsModal";

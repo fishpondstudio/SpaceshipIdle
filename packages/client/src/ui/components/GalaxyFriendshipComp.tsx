@@ -1,16 +1,4 @@
 import { Progress, Switch } from "@mantine/core";
-import { Bonus } from "@spaceship-idle/shared/src/game/definitions/Bonus";
-import { FriendshipBaseCost, FriendshipDurationSeconds } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { type Planet, PlanetFlags } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { getAvailableFriendship } from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { getWarmongerPenalty } from "@spaceship-idle/shared/src/game/logic/PeaceTreatyLogic";
-import {
-   canSpendResource,
-   getStat,
-   resourceOf,
-   trySpendResource,
-} from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
 import {
    formatHM,
    formatHMS,
@@ -20,10 +8,17 @@ import {
    SECOND,
    setFlag,
    toggleFlag,
-} from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "@project/shared/src/utils/Helper";
+import { Bonus } from "../../game/definitions/Bonus";
+import { FriendshipBaseCost, FriendshipDurationSeconds } from "../../game/definitions/Constant";
+import { type Planet, PlanetFlags } from "../../game/definitions/Galaxy";
+import { GameStateUpdated } from "../../game/GameState";
+import { getAvailableFriendship } from "../../game/logic/GalaxyLogic";
+import { getWarmongerPenalty } from "../../game/logic/PeaceTreatyLogic";
+import { canSpendResource, getStat, resourceOf, trySpendResource } from "../../game/logic/ResourceLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
+import { L, t } from "../../utils/i18n";
 import { playBling, playError } from "../Sound";
 import { FloatingTip } from "./FloatingTip";
 import { RenderHTML } from "./RenderHTMLComp";

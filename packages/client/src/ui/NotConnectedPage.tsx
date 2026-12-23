@@ -1,6 +1,6 @@
 import { Image } from "@mantine/core";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
 import NotConnected from "../assets/images/NotConnected.png";
+import { L, t } from "../utils/i18n";
 import { SidebarComp } from "./components/SidebarComp";
 
 export function NotConnectedPage(): React.ReactNode {

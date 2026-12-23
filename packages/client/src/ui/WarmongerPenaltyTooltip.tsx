@@ -1,8 +1,8 @@
-import { getWarmongerPenalty } from "@spaceship-idle/shared/src/game/logic/PeaceTreatyLogic";
-import { getStat } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { formatNumber } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatNumber } from "@project/shared/src/utils/Helper";
+import { getWarmongerPenalty } from "../game/logic/PeaceTreatyLogic";
+import { getStat } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { html } from "./components/RenderHTMLComp";
 
 export function WarmongerPenaltyTooltip(): React.ReactNode {

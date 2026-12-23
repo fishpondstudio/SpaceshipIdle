@@ -1,10 +1,10 @@
 import { Image, type ImageProps } from "@mantine/core";
-import { type GameState, hashGameState } from "@spaceship-idle/shared/src/game/GameState";
-import { Side } from "@spaceship-idle/shared/src/game/logic/Side";
-import { LRUCache } from "@spaceship-idle/shared/src/utils/LRUCache";
+import { LRUCache } from "@project/shared/src/utils/LRUCache";
 import { useEffect, useRef } from "react";
 import { ShipImage } from "../scenes/ShipImage";
 import { G } from "../utils/Global";
+import { type GameState, hashGameState } from "./GameState";
+import { Side } from "./logic/Side";
 
 const _leftCache = new LRUCache<bigint, Blob>(100);
 const _rightCache = new LRUCache<bigint, Blob>(100);

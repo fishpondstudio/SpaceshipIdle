@@ -1,4 +1,4 @@
-import { containsNonASCII } from "@spaceship-idle/shared/src/utils/Helper";
+import { containsNonASCII } from "@project/shared/src/utils/Helper";
 import {
    BitmapText,
    Container,

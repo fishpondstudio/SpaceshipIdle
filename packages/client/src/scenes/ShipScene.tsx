@@ -1,43 +1,5 @@
 import { computePosition, flip, offset, shift } from "@floating-ui/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { AbilityTiming, abilityTarget } from "@spaceship-idle/shared/src/game/definitions/Ability";
-import { Addons } from "@spaceship-idle/shared/src/game/definitions/Addons";
-import { ProjectileFlag } from "@spaceship-idle/shared/src/game/definitions/ProjectileFlag";
-import { GameOptionFlag } from "@spaceship-idle/shared/src/game/GameOption";
-import { GameStateUpdated, type Tiles } from "@spaceship-idle/shared/src/game/GameState";
-import {
-   GridSize,
-   getSize,
-   MaxX,
-   MaxY,
-   posToTile,
-   tileToPos,
-   tileToPosCenter,
-} from "@spaceship-idle/shared/src/game/Grid";
-import { makeTile } from "@spaceship-idle/shared/src/game/ITileData";
-import { showError } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import {
-   OnDamaged,
-   OnProjectileHit,
-   OnWeaponFire,
-   RequestFloater,
-   RequestTextIndicator,
-} from "@spaceship-idle/shared/src/game/logic/BattleLogic";
-import { BattleType } from "@spaceship-idle/shared/src/game/logic/BattleType";
-import { getBuildingCost, getTotalBuildingCost } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import type { Projectile } from "@spaceship-idle/shared/src/game/logic/Projectile";
-import { refundResource, trySpendResources } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import type { Runtime } from "@spaceship-idle/shared/src/game/logic/Runtime";
-import { OnStatusEffectsChanged } from "@spaceship-idle/shared/src/game/logic/RuntimeTile";
-import {
-   getShipBlueprint,
-   isEnemy,
-   isShipConnected,
-   isWithinShipExtent,
-   shipAABB,
-} from "@spaceship-idle/shared/src/game/logic/ShipLogic";
-import { Side } from "@spaceship-idle/shared/src/game/logic/Side";
-import { AABB } from "@spaceship-idle/shared/src/utils/AABB";
+import { AABB } from "@project/shared/src/utils/AABB";
 import {
    createTile,
    flatMapOf,
@@ -47,10 +9,9 @@ import {
    shuffle,
    type Tile,
    tileToPoint,
-} from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import { ObjectPool } from "@spaceship-idle/shared/src/utils/ObjectPool";
-import type { IHaveXY } from "@spaceship-idle/shared/src/utils/Vector2";
+} from "@project/shared/src/utils/Helper";
+import { ObjectPool } from "@project/shared/src/utils/ObjectPool";
+import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import {
    type ColorSource,
    Container,
@@ -60,6 +21,30 @@ import {
    TilingSprite,
 } from "pixi.js";
 import { Fonts } from "../assets";
+import { Config } from "../game/Config";
+import { AbilityTiming, abilityTarget } from "../game/definitions/Ability";
+import { Addons } from "../game/definitions/Addons";
+import { ProjectileFlag } from "../game/definitions/ProjectileFlag";
+import { GameOptionFlag } from "../game/GameOption";
+import { GameStateUpdated, type Tiles } from "../game/GameState";
+import { GridSize, getSize, MaxX, MaxY, posToTile, tileToPos, tileToPosCenter } from "../game/Grid";
+import { makeTile } from "../game/ITileData";
+import { showError } from "../game/logic/AlertLogic";
+import {
+   OnDamaged,
+   OnProjectileHit,
+   OnWeaponFire,
+   RequestFloater,
+   RequestTextIndicator,
+} from "../game/logic/BattleLogic";
+import { BattleType } from "../game/logic/BattleType";
+import { getBuildingCost, getTotalBuildingCost } from "../game/logic/BuildingLogic";
+import type { Projectile } from "../game/logic/Projectile";
+import { refundResource, trySpendResources } from "../game/logic/ResourceLogic";
+import type { Runtime } from "../game/logic/Runtime";
+import { OnStatusEffectsChanged } from "../game/logic/RuntimeTile";
+import { getShipBlueprint, isEnemy, isShipConnected, isWithinShipExtent, shipAABB } from "../game/logic/ShipLogic";
+import { Side } from "../game/logic/Side";
 import { BuildingPopover } from "../ui/BuildingPopover";
 import { SetPopover } from "../ui/PopoverHelper";
 import { setSidebar } from "../ui/Sidebar";
@@ -68,6 +53,7 @@ import { TilePage } from "../ui/TilePage";
 import { delay, runFunc, sequence, to } from "../utils/actions/Actions";
 import { Easing } from "../utils/actions/Easing";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { destroyAllChildren, type ISceneContext, Scene } from "../utils/SceneManager";
 import { UnicodeText } from "../utils/UnicodeText";
 import { TileVisual, TileVisualFlag } from "./TileVisual";

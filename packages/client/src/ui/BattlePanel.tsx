@@ -1,12 +1,12 @@
 import { type DefaultMantineColor, getThemeColor, useMantineTheme } from "@mantine/core";
-import { DamageType, DamageTypeLabel } from "@spaceship-idle/shared/src/game/definitions/BuildingProps";
-import { SuddenDeathSeconds, SuddenDeathUndamagedSec } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { BattleType } from "@spaceship-idle/shared/src/game/logic/BattleType";
-import { getBuildingName } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { Side } from "@spaceship-idle/shared/src/game/logic/Side";
-import { cls, divide, formatHMS, formatNumber, formatPercent, mapOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { cls, divide, formatHMS, formatNumber, formatPercent, mapOf } from "@project/shared/src/utils/Helper";
+import { DamageType, DamageTypeLabel } from "../game/definitions/BuildingProps";
+import { SuddenDeathSeconds, SuddenDeathUndamagedSec } from "../game/definitions/Constant";
+import { BattleType } from "../game/logic/BattleType";
+import { getBuildingName } from "../game/logic/BuildingLogic";
+import { Side } from "../game/logic/Side";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { RenderHTML } from "./components/RenderHTMLComp";
 

@@ -1,14 +1,14 @@
 import { NumberInput, Select } from "@mantine/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { Blueprints } from "@spaceship-idle/shared/src/game/definitions/Blueprints";
-import type { Building } from "@spaceship-idle/shared/src/game/definitions/Buildings";
-import { type ShipClass, ShipClassList } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import type { Tech } from "@spaceship-idle/shared/src/game/definitions/TechDefinitions";
-import { getDamagePerFire, getTotalBuildingCost } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { elementToXP, xpToQuantum } from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { getTechInShipClass, getTechShipClass } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { formatHMS, formatNumber, range, SECOND } from "@spaceship-idle/shared/src/utils/Helper";
+import { formatHMS, formatNumber, range, SECOND } from "@project/shared/src/utils/Helper";
 import { useState } from "react";
+import { Config } from "../game/Config";
+import { Blueprints } from "../game/definitions/Blueprints";
+import type { Building } from "../game/definitions/Buildings";
+import { type ShipClass, ShipClassList } from "../game/definitions/ShipClass";
+import type { Tech } from "../game/definitions/TechDefinitions";
+import { getDamagePerFire, getTotalBuildingCost } from "../game/logic/BuildingLogic";
+import { elementToXP, xpToQuantum } from "../game/logic/QuantumElementLogic";
+import { getTechInShipClass, getTechShipClass } from "../game/logic/TechLogic";
 
 export function BalancingModal(): React.ReactNode {
    const [shipClass, setShipClass] = useState<ShipClass>(ShipClassList[0]);

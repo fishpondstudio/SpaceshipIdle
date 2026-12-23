@@ -1,19 +1,19 @@
 import { ScrollArea } from "@mantine/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { Catalyst, CatalystCat, CatalystCatList } from "@spaceship-idle/shared/src/game/definitions/Catalyst";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { getBuildingName } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
+import { keysOf } from "@project/shared/src/utils/Helper";
+import { Config } from "../game/Config";
+import { Catalyst, CatalystCat, CatalystCatList } from "../game/definitions/Catalyst";
+import { GameStateUpdated } from "../game/GameState";
+import { getBuildingName } from "../game/logic/BuildingLogic";
 import {
    canChooseCatalystCat,
    getCatalystChoices,
    getEffect,
    getPreviousCatalystCat,
    getRequirement,
-} from "@spaceship-idle/shared/src/game/logic/CatalystLogic";
-import { keysOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "../game/logic/CatalystLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { RenderHTML } from "./components/RenderHTMLComp";

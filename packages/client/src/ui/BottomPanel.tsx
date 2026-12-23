@@ -1,4 +1,6 @@
 import { Indicator, Progress, SegmentedControl } from "@mantine/core";
+import { cls, formatNumber, hasFlag, round } from "@project/shared/src/utils/Helper";
+import { memo } from "react";
 import {
    AddonTabElementId,
    CatalystTabElementId,
@@ -6,29 +8,23 @@ import {
    FriendshipBaseCost,
    GalaxyTabElementId,
    ResearchTabElementId,
-} from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { GameState, GameStateFlags, GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { hasUnequippedAddon } from "@spaceship-idle/shared/src/game/logic/AddonLogic";
-import { BattleStatus } from "@spaceship-idle/shared/src/game/logic/BattleStatus";
-import { BattleType } from "@spaceship-idle/shared/src/game/logic/BattleType";
-import { hasCatalystToChoose } from "@spaceship-idle/shared/src/game/logic/CatalystLogic";
-import { hasSelectableDirectives } from "@spaceship-idle/shared/src/game/logic/DirectiveLogic";
+} from "../game/definitions/Constant";
+import { GameState, GameStateFlags, GameStateUpdated } from "../game/GameState";
+import { hasUnequippedAddon } from "../game/logic/AddonLogic";
+import { BattleStatus } from "../game/logic/BattleStatus";
+import { BattleType } from "../game/logic/BattleType";
+import { hasCatalystToChoose } from "../game/logic/CatalystLogic";
+import { hasSelectableDirectives } from "../game/logic/DirectiveLogic";
 import {
    canClaimAnyConquestReward,
    canExploreAnyPlanet,
    hasAvailableFriendship,
    hasAvailablePirates,
-} from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { getWarmongerPenalty } from "@spaceship-idle/shared/src/game/logic/PeaceTreatyLogic";
-import {
-   hasUnassignedElements,
-   hasUpgradeableElements,
-} from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { getStat, resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { Runtime } from "@spaceship-idle/shared/src/game/logic/Runtime";
-import { cls, formatNumber, hasFlag, round } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import { memo } from "react";
+} from "../game/logic/GalaxyLogic";
+import { getWarmongerPenalty } from "../game/logic/PeaceTreatyLogic";
+import { hasUnassignedElements, hasUpgradeableElements } from "../game/logic/QuantumElementLogic";
+import { getStat, resourceOf } from "../game/logic/ResourceLogic";
+import { Runtime } from "../game/logic/Runtime";
 import { getCurrentTutorial } from "../game/Tutorial";
 import { ElementsScene } from "../scenes/ElementsScene";
 import { GalaxyScene } from "../scenes/GalaxyScene";
@@ -36,6 +32,7 @@ import { ShipScene } from "../scenes/ShipScene";
 import { TechTreeScene } from "../scenes/TechTreeScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { OnSceneSwitched } from "../utils/SceneManager";
 import { Scenes } from "../utils/Scenes";
 import { showModal } from "../utils/ToggleModal";

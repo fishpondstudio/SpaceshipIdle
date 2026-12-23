@@ -1,8 +1,8 @@
 import { CloseButton } from "@mantine/core";
-import { GameOptionUpdated } from "@spaceship-idle/shared/src/game/GameOption";
-import { VideoTutorial } from "@spaceship-idle/shared/src/game/logic/VideoTutorials";
-import { cls } from "@spaceship-idle/shared/src/utils/Helper";
+import { cls } from "@project/shared/src/utils/Helper";
 import type React from "react";
+import { GameOptionUpdated } from "../../game/GameOption";
+import { VideoTutorial } from "../../game/logic/VideoTutorials";
 import { TutorialVideos } from "../../game/Tutorial";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";

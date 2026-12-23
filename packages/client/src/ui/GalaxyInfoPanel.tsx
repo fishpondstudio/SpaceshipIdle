@@ -1,6 +1,7 @@
 import { Indicator } from "@mantine/core";
-import { GameStateFlags, GameStateUpdated, StopWarpCondition } from "@spaceship-idle/shared/src/game/GameState";
-import { showSuccess } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
+import { setFlag } from "@project/shared/src/utils/Helper";
+import { GameStateFlags, GameStateUpdated, StopWarpCondition } from "../game/GameState";
+import { showSuccess } from "../game/logic/AlertLogic";
 import {
    canClaimConquestReward,
    canExploreAnyPlanet,
@@ -9,13 +10,12 @@ import {
    getCurrentFriendship,
    getGalaxyLocations,
    getMaxFriendship,
-} from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { getStat, resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { setFlag } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "../game/logic/GalaxyLogic";
+import { getStat, resourceOf } from "../game/logic/ResourceLogic";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { TextureComp } from "./components/TextureComp";
 import { FriendshipSlotTooltip } from "./FriendshipSlotTooltip";

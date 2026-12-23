@@ -1,5 +1,5 @@
 {
-   "name": "@spaceship-idle/electron",
+   "name": "@project/electron",
    "version": "1.0.0",
    "description": "Spaceship Idle is an idle/incremental game",
    "productName": "SpaceshipIdle",

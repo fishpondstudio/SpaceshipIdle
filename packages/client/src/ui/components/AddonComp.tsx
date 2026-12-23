@@ -1,22 +1,17 @@
 import { Badge } from "@mantine/core";
-import { AbilityRangeLabel, AbilityRangeTexture } from "@spaceship-idle/shared/src/game/definitions/Ability";
-import { AddonCraftInfo, AddonCraftRecipe } from "@spaceship-idle/shared/src/game/definitions/AddonCraftRecipe";
-import {
-   type Addon,
-   AddonRequirementLabel,
-   Addons,
-   getAddonEffect,
-} from "@spaceship-idle/shared/src/game/definitions/Addons";
-import { ShipClass } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { canCraftAddon, craftAddon } from "@spaceship-idle/shared/src/game/logic/AddonLogic";
-import { showSuccess } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import { formatNumber, mapOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatNumber, mapOf } from "@project/shared/src/utils/Helper";
 import { memo } from "react";
 import { Fragment } from "react/jsx-runtime";
+import { AbilityRangeLabel, AbilityRangeTexture } from "../../game/definitions/Ability";
+import { AddonCraftInfo, AddonCraftRecipe } from "../../game/definitions/AddonCraftRecipe";
+import { type Addon, AddonRequirementLabel, Addons, getAddonEffect } from "../../game/definitions/Addons";
+import { ShipClass } from "../../game/definitions/ShipClass";
+import { GameStateUpdated } from "../../game/GameState";
+import { canCraftAddon, craftAddon } from "../../game/logic/AddonLogic";
+import { showSuccess } from "../../game/logic/AlertLogic";
 import { G } from "../../utils/Global";
 import { refreshOnTypedEvent } from "../../utils/Hook";
+import { L, t } from "../../utils/i18n";
 import { playError, playUpgrade } from "../Sound";
 import { FloatingTip } from "./FloatingTip";
 import { html } from "./RenderHTMLComp";

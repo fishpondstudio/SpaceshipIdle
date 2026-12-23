@@ -1,16 +1,9 @@
 {
-   "name": "@spaceship-idle/shared",
+   "name": "@project/shared",
    "version": "1.0.0",
    "description": "",
    "type": "module",
-   "scripts": {
-      "test": "vitest",
-      "ci": "vitest run"
-   },
    "keywords": [],
    "author": "",
-   "license": "ISC",
-   "devDependencies": {
-      "vitest": "4.1.10"
-   }
+   "license": "ISC"
 }

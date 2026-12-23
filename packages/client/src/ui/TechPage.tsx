@@ -1,23 +1,18 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { ShipClass } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import type { Tech } from "@spaceship-idle/shared/src/game/definitions/TechDefinitions";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { showInfo } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import { getBuildingName } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { getTotalElementLevels } from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { canSpendResource, trySpendResource } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import {
-   checkTechPrerequisites,
-   getShipClass,
-   getTechName,
-   techColumnToShipClass,
-} from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { formatNumber, mapOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatNumber, mapOf } from "@project/shared/src/utils/Helper";
+import { Config } from "../game/Config";
+import { ShipClass } from "../game/definitions/ShipClass";
+import type { Tech } from "../game/definitions/TechDefinitions";
+import { GameStateUpdated } from "../game/GameState";
+import { showInfo } from "../game/logic/AlertLogic";
+import { getBuildingName } from "../game/logic/BuildingLogic";
+import { getTotalElementLevels } from "../game/logic/QuantumElementLogic";
+import { canSpendResource, trySpendResource } from "../game/logic/ResourceLogic";
+import { checkTechPrerequisites, getShipClass, getTechName, techColumnToShipClass } from "../game/logic/TechLogic";
 import { ShipScene } from "../scenes/ShipScene";
 import { TechTreeScene } from "../scenes/TechTreeScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";

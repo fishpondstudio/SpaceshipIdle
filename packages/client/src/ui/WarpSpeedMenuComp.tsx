@@ -1,17 +1,12 @@
 import { Menu } from "@mantine/core";
-import { WarpElementId } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import {
-   type GameState,
-   GameStateFlags,
-   GameStateUpdated,
-   StopWarpCondition,
-} from "@spaceship-idle/shared/src/game/GameState";
-import { getMaxTimeWarp, resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { cls, formatNumber, range, setFlag } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { cls, formatNumber, range, setFlag } from "@project/shared/src/utils/Helper";
 import { memo, useCallback } from "react";
+import { WarpElementId } from "../game/definitions/Constant";
+import { type GameState, GameStateFlags, GameStateUpdated, StopWarpCondition } from "../game/GameState";
+import { getMaxTimeWarp, resourceOf } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { TextureComp } from "./components/TextureComp";

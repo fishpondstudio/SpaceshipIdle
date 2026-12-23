@@ -1,6 +1,6 @@
-import { type Planet, PlanetType, type StarSystem } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
 import { BitmapText, Container, Sprite } from "pixi.js";
 import { Fonts } from "../assets";
+import { type Planet, PlanetType, type StarSystem } from "../game/definitions/Galaxy";
 import { G } from "../utils/Global";
 
 export class GalaxyEntityVisual extends Container {

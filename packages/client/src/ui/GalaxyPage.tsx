@@ -1,4 +1,4 @@
-import { PlanetType } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
+import { PlanetType } from "../game/definitions/Galaxy";
 import { G } from "../utils/Global";
 import { GalaxyMePage } from "./GalaxyMePage";
 import { PlanetPage } from "./PlanetPage";

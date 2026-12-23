@@ -1,12 +1,12 @@
-import { DiscordUrl, SteamUrl } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { GameOptionFlag } from "@spaceship-idle/shared/src/game/GameOption";
-import { hasFlag } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { hasFlag } from "@project/shared/src/utils/Helper";
 import { memo } from "react";
-import Discord from "../../src/assets/images/Discord.svg";
-import Steam from "../../src/assets/images/Steam.svg";
+import Discord from "../assets/images/Discord.svg";
+import Steam from "../assets/images/Steam.svg";
+import { DiscordUrl, SteamUrl } from "../game/definitions/Constant";
+import { GameOptionFlag } from "../game/GameOption";
 import { openUrl } from "../rpc/SteamClient";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 
 export function TopRightPanel(): React.ReactNode {

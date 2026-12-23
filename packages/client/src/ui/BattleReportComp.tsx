@@ -1,9 +1,9 @@
 import { useDisclosure } from "@mantine/hooks";
-import { DamageTypeLabel } from "@spaceship-idle/shared/src/game/definitions/BuildingProps";
-import { getBuildingName } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { formatNumber, formatPercent, mapOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatNumber, formatPercent, mapOf } from "@project/shared/src/utils/Helper";
+import { DamageTypeLabel } from "../game/definitions/BuildingProps";
+import { getBuildingName } from "../game/logic/BuildingLogic";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 
 export function BattleReportComp(): React.ReactNode {

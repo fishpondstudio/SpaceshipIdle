@@ -1,14 +1,14 @@
 import { Progress } from "@mantine/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
+import { formatNumber, formatPercent } from "@project/shared/src/utils/Helper";
+import { Config } from "../../game/Config";
 import {
    damageAfterArmor,
    damageAfterDeflection,
    damageAfterShield,
    evasionChance,
-} from "@spaceship-idle/shared/src/game/logic/BattleLogic";
-import { formatNumber, formatPercent } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "../../game/logic/BattleLogic";
 import { G } from "../../utils/Global";
+import { L, t } from "../../utils/i18n";
 import type { ITileWithGameState } from "../ITileWithGameState";
 import { FloatingTip } from "./FloatingTip";
 import { StatComp } from "./StatComp";

@@ -1,9 +1,9 @@
 import { LINE_SCALE_MODE, SmoothGraphics } from "@pixi/graphics-smooth";
-import { PlanetType } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { AABB } from "@spaceship-idle/shared/src/utils/AABB";
-import { drawDashedLine, SECOND } from "@spaceship-idle/shared/src/utils/Helper";
-import type { IHaveXY } from "@spaceship-idle/shared/src/utils/Vector2";
+import { AABB } from "@project/shared/src/utils/AABB";
+import { drawDashedLine, SECOND } from "@project/shared/src/utils/Helper";
+import type { IHaveXY } from "@project/shared/src/utils/Vector2";
 import { type ColorSource, Container, type FederatedPointerEvent, LINE_CAP, Sprite } from "pixi.js";
+import { PlanetType } from "../game/definitions/Galaxy";
 import { GalaxyPage } from "../ui/GalaxyPage";
 import { hideSidebar, setSidebar } from "../ui/Sidebar";
 import { playClick } from "../ui/Sound";

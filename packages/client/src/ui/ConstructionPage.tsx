@@ -1,17 +1,4 @@
 import { Badge, SegmentedControl, TextInput } from "@mantine/core";
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import type { Building } from "@spaceship-idle/shared/src/game/definitions/Buildings";
-import { type BuildingType, BuildingTypeLabel } from "@spaceship-idle/shared/src/game/definitions/BuildingType";
-import { GameOptionFlag, GameOptionUpdated } from "@spaceship-idle/shared/src/game/GameOption";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { makeTile } from "@spaceship-idle/shared/src/game/ITileData";
-import {
-   getBuildingCost,
-   getBuildingName,
-   getUnlockedBuildings,
-} from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { canSpendResources, trySpendResources } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { isTileConnected, isWithinShipExtent } from "@spaceship-idle/shared/src/game/logic/ShipLogic";
 import {
    clearFlag,
    cls,
@@ -20,12 +7,21 @@ import {
    hasFlag,
    mapSafeAdd,
    setFlag,
-} from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "@project/shared/src/utils/Helper";
 import type React from "react";
 import { memo, type ReactNode, useCallback, useMemo, useState } from "react";
+import { Config } from "../game/Config";
+import type { Building } from "../game/definitions/Buildings";
+import { type BuildingType, BuildingTypeLabel } from "../game/definitions/BuildingType";
+import { GameOptionFlag, GameOptionUpdated } from "../game/GameOption";
+import { GameStateUpdated } from "../game/GameState";
+import { makeTile } from "../game/ITileData";
+import { getBuildingCost, getBuildingName, getUnlockedBuildings } from "../game/logic/BuildingLogic";
+import { canSpendResources, trySpendResources } from "../game/logic/ResourceLogic";
+import { isTileConnected, isWithinShipExtent } from "../game/logic/ShipLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { BuildingInfoComp } from "./components/BuildingInfoComp";
 import { FloatingTip } from "./components/FloatingTip";
 import { ResourceListComp } from "./components/ResourceListComp";

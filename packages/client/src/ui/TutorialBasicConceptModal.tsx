@@ -1,7 +1,7 @@
 import { TextInput } from "@mantine/core";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { GameStateUpdated } from "../game/GameState";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { RenderHTML } from "./components/RenderHTMLComp";
 

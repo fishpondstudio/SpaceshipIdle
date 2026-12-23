@@ -1,5 +1,5 @@
-import { StatusEffectType } from "@spaceship-idle/shared/src/game/definitions/StatusEffect";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { L, t } from "../utils/i18n";
+import { StatusEffectType } from "./definitions/StatusEffect";
 
 export const StatusEffectTypeLabel: Record<StatusEffectType, string> = {
    [StatusEffectType.Mechanical]: t(L.Mechanical),

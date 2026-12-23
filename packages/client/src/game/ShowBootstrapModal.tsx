@@ -1,8 +1,8 @@
-import type { SaveGame } from "@spaceship-idle/shared/src/game/GameState";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
 import { ChooseElementModal } from "../ui/ChooseElementModal";
 import { NewPlayerModal } from "../ui/NewPlayerModal";
+import { L, t } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
+import type { SaveGame } from "./GameState";
 
 export function showBootstrapModal(save: SaveGame, isNewPlayer: boolean): void {
    if (isNewPlayer) {

@@ -1,9 +1,9 @@
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { addResource, getMaxTimeWarp, resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { clamp, formatHMS, formatNumber, getElementCenter, SECOND } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { clamp, formatHMS, formatNumber, getElementCenter, SECOND } from "@project/shared/src/utils/Helper";
+import { GameStateUpdated } from "../game/GameState";
+import { addResource, getMaxTimeWarp, resourceOf } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { hideModal } from "../utils/ToggleModal";
 import { FloatingTip } from "./components/FloatingTip";
 import { playBling, playClick } from "./Sound";

@@ -1,7 +1,7 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import type { Building } from "@spaceship-idle/shared/src/game/definitions/Buildings";
-import { getTechForBuilding } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { forEach } from "@spaceship-idle/shared/src/utils/Helper";
+import { forEach } from "@project/shared/src/utils/Helper";
+import { Config } from "./game/Config";
+import type { Building } from "./game/definitions/Buildings";
+import { getTechForBuilding } from "./game/logic/TechLogic";
 import { G } from "./utils/Global";
 
 export function checkBuildingTextures(): void {

@@ -1,12 +1,12 @@
-import { ClientTickInterval } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { BattleType } from "@spaceship-idle/shared/src/game/logic/BattleType";
-import { MINUTE } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { MINUTE } from "@project/shared/src/utils/Helper";
+import { ClientTickInterval } from "./game/definitions/Constant";
+import { BattleType } from "./game/logic/BattleType";
 import { ChooseElementModal } from "./ui/ChooseElementModal";
 import { isLoading } from "./ui/components/LoadingComp";
 import { OfflineTimeModal } from "./ui/OfflineTimeModal";
 import { tickActions } from "./utils/actions/Actions";
 import { G } from "./utils/Global";
+import { L, t } from "./utils/i18n";
 import { hasModalOpen } from "./utils/ModalManager";
 import { showModal } from "./utils/ToggleModal";
 

@@ -1,4 +1,4 @@
-import { TypedEvent } from "@spaceship-idle/shared/src/utils/TypedEvent";
+import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 
 export const ToggleModal = new TypedEvent<IModalProps | null>();
 

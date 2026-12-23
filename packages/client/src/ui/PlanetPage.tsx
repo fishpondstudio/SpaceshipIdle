@@ -1,5 +1,5 @@
-import { type Planet, PlanetType } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { type Planet, PlanetType } from "../game/definitions/Galaxy";
+import { L, t } from "../utils/i18n";
 import { GalaxyFriendshipComp } from "./components/GalaxyFriendshipComp";
 import { GalaxyWarComp } from "./components/GalaxyWarComp";
 import { RenderHTML } from "./components/RenderHTMLComp";

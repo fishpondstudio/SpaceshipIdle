@@ -1,8 +1,8 @@
-import { OnAlert } from "@spaceship-idle/shared/src/game/logic/AlertLogic";
-import { formatHMS, SECOND } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatHMS, SECOND } from "@project/shared/src/utils/Helper";
+import { OnAlert } from "../game/logic/AlertLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { SidebarComp } from "./components/SidebarComp";

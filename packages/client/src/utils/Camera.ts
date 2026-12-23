@@ -1,5 +1,5 @@
-import { clamp, lerp, sizeOf, type ValueOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { type IHaveXY, lerpVector2, v2 } from "@spaceship-idle/shared/src/utils/Vector2";
+import { clamp, lerp, sizeOf, type ValueOf } from "@project/shared/src/utils/Helper";
+import { type IHaveXY, lerpVector2, v2 } from "@project/shared/src/utils/Vector2";
 import type { Application, FederatedPointerEvent, IDestroyOptions } from "pixi.js";
 import { Container, Rectangle } from "pixi.js";
 import type { SceneLifecycle } from "./SceneLifecycle";

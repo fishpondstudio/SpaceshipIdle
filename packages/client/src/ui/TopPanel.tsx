@@ -1,7 +1,7 @@
-import { GameOptionUpdated } from "@spaceship-idle/shared/src/game/GameOption";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import { BattleType } from "@spaceship-idle/shared/src/game/logic/BattleType";
-import { Side } from "@spaceship-idle/shared/src/game/logic/Side";
+import { GameOptionUpdated } from "../game/GameOption";
+import { GameStateUpdated } from "../game/GameState";
+import { BattleType } from "../game/logic/BattleType";
+import { Side } from "../game/logic/Side";
 import { ElementsScene } from "../scenes/ElementsScene";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { TechTreeScene } from "../scenes/TechTreeScene";

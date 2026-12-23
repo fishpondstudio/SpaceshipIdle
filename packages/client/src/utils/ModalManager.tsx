@@ -1,6 +1,6 @@
 import { CloseButton, Overlay, ScrollArea, Transition } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { cls } from "@spaceship-idle/shared/src/utils/Helper";
+import { cls } from "@project/shared/src/utils/Helper";
 import { useState } from "react";
 import { useTypedEvent } from "./Hook";
 import { type IModalProps, ToggleModal } from "./ToggleModal";

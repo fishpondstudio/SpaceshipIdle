@@ -1,10 +1,10 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { BuildingTypeLabel } from "@spaceship-idle/shared/src/game/definitions/BuildingType";
-import { GameOptionUpdated } from "@spaceship-idle/shared/src/game/GameOption";
-import { getBuildingName } from "@spaceship-idle/shared/src/game/logic/BuildingLogic";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
 import type React from "react";
+import { Config } from "../game/Config";
+import { BuildingTypeLabel } from "../game/definitions/BuildingType";
+import { GameOptionUpdated } from "../game/GameOption";
+import { getBuildingName } from "../game/logic/BuildingLogic";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { AttackComp } from "./components/AttackComp";
 import { DefenseComp } from "./components/DefenseComp";
 import { FloatingTip } from "./components/FloatingTip";

@@ -1,4 +1,4 @@
-import { rpcClient } from "@spaceship-idle/shared/src/thirdparty/TRPCClient";
+import { rpcClient } from "@project/shared/src/thirdparty/TRPCClient";
 import type { IPCService } from "../../../electron/src/IPCService";
 
 export function isSteam(): boolean {

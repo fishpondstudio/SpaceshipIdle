@@ -1,5 +1,5 @@
-import type { GameState } from "@spaceship-idle/shared/src/game/GameState";
-import type { Tile } from "@spaceship-idle/shared/src/utils/Helper";
+import type { Tile } from "@project/shared/src/utils/Helper";
+import type { GameState } from "../game/GameState";
 
 export interface ITileWithGameState {
    tile: Tile;

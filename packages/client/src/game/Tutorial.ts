@@ -1,22 +1,22 @@
+import { clamp, hasFlag, mReduceOf, numberToRoman } from "@project/shared/src/utils/Helper";
+import TutorialCopy from "../assets/videos/TutorialCopy.mp4?url";
+import TutorialMove from "../assets/videos/TutorialMove.mp4?url";
+import TutorialMultiselect from "../assets/videos/TutorialMultiselect.mp4?url";
+import TutorialRecycle from "../assets/videos/TutorialRecycle.mp4?url";
+import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import {
    CatalystTabElementId,
    ElementTabElementId,
    GalaxyTabElementId,
    ResearchTabElementId,
    WarpElementId,
-} from "@spaceship-idle/shared/src/game/definitions/Constant";
-import { PlanetFlags, PlanetType } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { type GameState, GameStateFlags } from "@spaceship-idle/shared/src/game/GameState";
-import { getStat, resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import type { Runtime } from "@spaceship-idle/shared/src/game/logic/Runtime";
-import type { VideoTutorial } from "@spaceship-idle/shared/src/game/logic/VideoTutorials";
-import { clamp, hasFlag, mReduceOf, numberToRoman } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import TutorialCopy from "../assets/videos/TutorialCopy.mp4?url";
-import TutorialMove from "../assets/videos/TutorialMove.mp4?url";
-import TutorialMultiselect from "../assets/videos/TutorialMultiselect.mp4?url";
-import TutorialRecycle from "../assets/videos/TutorialRecycle.mp4?url";
-import { G } from "../utils/Global";
+} from "./definitions/Constant";
+import { PlanetFlags, PlanetType } from "./definitions/Galaxy";
+import { type GameState, GameStateFlags } from "./GameState";
+import { getStat, resourceOf } from "./logic/ResourceLogic";
+import type { Runtime } from "./logic/Runtime";
+import type { VideoTutorial } from "./logic/VideoTutorials";
 
 export interface ITutorial {
    name: () => string;

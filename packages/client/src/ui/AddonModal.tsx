@@ -1,4 +1,4 @@
-import type { Addon } from "@spaceship-idle/shared/src/game/definitions/Addons";
+import type { Addon } from "../game/definitions/Addons";
 import { AddonComp } from "./components/AddonComp";
 
 export function AddonModal({ addon }: { addon: Addon }): React.ReactNode {

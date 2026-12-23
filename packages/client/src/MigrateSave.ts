@@ -1,13 +1,13 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { Augments } from "@spaceship-idle/shared/src/game/definitions/Augments";
-import { Directives } from "@spaceship-idle/shared/src/game/definitions/Directives";
-import { FriendshipBonus } from "@spaceship-idle/shared/src/game/definitions/FriendshipBonus";
-import { StarSystemFlags } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { DefaultShortcuts, GameOption } from "@spaceship-idle/shared/src/game/GameOption";
-import { GameData, GameState, type SaveGame } from "@spaceship-idle/shared/src/game/GameState";
-import { getShipClassByIndex } from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { migrateShipForServer } from "@spaceship-idle/shared/src/game/logic/MigrateShip";
-import { randOne, sizeOf } from "@spaceship-idle/shared/src/utils/Helper";
+import { randOne, sizeOf } from "@project/shared/src/utils/Helper";
+import { Config } from "./game/Config";
+import { Augments } from "./game/definitions/Augments";
+import { Directives } from "./game/definitions/Directives";
+import { FriendshipBonus } from "./game/definitions/FriendshipBonus";
+import { StarSystemFlags } from "./game/definitions/Galaxy";
+import { DefaultShortcuts, GameOption } from "./game/GameOption";
+import { GameData, GameState, type SaveGame } from "./game/GameState";
+import { getShipClassByIndex } from "./game/logic/GalaxyLogic";
+import { migrateShipForServer } from "./game/logic/MigrateShip";
 
 export function migrateSave(save: SaveGame): void {
    if ("elementChoices" in save.options) {

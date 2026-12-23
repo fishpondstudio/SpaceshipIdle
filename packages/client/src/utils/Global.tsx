@@ -1,11 +1,11 @@
-import type { SaveGame } from "@spaceship-idle/shared/src/game/GameState";
-import { Languages } from "@spaceship-idle/shared/src/game/Languages";
-import type { Runtime } from "@spaceship-idle/shared/src/game/logic/Runtime";
-import type { ValueOf } from "@spaceship-idle/shared/src/utils/Helper";
-import { L } from "@spaceship-idle/shared/src/utils/i18n";
-import { TypedEvent } from "@spaceship-idle/shared/src/utils/TypedEvent";
+import type { ValueOf } from "@project/shared/src/utils/Helper";
+import { TypedEvent } from "@project/shared/src/utils/TypedEvent";
 import type { Application, Texture } from "pixi.js";
+import type { SaveGame } from "../game/GameState";
+import { Languages } from "../game/Languages";
+import type { Runtime } from "../game/logic/Runtime";
 import type { Starfield } from "../scenes/Starfield";
+import { L } from "./i18n";
 import type { SceneManager } from "./SceneManager";
 
 export const ShipMode = {

@@ -1,9 +1,9 @@
-import type { GameState, SaveGame } from "@spaceship-idle/shared/src/game/GameState";
-import { resourceOf } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { jsonDecode, jsonEncode } from "@spaceship-idle/shared/src/utils/Serialization";
+import { jsonDecode, jsonEncode } from "@project/shared/src/utils/Serialization";
 import { compressToUint8Array, decompressFromUint8Array } from "lz-string";
 import { idbDel, idbGet, idbSet } from "../utils/BrowserStorage";
 import { isSteam, SteamClient } from "../utils/Steam";
+import type { GameState, SaveGame } from "./GameState";
+import { resourceOf } from "./logic/ResourceLogic";
 
 const SAVE_KEY = "SpaceshipIdle2";
 

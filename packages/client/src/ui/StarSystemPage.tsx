@@ -1,27 +1,21 @@
-import { DefaultElementChoices, ExploreCostPerLightYear } from "@spaceship-idle/shared/src/game/definitions/Constant";
-import {
-   PlanetFlags,
-   PlanetType,
-   PlanetTypeLabel,
-   type StarSystem,
-   StarSystemFlags,
-} from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { ShipClass } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
+import { formatNumber, getElementCenter, hasFlag, setFlag, shuffle } from "@project/shared/src/utils/Helper";
+import { DefaultElementChoices, ExploreCostPerLightYear } from "../game/definitions/Constant";
+import { PlanetFlags, PlanetType, PlanetTypeLabel, type StarSystem, StarSystemFlags } from "../game/definitions/Galaxy";
+import { ShipClass } from "../game/definitions/ShipClass";
+import { GameStateUpdated } from "../game/GameState";
 import {
    getConquestRewardBattleScore,
    getExploreCost,
    getPlanetStatusLabel,
    getShipClassByIndex,
-} from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import { getElementsInShipClass, quantumToXP } from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { addResource, canSpendResource, trySpendResource } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { getMaxQuantumForShipClass } from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { formatNumber, getElementCenter, hasFlag, setFlag, shuffle } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "../game/logic/GalaxyLogic";
+import { getElementsInShipClass, quantumToXP } from "../game/logic/QuantumElementLogic";
+import { addResource, canSpendResource, trySpendResource } from "../game/logic/ResourceLogic";
+import { getMaxQuantumForShipClass } from "../game/logic/TechLogic";
 import { GalaxyScene } from "../scenes/GalaxyScene";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { showModal } from "../utils/ToggleModal";
 import { ChooseElementModal } from "./ChooseElementModal";
 import { FloatingTip } from "./components/FloatingTip";

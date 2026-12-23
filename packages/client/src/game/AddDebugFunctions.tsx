@@ -1,28 +1,5 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
-import { Addons } from "@spaceship-idle/shared/src/game/definitions/Addons";
-import { type Blueprint, Blueprints } from "@spaceship-idle/shared/src/game/definitions/Blueprints";
-import { PlanetType } from "@spaceship-idle/shared/src/game/definitions/Galaxy";
-import { type ShipClass, ShipClassList } from "@spaceship-idle/shared/src/game/definitions/ShipClass";
-import { GameState } from "@spaceship-idle/shared/src/game/GameState";
-import { addAddon } from "@spaceship-idle/shared/src/game/logic/AddonLogic";
-import { calcShipScore } from "@spaceship-idle/shared/src/game/logic/BattleLogic";
-import { BattleStatus } from "@spaceship-idle/shared/src/game/logic/BattleStatus";
-import { generateGalaxy } from "@spaceship-idle/shared/src/game/logic/GalaxyLogic";
-import {
-   getElementsInShipClass,
-   getUsedQuantum,
-   quantumToXP,
-} from "@spaceship-idle/shared/src/game/logic/QuantumElementLogic";
-import { addStat, calcSpaceshipXP, getStat } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { getShipBlueprint } from "@spaceship-idle/shared/src/game/logic/ShipLogic";
-import {
-   getBuildingsWithinShipClass,
-   getShipClass,
-   getTechWithinShipClass,
-} from "@spaceship-idle/shared/src/game/logic/TechLogic";
-import { forEach, randOne } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
-import { jsonEncode } from "@spaceship-idle/shared/src/utils/Serialization";
+import { forEach, randOne } from "@project/shared/src/utils/Helper";
+import { jsonEncode } from "@project/shared/src/utils/Serialization";
 import { ShipScene } from "../scenes/ShipScene";
 import { BalancingModal } from "../ui/BalancingModal";
 import { NewPlayerModal } from "../ui/NewPlayerModal";
@@ -31,8 +8,23 @@ import { PreBattleModal } from "../ui/PreBattleModal";
 import { PrestigeModal } from "../ui/PrestigeModal";
 import { PrestigeReason } from "../ui/PrestigeReason";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 import { hideModal, showModal } from "../utils/ToggleModal";
+import { Config } from "./Config";
+import { Addons } from "./definitions/Addons";
+import { type Blueprint, Blueprints } from "./definitions/Blueprints";
+import { PlanetType } from "./definitions/Galaxy";
+import { type ShipClass, ShipClassList } from "./definitions/ShipClass";
+import { GameState } from "./GameState";
 import { loadGameStateFromFile, loadSaveGameFromFile, resetGame, saveGame } from "./LoadSave";
+import { addAddon } from "./logic/AddonLogic";
+import { calcShipScore } from "./logic/BattleLogic";
+import { BattleStatus } from "./logic/BattleStatus";
+import { generateGalaxy } from "./logic/GalaxyLogic";
+import { getElementsInShipClass, getUsedQuantum, quantumToXP } from "./logic/QuantumElementLogic";
+import { addStat, calcSpaceshipXP, getStat } from "./logic/ResourceLogic";
+import { getShipBlueprint } from "./logic/ShipLogic";
+import { getBuildingsWithinShipClass, getShipClass, getTechWithinShipClass } from "./logic/TechLogic";
 
 export function addDebugFunctions(): void {
    if (!import.meta.env.DEV) return;

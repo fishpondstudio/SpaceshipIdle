@@ -1,6 +1,6 @@
-import type { ElementSymbol } from "@spaceship-idle/shared/src/game/PeriodicTable";
-import { AABB, type IAABB } from "@spaceship-idle/shared/src/utils/AABB";
+import { AABB, type IAABB } from "@project/shared/src/utils/AABB";
 import type { ColorSource, FederatedPointerEvent } from "pixi.js";
+import type { ElementSymbol } from "../game/PeriodicTable";
 import { type ISceneContext, Scene } from "../utils/SceneManager";
 import { ElementCard } from "./ElementCard";
 

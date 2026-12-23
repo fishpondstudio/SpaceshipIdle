@@ -1,17 +1,17 @@
-import { Config } from "@spaceship-idle/shared/src/game/Config";
+import { Config } from "../../game/Config";
 import {
    AbilityRangeLabel,
    AbilityRangeTexture,
    AbilityTargetLabel,
    AbilityTiming,
    AbilityTimingLabel,
-} from "@spaceship-idle/shared/src/game/definitions/Ability";
-import { AbilityRange } from "@spaceship-idle/shared/src/game/definitions/AbilityRange";
-import type { Building } from "@spaceship-idle/shared/src/game/definitions/Buildings";
-import { StatusEffects } from "@spaceship-idle/shared/src/game/definitions/StatusEffect";
-import { DefaultMultipliers } from "@spaceship-idle/shared/src/game/logic/IMultiplier";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+} from "../../game/definitions/Ability";
+import { AbilityRange } from "../../game/definitions/AbilityRange";
+import type { Building } from "../../game/definitions/Buildings";
+import { StatusEffects } from "../../game/definitions/StatusEffect";
+import { DefaultMultipliers } from "../../game/logic/IMultiplier";
 import { StatusEffectTypeIcon, StatusEffectTypeLabel } from "../../game/StatusEffectType";
+import { L, t } from "../../utils/i18n";
 import { FloatingTip } from "./FloatingTip";
 import { TextureComp } from "./TextureComp";
 

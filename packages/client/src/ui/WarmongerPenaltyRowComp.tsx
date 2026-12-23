@@ -1,8 +1,8 @@
-import { getWarmongerPenalty } from "@spaceship-idle/shared/src/game/logic/PeaceTreatyLogic";
-import { getStat } from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { formatHMS, SECOND } from "@spaceship-idle/shared/src/utils/Helper";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
+import { formatHMS, SECOND } from "@project/shared/src/utils/Helper";
+import { getWarmongerPenalty } from "../game/logic/PeaceTreatyLogic";
+import { getStat } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
+import { L, t } from "../utils/i18n";
 
 export function WarmongerPenaltyRowComp(): React.ReactNode {
    const warmongerPenalty = getWarmongerPenalty(G.save.state);

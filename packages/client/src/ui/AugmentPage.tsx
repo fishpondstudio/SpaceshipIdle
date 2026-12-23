@@ -1,15 +1,10 @@
-import { Augments, getAugments } from "@spaceship-idle/shared/src/game/definitions/Augments";
-import { GameStateUpdated } from "@spaceship-idle/shared/src/game/GameState";
-import {
-   canSpendResource,
-   refundResource,
-   resourceOf,
-   trySpendResource,
-} from "@spaceship-idle/shared/src/game/logic/ResourceLogic";
-import { L, t } from "@spaceship-idle/shared/src/utils/i18n";
 import type React from "react";
+import { Augments, getAugments } from "../game/definitions/Augments";
+import { GameStateUpdated } from "../game/GameState";
+import { canSpendResource, refundResource, resourceOf, trySpendResource } from "../game/logic/ResourceLogic";
 import { G } from "../utils/Global";
 import { refreshOnTypedEvent } from "../utils/Hook";
+import { L, t } from "../utils/i18n";
 import { FloatingTip } from "./components/FloatingTip";
 import { html } from "./components/RenderHTMLComp";
 import { ResourceListComp } from "./components/ResourceListComp";

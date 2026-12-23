@@ -1,9 +1,9 @@
-import type { GameState } from "@spaceship-idle/shared/src/game/GameState";
-import { GridSize, tileToPos } from "@spaceship-idle/shared/src/game/Grid";
-import { calculateAABB, flipHorizontalCopy } from "@spaceship-idle/shared/src/game/logic/ShipLogic";
-import { Side } from "@spaceship-idle/shared/src/game/logic/Side";
-import { createTile, tileToPoint } from "@spaceship-idle/shared/src/utils/Helper";
+import { createTile, tileToPoint } from "@project/shared/src/utils/Helper";
 import { Container, Sprite } from "pixi.js";
+import type { GameState } from "../game/GameState";
+import { GridSize, tileToPos } from "../game/Grid";
+import { calculateAABB, flipHorizontalCopy } from "../game/logic/ShipLogic";
+import { Side } from "../game/logic/Side";
 import { G } from "../utils/Global";
 import { TileVisual, TileVisualFlag } from "./TileVisual";
 
