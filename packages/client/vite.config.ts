@@ -1,6 +1,6 @@
 import { AssetPack } from "@assetpack/core";
 import { pixiPipes } from "@assetpack/core/pixi";
-import react from "@vitejs/plugin-react-swc";
+import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin, type ResolvedConfig } from "vite";
 
 // https://vite.dev/config/
@@ -8,6 +8,14 @@ export default defineConfig(({ command }) => {
    return {
       base: "",
       plugins: [react(), assetpackPlugin()],
+      build: {
+         target: "es2020",
+         rolldownOptions: {
+            output: {
+               keepNames: true,
+            },
+         },
+      },
    };
 });
 function assetpackPlugin(): Plugin {

@@ -1,4 +1,4 @@
-import { createTheme, MantineProvider, Portal, Tooltip } from "@mantine/core";
+import { createTheme, MantineProvider, Portal, SegmentedControl, Tooltip } from "@mantine/core";
 import "@mantine/core/styles.css";
 import { Notifications } from "@mantine/notifications";
 import "@mantine/notifications/styles.css";
@@ -33,6 +33,10 @@ const spaceColors = [
 const theme = createTheme({
    fontFamily: "SpaceshipIdle, sans-serif",
    fontFamilyMonospace: "SpaceshipIdleMono, monospace",
+   // The game font only has normal and bold: Mantine's default medium (600) would be rendered as bold
+   fontWeights: {
+      medium: "500",
+   },
    lineHeights: {
       xs: "1.1",
       sm: "1.25",
@@ -41,6 +45,7 @@ const theme = createTheme({
       xl: "2",
    },
    primaryColor: "space",
+   defaultRadius: "sm",
    colors: {
       space: spaceColors,
       dark: [
@@ -60,6 +65,12 @@ const theme = createTheme({
       Portal: Portal.extend({
          defaultProps: {
             reuseTargetNode: true,
+         },
+      }),
+      SegmentedControl: SegmentedControl.extend({
+         styles: {
+            // Mantine subtracts the padding from the radius, which leaves square corners with the "sm" radius
+            indicator: { borderRadius: "var(--sc-radius, var(--mantine-radius-default))" },
          },
       }),
       Tooltip: Tooltip.extend({

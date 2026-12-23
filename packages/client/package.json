@@ -11,9 +11,9 @@
    "dependencies": {
       "@floating-ui/core": "^1.7.1",
       "@floating-ui/react": "^0.27.8",
-      "@mantine/core": "^8.2.7",
-      "@mantine/hooks": "^8.2.7",
-      "@mantine/notifications": "^8.2.7",
+      "@mantine/core": "9.5.2",
+      "@mantine/hooks": "9.5.2",
+      "@mantine/notifications": "9.5.2",
       "@pixi/devtools": "^2.0.1",
       "@pixi/graphics-smooth": "^1.1.1",
       "@pixi/sound": "^5.2.3",
@@ -23,18 +23,18 @@
       "lz-string": "^1.5.0",
       "pixi-filters": "^5.3.0",
       "pixi.js": "^7.4.3",
-      "react": "^19.2.0",
-      "react-dom": "^19.2.0"
+      "react": "19.2.5",
+      "react-dom": "19.2.5"
    },
    "devDependencies": {
-      "@assetpack/core": "^1.5.3",
+      "@assetpack/core": "1.7.0",
       "@types/node": "^22.10.2",
-      "@types/react": "^19.1.0",
-      "@types/react-dom": "^19.1.0",
-      "@vitejs/plugin-react-swc": "^3.11.0",
+      "@types/react": "19.2.9",
+      "@types/react-dom": "19.2.3",
+      "@vitejs/plugin-react": "6.1.1",
       "postcss": "^8.4.49",
       "postcss-preset-mantine": "^1.17.0",
       "postcss-simple-vars": "^7.0.1",
-      "vite": "^7.1.6"
+      "vite": "8.3.0"
    }
 }

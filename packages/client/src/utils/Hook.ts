@@ -9,7 +9,7 @@ export function makeObservableHook<T, K>(event: TypedEvent<T>, getter: (param: K
          return () => {
             event.off(update);
          };
-      }, [event]);
+      }, []);
       return getter(param);
    };
 }

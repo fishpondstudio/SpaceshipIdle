@@ -78,7 +78,7 @@ export const FloatingTip = factory<
          style?: React.CSSProperties;
       };
    }>
->(({ label, children, disabled, w, style, position = "bottom" }, ref) => {
+>(({ label, children, disabled, w, style, position = "bottom", ref }) => {
    const { handleMouseMove, x, y, opened, boundaryRef, floating, setOpened } = useFloatingTooltip({ position });
 
    if (!isElement(children)) {
