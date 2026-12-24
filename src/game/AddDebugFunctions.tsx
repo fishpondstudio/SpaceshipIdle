@@ -1,0 +1,195 @@
+import { ShipScene } from "../scenes/ShipScene";
+import { BalancingModal } from "../ui/BalancingModal";
+import { showPanel } from "../ui/common/ShowPanel";
+import { NewPlayerModal } from "../ui/NewPlayerModal";
+import { PeaceTreatyModal } from "../ui/PeaceTreatyModal";
+import { PreBattleModal } from "../ui/PreBattleModal";
+import { PrestigeModal } from "../ui/PrestigeModal";
+import { PrestigeReason } from "../ui/PrestigeReason";
+import { G } from "../utils/Global";
+import { forEach, randOne } from "../utils/Helper";
+import { hideModal } from "../utils/ModalManager";
+import { jsonEncode } from "../utils/Serialization";
+import { Config } from "./Config";
+import { Addons } from "./definitions/Addons";
+import { type Blueprint, Blueprints } from "./definitions/Blueprints";
+import { PlanetType } from "./definitions/Galaxy";
+import { type ShipClass, ShipClassList } from "./definitions/ShipClass";
+import { GameState } from "./GameState";
+import { importSave, loadGameStateFromFile, pickSave, resetGame, saveGame } from "./LoadSave";
+import { addAddon } from "./logic/AddonLogic";
+import { calcShipScore } from "./logic/BattleLogic";
+import { BattleStatus } from "./logic/BattleStatus";
+import { generateGalaxy } from "./logic/GalaxyLogic";
+import { getElementsInShipClass, getUsedQuantum, quantumToXP } from "./logic/QuantumElementLogic";
+import { addStat, calcSpaceshipXP, getStat } from "./logic/ResourceLogic";
+import { getShipBlueprint } from "./logic/ShipLogic";
+import { getBuildingsWithinShipClass, getShipClass, getTechWithinShipClass } from "./logic/TechLogic";
+
+export function addDebugFunctions(): void {
+   if (!import.meta.env.DEV) return;
+   // @ts-expect-error
+   globalThis.G = G;
+   // @ts-expect-error
+   globalThis.Config = Config;
+   // @ts-expect-error
+   globalThis.reset = async () => {
+      await resetGame();
+      window.location.reload();
+   };
+   // @ts-expect-error
+   globalThis.save = async () => {
+      await saveGame();
+      window.location.reload();
+   };
+   // @ts-expect-error
+   globalThis.exportShip = async () => {
+      const gs = new GameState();
+      gs.tiles = G.save.state.tiles;
+      gs.unlockedTech = G.save.state.unlockedTech;
+      console.log(jsonEncode(gs));
+   };
+   // @ts-expect-error
+   globalThis.chooseElement = () => {
+      addStat("Element", -1, G.save.state.stats);
+   };
+   // @ts-expect-error
+   globalThis.addPermanentElement = (level: number) => {
+      getElementsInShipClass(getShipClass(G.save.state)).forEach((symbol) => {
+         G.save.state.permanentElements.set(symbol, { amount: 0, hp: level, damage: level });
+      });
+   };
+   // @ts-expect-error
+   globalThis.printFromFile = async () => {
+      console.log(jsonEncode(await loadGameStateFromFile()));
+   };
+   // @ts-expect-error
+   globalThis.printLayout = async () => {
+      console.log(JSON.stringify(Array.from(G.save.state.tiles.keys())));
+   };
+   // @ts-expect-error
+   globalThis.loadLayout = async (blueprint: Blueprint, shipClass: ShipClass) => {
+      G.save.state.tiles.clear();
+      const buildings = getBuildingsWithinShipClass(shipClass);
+      Blueprints[blueprint].blueprint[shipClass].forEach((tile) => {
+         G.save.state.tiles.set(tile, { type: randOne(buildings), level: 1 });
+      });
+   };
+   // @ts-expect-error
+   globalThis.balancing = async () => {
+      showPanel(BalancingModal, {}, { dismissible: true });
+   };
+   // @ts-expect-error
+   globalThis.peaceTreaty = (score: number) => {
+      showPanel(PeaceTreatyModal, { battleScore: score, name: "Enemy", battleInfo: {} });
+   };
+   // @ts-expect-error
+   globalThis.loadGameState = async () => {
+      const gs = await loadGameStateFromFile();
+      if (!gs) return;
+      G.save.state = gs;
+      await saveGame();
+      window.location.reload();
+   };
+   // @ts-expect-error
+   globalThis.loadSaveGame = async () => {
+      const data = await pickSave();
+      if (!data) return;
+      await importSave(data);
+      window.location.reload();
+   };
+   // @ts-expect-error
+   globalThis.calcScore = () => {
+      console.time("calcScore");
+      const [score, hp, dps, rt] = calcShipScore(G.save.state);
+      console.log(`Score = ${score}, HP = ${hp}, DPS = ${dps}, rt = ${rt}`);
+      console.timeEnd("calcScore");
+   };
+   // @ts-expect-error
+   globalThis.prestige = async () => {
+      G.runtime.battleStatus = BattleStatus.RightWin;
+      showPanel(PrestigeModal, { reason: PrestigeReason.Incompatible });
+   };
+   // @ts-expect-error
+   globalThis.offline = (time: number) => {
+      G.save.state.offlineTime += time;
+   };
+   // @ts-expect-error
+   globalThis.reroll = async () => {
+      addStat("Element", -getStat("Element", G.save.state.stats), G.save.state.stats);
+      G.save.data.elementChoices = [];
+      G.save.state.elements.clear();
+   };
+   // @ts-expect-error
+   globalThis.setLevel = (level: number) => {
+      G.save.state.tiles.forEach((t) => {
+         t.level = level;
+      });
+   };
+   // @ts-expect-error
+   globalThis.regenerate = () => {
+      G.save.data.galaxy = generateGalaxy(Math.random);
+      G.save.data.galaxy.starSystems.forEach((starSystem) => {
+         starSystem.discovered = true;
+      });
+   };
+   // @ts-expect-error
+   globalThis.battleAll = (score = 50) => {
+      G.save.data.galaxy.starSystems.forEach((starSystem) => {
+         if (starSystem.discovered) {
+            starSystem.planets.forEach((planet) => {
+               if (planet.type !== PlanetType.Me) {
+                  planet.battleResult = {
+                     battleScore: score,
+                     addons: new Map(),
+                     resources: new Map(),
+                  };
+               }
+            });
+         }
+      });
+   };
+   // @ts-expect-error
+   globalThis.getShip = (shipClass: ShipClass) => {
+      getTechWithinShipClass(shipClass).forEach((tech) => {
+         G.save.state.unlockedTech.add(tech);
+      });
+      getShipBlueprint(G.save.state).forEach((tile) => {
+         const ships = getBuildingsWithinShipClass(shipClass);
+         G.save.state.tiles.set(tile, { type: randOne(ships), level: 20 });
+      });
+      const quantum = getUsedQuantum(G.save.state);
+      G.save.state.resources.set("XP", {
+         used: calcSpaceshipXP(G.save.state),
+         total: Math.max(calcSpaceshipXP(G.save.state), quantumToXP(quantum)),
+      });
+      G.save.state.resources.set("Quantum", { used: quantum, total: quantum });
+      forEach(Addons, (addon, def) => {
+         if (ShipClassList.indexOf(shipClass) >= ShipClassList.indexOf(def.shipClass)) {
+            addAddon(addon, 10, G.save.state);
+         }
+      });
+   };
+   // @ts-expect-error
+   globalThis.focusShip = () => {
+      G.scene.loadScene(ShipScene)?.requestFocus();
+   };
+   // @ts-expect-error
+   globalThis.getAddons = (count: number) => {
+      forEach(Addons, (addon) => {
+         addAddon(addon, count, G.save.state);
+      });
+   };
+   // @ts-expect-error
+   globalThis.newPlayer = async () => {
+      showPanel(NewPlayerModal, {});
+   };
+   // @ts-expect-error
+   globalThis.hideModal = hideModal;
+   // @ts-expect-error
+   globalThis.battle = async () => {
+      const gs = await loadGameStateFromFile();
+      if (!gs) return;
+      showPanel(PreBattleModal, { enemy: gs, info: {} }, { dismissible: true });
+   };
+}

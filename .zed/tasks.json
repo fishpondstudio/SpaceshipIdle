@@ -4,7 +4,6 @@
 [
    {
       "label": "Run Client",
-      "command": "pnpm run dev",
-      "cwd": "packages/client"
+      "command": "pnpm run dev"
    }
 ]

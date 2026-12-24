@@ -7,18 +7,6 @@ settings:
 importers:
 
   .:
-    devDependencies:
-      '@biomejs/biome':
-        specifier: 2.4.16
-        version: 2.4.16
-      glob:
-        specifier: ^11.0.2
-        version: 11.0.2
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-
-  packages/client:
     dependencies:
       '@floating-ui/core':
         specifier: ^1.7.1
@@ -41,9 +29,6 @@ importers:
       '@pixi/sound':
         specifier: ^6.2.0
         version: 6.2.0(pixi.js@8.24.0)
-      '@project/shared':
-        specifier: workspace:*
-        version: link:../shared
       '@sentry/browser':
         specifier: ^9.27.0
         version: 9.27.0
@@ -69,6 +54,9 @@ importers:
       '@assetpack/core':
         specifier: 1.7.0
         version: 1.7.0
+      '@biomejs/biome':
+        specifier: 2.4.16
+        version: 2.4.16
       '@types/node':
         specifier: ^22.10.2
         version: 22.15.30
@@ -90,14 +78,15 @@ importers:
       postcss-simple-vars:
         specifier: ^7.0.1
         version: 7.0.1(postcss@8.5.4)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
       vite:
         specifier: 8.3.0
         version: 8.3.0(@types/node@22.15.30)(jiti@2.6.1)(terser@5.44.0)(tsx@4.19.4)
       vitest:
         specifier: 4.1.10
         version: 4.1.10(@types/node@22.15.30)(vite@8.3.0(@types/node@22.15.30)(jiti@2.6.1)(terser@5.44.0)(tsx@4.19.4))
-
-  packages/shared: {}
 
 packages:
 

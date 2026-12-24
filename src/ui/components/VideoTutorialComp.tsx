@@ -1,0 +1,46 @@
+import { CloseButton } from "@mantine/core";
+import type React from "react";
+import { GameOptionUpdated } from "../../game/Events";
+import { VideoTutorial } from "../../game/logic/VideoTutorials";
+import { TutorialVideos } from "../../game/Tutorial";
+import { G } from "../../utils/Global";
+import { cls } from "../../utils/Helper";
+import { refreshOnTypedEvent } from "../../utils/Hook";
+import { FloatingTip } from "./FloatingTip";
+import { html } from "./RenderHTMLComp";
+
+export function VideoTutorialComp({
+   tutorial,
+   className,
+   style,
+}: {
+   tutorial: VideoTutorial;
+   className?: string;
+   style?: React.CSSProperties;
+}): React.ReactNode {
+   refreshOnTypedEvent(GameOptionUpdated);
+   if (G.save.options.videoTutorials.has(tutorial)) {
+      return null;
+   }
+   const desc = VideoTutorial[tutorial];
+   const video = TutorialVideos[tutorial];
+   return (
+      <FloatingTip
+         position="left"
+         w="33vw"
+         label={() => <video src={video} autoPlay loop muted style={{ width: "100%", display: "block" }} />}
+      >
+         <div className={cls("video-tutorial", className)} style={style}>
+            <video src={video} autoPlay loop muted />
+            {html(desc())}
+            <CloseButton
+               size="sm"
+               onClick={() => {
+                  G.save.options.videoTutorials.add(tutorial);
+                  GameOptionUpdated.emit();
+               }}
+            />
+         </div>
+      </FloatingTip>
+   );
+}

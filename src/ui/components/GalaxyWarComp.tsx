@@ -1,0 +1,152 @@
+import { Addons } from "../../game/definitions/Addons";
+import { type Planet, PlanetFlags, PlanetType } from "../../game/definitions/Galaxy";
+import { Resources } from "../../game/definitions/Resource";
+import { GameStateUpdated } from "../../game/Events";
+import { generateShip, getVictoryType } from "../../game/logic/BattleLogic";
+import { BattleVictoryTypeLabel } from "../../game/logic/BattleType";
+import { getAddonReward, getPlanetShipClass, getWarConsequences } from "../../game/logic/GalaxyLogic";
+import { getWarmongerPenalty } from "../../game/logic/PeaceTreatyLogic";
+import { getShipClassElementLevel } from "../../game/logic/QuantumElementLogic";
+import { canSpendResource } from "../../game/logic/ResourceLogic";
+import { getShipClass } from "../../game/logic/TechLogic";
+import { G } from "../../utils/Global";
+import { cls, formatNumber, hasFlag, mMapOf } from "../../utils/Helper";
+import { refreshOnTypedEvent } from "../../utils/Hook";
+import { $t, L } from "../../utils/i18n";
+import { srand } from "../../utils/Random";
+import { showPanel } from "../common/ShowPanel";
+import { PreBattleModal } from "../PreBattleModal";
+import { DeclareWarCostComp } from "./DeclareWarCostComp";
+import { FloatingTip } from "./FloatingTip";
+import { TextureComp } from "./TextureComp";
+
+export function GalaxyWarComp({ planet }: { planet: Planet }): React.ReactNode {
+   refreshOnTypedEvent(GameStateUpdated);
+
+   const rewards = getAddonReward(srand(planet.seed), G.save.state);
+
+   if (planet.battleResult) {
+      const victoryType = getVictoryType(planet.battleResult.battleScore);
+      return (
+         <div className="panel">
+            <div className="title">{$t(L.BattleResult)}</div>
+            <div className="h5" />
+            <div className={cls(victoryType === "Defeated" ? "text-red" : "text-green")}>
+               {BattleVictoryTypeLabel[victoryType]()} ({planet.battleResult.battleScore}%)
+            </div>
+            <div className="divider my10 mx-10" />
+            <div className="title">{$t(L.WarReparation)}</div>
+            <div className="h5" />
+            {mMapOf(planet.battleResult.addons, (addon, count) => {
+               return (
+                  <div key={addon} className="row">
+                     <div className="f1">
+                        <TextureComp name={`Addon/${addon}`} className="inline-middle" /> {Addons[addon].name()}
+                     </div>
+                     <div>{count}</div>
+                  </div>
+               );
+            })}
+            {mMapOf(planet.battleResult.resources, (resource, amount) => {
+               const texture = Resources[resource].texture;
+               return (
+                  <div key={resource} className="row">
+                     <div className="f1">
+                        {texture ? <TextureComp name={texture} className="inline-middle" /> : null}{" "}
+                        {Resources[resource].name()}
+                     </div>
+                     <div>{formatNumber(amount)}</div>
+                  </div>
+               );
+            })}
+         </div>
+      );
+   }
+
+   let cannotDeclareWarReason = "";
+   if (planet.friendshipTimeLeft > 0) {
+      cannotDeclareWarReason = $t(L.WarInvalidDueToFriendship);
+   }
+
+   const consequences = getWarConsequences(G.save.state, planet);
+   const warmonger = getWarmongerPenalty(G.save.state);
+   return (
+      <>
+         <div className="panel">
+            <div className="title">{$t(L.Cost)}</div>
+            <div className="h5" />
+            <FloatingTip label={() => <DeclareWarCostComp planet={planet} />}>
+               <div>
+                  <div>
+                     {warmonger} <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
+                  </div>
+                  {consequences.map((penalty) => {
+                     if (penalty.value === 0) return null;
+                     return (
+                        <div key={penalty.name} className="text-red text-sm">
+                           +{penalty.value} {penalty.name}
+                        </div>
+                     );
+                  })}
+               </div>
+            </FloatingTip>
+            <div className="divider my10 mx-10" />
+            <div className="title">{$t(L.NegotiableRewards)}</div>
+            <div className="h5" />
+            <div>
+               <TextureComp name="Others/Trophy16" className="inline-middle" /> {$t(L.VictoryPoint)}
+            </div>
+            {rewards.map((addon) => {
+               return (
+                  <div key={addon}>
+                     <TextureComp name={`Addon/${addon}`} className="inline-middle" /> {Addons[addon].name()}
+                  </div>
+               );
+            })}
+            <div>
+               <TextureComp name="Others/XP" className="inline-middle" /> {$t(L.XP)}
+            </div>
+         </div>
+         <div className="h5" />
+         <div className="text-xs text-dimmed">{$t(L.WarReparationDesc)}</div>
+         <div className="h5" />
+         <button
+            disabled={!!cannotDeclareWarReason || !canSpendResource("VictoryPoint", warmonger, G.save.state.resources)}
+            className="btn red w100"
+            onClick={() => {
+               const enemy = generateShip(
+                  getPlanetShipClass(planet.id, G.save.data.galaxy),
+                  getShipClassElementLevel(getShipClass(G.save.state), G.save.state),
+                  srand(planet.seed),
+               );
+               enemy.name = planet.name;
+               showPanel(PreBattleModal, {
+                  enemy,
+                  info: {
+                     hideEnemyInfo: !planet.revealed,
+                     noWarmongerPenalty: planet.type === PlanetType.Pirate,
+                     backstabberPenalty:
+                        planet.type === PlanetType.State && hasFlag(planet.flags, PlanetFlags.WasFriends),
+                     planetId: planet.id,
+                  },
+               });
+            }}
+         >
+            <FloatingTip
+               w={350}
+               label={() => (
+                  <>
+                     <div className="text-red">{cannotDeclareWarReason}</div>
+                     <DeclareWarCostComp planet={planet} />
+                  </>
+               )}
+            >
+               <div className="row g5">
+                  <div className="mi sm">swords</div>
+                  <div>{$t(L.DeclareWar)}</div>
+               </div>
+            </FloatingTip>
+         </button>
+      </>
+   );
+}

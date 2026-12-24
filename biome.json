@@ -7,15 +7,7 @@
    },
    "files": {
       "ignoreUnknown": false,
-      "includes": [
-         "packages/**/*.ts",
-         "packages/**/*.tsx",
-         "packages/**/*.css",
-         "!packages/server/**/*",
-         "!packages/client/dist/**/*",
-         "!packages/electron/dist/**/*",
-         "!packages/electron/out/**/*"
-      ]
+      "includes": ["*.ts", "src/**/*.ts", "src/**/*.tsx", "src/**/*.css", "electron/src/**/*.ts"]
    },
    "formatter": {
       "enabled": true,

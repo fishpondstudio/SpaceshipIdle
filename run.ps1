@@ -1,1 +1,1 @@
-Start-Process -FilePath "powershell" -WorkingDirectory "packages/client" -ArgumentList "-C pnpm run dev"
+Start-Process -FilePath "powershell" -ArgumentList "-C pnpm run dev"

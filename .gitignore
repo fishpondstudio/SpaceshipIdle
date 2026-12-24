@@ -1,2 +1,7 @@
 node_modules/
-output/
+/output/
+/dist/
+.assetpack/
+*.log
+*.local
+.DS_Store

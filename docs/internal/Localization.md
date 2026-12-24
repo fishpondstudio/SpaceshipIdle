@@ -6,18 +6,18 @@ This document describes how user-facing text works in the Spaceship Idle client,
 
 | Item | Location |
 |------|----------|
-| Source files to localize | `packages/client/src/**/*.ts` and `packages/client/src/**/*.tsx` |
+| Source files to localize | `src/**/*.ts` and `src/**/*.tsx` |
 | Language files and ownership | See [Language Registry](#language-registry) |
-| Languages available in the game | `packages/client/src/game/Languages.ts` |
-| Translation runtime | `packages/client/src/utils/i18n.ts` |
-| Language switching | `packages/client/src/utils/Global.tsx` (`setLanguage`) |
-| HTML rendering helper | `packages/client/src/ui/components/RenderHTMLComp.tsx` |
-| Format helpers | `@project/shared/src/utils/Helper` (`formatNumber`, `formatDelta`, `formatPercent`) |
-| Validation & sync script | `scripts/Translate.js` (run via `pnpm run translate` at repo root) |
+| Languages available in the game | `src/game/Languages.ts` |
+| Translation runtime | `src/utils/i18n.ts` |
+| Language switching | `src/utils/Global.tsx` (`setLanguage`) |
+| HTML rendering helper | `src/ui/components/RenderHTMLComp.tsx` |
+| Format helpers | `src/utils/Helper.ts` (`formatNumber`, `formatDelta`, `formatPercent`) |
+| Validation & sync script | `scripts/Translate.cjs` (run via `pnpm run translate` at repo root) |
 
 ## Language Registry
 
-This registry is the single source of truth for language files and their ownership. All files are in `packages/client/src/languages`.
+This registry is the single source of truth for language files and their ownership. All files are in `src/languages`.
 
 | Language | File | Ownership | Available in the game |
 |----------|------|-----------|-----------------------|
@@ -71,7 +71,7 @@ import { $t, L } from "../utils/i18n";
 ### Localize
 
 - User-facing text shown in the UI: labels, titles, tooltips, descriptions, button text, notifications, etc.
-- Strings in `.ts` and `.tsx` files under `packages/client/src/`.
+- Strings in `.ts` and `.tsx` files under `src/`.
 
 ### Do NOT Localize
 
@@ -81,7 +81,7 @@ import { $t, L } from "../utils/i18n";
 - Developer errors: `throw new Error(...)`.
 - Code identifiers: enum keys, property names, file paths, CSS class names, React component names.
 - Keys starting with `$$` in `en.ts` (e.g. `$$Language`) - these are language metadata, not translatable UI strings.
-- Strings in `packages/shared/` or `packages/electron/` (the client localization system does not cover them).
+- Strings in `electron/` (the client localization system does not cover them).
 
 When not sure whether a string is user-facing, **do not touch it** and **flag it** for human review.
 

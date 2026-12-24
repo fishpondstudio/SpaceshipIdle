@@ -12,14 +12,14 @@
 ## Project Setup
 
 - Run `pnpm install` in the **root** folder
-- Run `npm install` in the **packages/electron** folder. It is not part of the pnpm workspace, but type checking from the root folder needs its dependencies
+- Run `npm install` in the **electron** folder. It is a separate npm project, but type checking from the root folder needs its dependencies
 
 ## Project Command
 
 - Run `pnpm run build` in the **root** folder to compile TypeScript and build the client
 - Run `pnpm run check` in the **root** folder to check for format and linter. This rewrites files
 - Run `pnpm run lint` in the **root** folder to do the same checks without changing files
-- Run `pnpm test run` in the **packages/client** folder to run unit test
+- Run `pnpm test run` in the **root** folder to run unit test
 - Run `pnpm run translate` in the **root** folder to validate translations. This does not change files
 
 When running `pnpm` command, prefer approved elevated execution (Codex), especially if you get Corepack `EPERM` error.
@@ -28,6 +28,6 @@ When running `pnpm` command, prefer approved elevated execution (Codex), especia
 
 Localization guide: docs/internal/Localization.md
 
-After changing `packages/client/src/languages/en.ts` or any `$t()` call
+After changing `src/languages/en.ts` or any `$t()` call
 - Run `pnpm run translate` in the **root** folder to validate translations
 - Run `pnpm run translate --write` if you have added new keys. Do not use other flags unless explicitly asked to

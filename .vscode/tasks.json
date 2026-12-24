@@ -4,9 +4,9 @@
       {
          "type": "npm",
          "script": "dev",
-         "path": "packages/client",
+         "path": ".",
          "problemMatcher": [],
-         "label": "npm: dev - packages/client",
+         "label": "npm: dev",
          "isBackground": true,
          "runOptions": {
             "runOn": "folderOpen"
@@ -26,9 +26,9 @@
       {
          "type": "npm",
          "script": "test",
-         "path": "packages/client",
+         "path": ".",
          "problemMatcher": [],
-         "label": "npm: test - packages/client",
+         "label": "npm: test",
          "isBackground": true
       }
    ]

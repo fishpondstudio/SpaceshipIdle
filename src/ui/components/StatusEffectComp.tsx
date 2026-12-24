@@ -1,0 +1,49 @@
+import { StatusEffectFlag, StatusEffects } from "../../game/definitions/StatusEffect";
+import { G } from "../../utils/Global";
+import { hasFlag, mMapOf } from "../../utils/Helper";
+import { $t, L } from "../../utils/i18n";
+import type { ITileWithGameState } from "../ITileWithGameState";
+import { TitleComp } from "./TitleComp";
+
+export function StatusEffectComp({ tile, gs }: ITileWithGameState): React.ReactNode {
+   const rs = G.runtime.get(tile);
+   if (!rs || rs.statusEffects.size === 0) {
+      return null;
+   }
+   return (
+      <>
+         <div className="divider my10" />
+         <TitleComp>
+            <div className="f1">{$t(L.StatusEffect)}</div>
+            <div>{rs.statusEffects.size}</div>
+         </TitleComp>
+         <div className="divider my10" />
+         <div className="mx10">
+            {mMapOf(rs.statusEffects, (tile, se) => {
+               const sd = StatusEffects[se.statusEffect];
+               return (
+                  <div className="row my10" key={tile}>
+                     {hasFlag(sd.flag, StatusEffectFlag.Positive) ? (
+                        <div className="mi text-green">add_circle</div>
+                     ) : null}
+                     {hasFlag(sd.flag, StatusEffectFlag.Negative) ? (
+                        <div className="mi text-red">do_not_disturb_on</div>
+                     ) : null}
+                     <div className="f1">
+                        <div className="text-sm">{sd.name()}</div>
+                        <div className="text-xs text-dimmed">
+                           {sd.desc(se.value)} ({se.source})
+                        </div>
+                     </div>
+                     {Number.isFinite(se.timeLeft) ? (
+                        <div>{Math.ceil(se.timeLeft) + 1}s</div>
+                     ) : (
+                        <div className="mi">all_inclusive</div>
+                     )}
+                  </div>
+               );
+            })}
+         </div>
+      </>
+   );
+}
